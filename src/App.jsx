@@ -1,10 +1,12 @@
-import React from "react";
+import AppRoutes from "./router/AppRoutes";
+import { Outlet } from "react-router";
 
 function App() {
   return (
-    <div className="bg-200 text-white text-4xl flex justify-center items-center w-full min-h-dvh">
-      App
-    </div>
+    <>
+      <Outlet />
+      <AppRoutes />
+    </>
   );
 }
 
