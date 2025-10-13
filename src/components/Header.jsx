@@ -1,9 +1,11 @@
-import React from 'react'
+import NavBar from "./common/NavBar";
 
 function Header() {
   return (
-    <div>Header</div>
-  )
+    <div className="w-full min-h-screen bg-primary">
+      <NavBar />
+    </div>
+  );
 }
 
-export default Header
+export default Header;
