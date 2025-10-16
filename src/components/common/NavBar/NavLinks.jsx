@@ -5,7 +5,7 @@ const NavLinks = ({ onClick }) => {
     { to: "/", label: "Home" },
     { to: "/about", label: "About Me" },
     { to: "#services", label: "Services" },
-    { to: "/projects", label: "Projects" },
+    { to: "#projects", label: "Projects" },
   ];
 
   const handleNavigation = (e, to) => {
