@@ -1,8 +1,9 @@
+import CallButton from "../../components/common/CallButton";
 import profile from "../../assets/images/profile.jpg";
 
 const HeroSection = () => {
   return (
-    <section className="flex flex-col lg:flex-row justify-center items-center w-full h-dvh px-6 lg:px-10 gap-8">
+    <section className="flex flex-col lg:flex-row justify-center items-center w-full min-h-dvh px-6 lg:px-10 gap-8">
       <div className="w-full lg:w-1/2 flex flex-col justify-center items-start text-left gap-5">
         <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold capitalize bg-gradient-to-r from-[#c813a2] to-[#9068ef] bg-clip-text text-transparent leading-tight">
           React Developer
@@ -22,6 +23,8 @@ const HeroSection = () => {
           experiences. I also have hands-on experience with backend development,
           enabling me to build complete end-to-end solutions.
         </p>
+
+        <CallButton/>
       </div>
 
       <div className="w-full lg:w-1/3 flex lg:justify-center items-center">
