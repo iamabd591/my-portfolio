@@ -1,68 +1,17 @@
 import { techIcons } from "../../components/common/ProjectCard/ProjectCard";
+import EmptyState from "../../components/common/EmptyState";
 import { useParams, useNavigate } from "react-router-dom";
 import NavBar from "../../components/common/NavBar";
 import { FaArrowLeftLong } from "react-icons/fa6";
 import { Projects } from "../../lib/Projects";
-import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import {
-  ShimmerThumbnail,
-  ShimmerTitle,
-  ShimmerText,
-} from "react-shimmer-effects";
-import EmptyState from "../../components/common/EmptyState";
 
 function Project() {
   const { id } = useParams();
   const navigate = useNavigate();
 
-  const [loading, setLoading] = useState(true);
   const flatProjects = Projects.flatMap((group) => group);
   const project = flatProjects.find((p) => p.id === id);
-
-  useEffect(() => {
-    const timeout = setTimeout(() => setLoading(false), 1800);
-    return () => clearTimeout(timeout);
-  }, []);
-
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-primary text-white">
-        <NavBar />
-        <div className="max-w-6xl mx-auto py-16 px-6 md:px-12 space-y-10">
-          <ShimmerThumbnail height={420} rounded className="w-full" />
-
-          <div className="space-y-4">
-            <ShimmerTitle line={1} gap={10} />
-            <div className="flex flex-wrap gap-4">
-              <ShimmerTitle line={3} variant="secondary" />
-            </div>
-          </div>
-
-          <ShimmerText line={6} gap={15} />
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-8">
-            {Array(6)
-              .fill(0)
-              .map((_, i) => (
-                <ShimmerThumbnail key={i} height={220} rounded />
-              ))}
-          </div>
-
-          <div className="mt-10">
-            <ShimmerTitle line={1} />
-            <div className="flex flex-wrap gap-3 mt-4">
-              {Array(5)
-                .fill(0)
-                .map((_, i) => (
-                  <ShimmerTitle key={i} line={1} gap={5} />
-                ))}
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
 
   if (!project)
     return (
