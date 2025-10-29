@@ -13,7 +13,7 @@ export const aaRobotics = [
       "AA Robotics is a robotics solutions company specializing in industrial automation and innovation. I worked with the Deviskey team on the full-cycle development and long-term maintenance of the AA Robotics website. My responsibilities included implementing a high-performance front-end using Next.js and TypeScript, ensuring pixel-perfect responsiveness across devices, and optimizing build performance for scalability. I also integrated reusable UI components, enhanced SEO performance, and maintained Redux-based state management to improve data consistency and loading efficiency use tailwind.css for the styling the website. This project showcases a robust and maintainable architecture tailored for long-term growth and reliability.",
     technologies: ["Next.js", "TypeScript", "Redux", "tailwind.css"],
     images: [pic1, pic2, pic3, pic4, pic5, pic6, pic7],
-    id: "2d1e96db-a343-489d-bb4d-c1f0ef156a75",
+    id: "2c29f0dd-ee16-4e6e-942d-e857fbe43f63",
     thumbnail: thumbnail,
     title: "AA Robotics",
     company: "Deviskey",

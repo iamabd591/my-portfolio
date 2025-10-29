@@ -22,7 +22,7 @@ export const voxNet = [
       "Node.js",
     ],
     images: [pic1, pic2, pic3, pic4, pic5, pic6, pic7, pic8, pic9],
-    id: "e9186aab-f354-47ce-a52e-51e02953095b",
+    id: "896c3d13-ad52-4aa6-bd26-8da7e7e86e08",
     company: "Personal Project",
     teamMembers: "Individual",
     thumbnail: thumbnail,

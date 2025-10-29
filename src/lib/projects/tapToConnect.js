@@ -9,7 +9,7 @@ export const tapToConnect = [
     description:
       "TapToConnect is a support and guidance platform designed to help users easily understand and operate products they purchase. While working with the Deviskey team, I contributed to the development of the website using Next.js and TypeScript. The platform delivers interactive product guides, documentation, and troubleshooting instructions to improve the user experience. I implemented a responsive and modern UI with Tailwind CSS, optimized the performance for seamless navigation, and ensured scalability for future content expansion. This project emphasizes user accessibility, maintainability, and high-performance design.",
     technologies: ["Next.js", "TypeScript", "Tailwind CSS"],
-    id: "52e62dff-b6c8-4f07-a5ba-297307c2f8e6",
+    id: "1df919c2-36db-4475-9cbf-2f7c5fb9ae17",
     images: [pic1, pic2, pic3, pic4],
     teamMembers: "Individual",
     title: "TapToConnect",

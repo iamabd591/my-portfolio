@@ -12,7 +12,7 @@ export const avisaDev = [
       "Avisa Dev is a software house specializing in providing innovative digital solutions and technology services. During my time there, I led the development of the Avisa Dev website using React.js and Tailwind CSS. My work focused on building a modern, responsive, and high-performance user interface that reflects the company’s brand identity. I implemented reusable components, optimized rendering for faster load times, and ensured seamless responsiveness across all devices. This project highlights my ability to deliver scalable, maintainable, and visually appealing front-end solutions for enterprise-level applications.",
     images: [pic1, pic2, pic3, pic4, pic5, pic6],
     technologies: ["React.js", "tailwind.css"],
-    id: "a8c90613-c680-4535-b195-16a82fa0a088",
+    id: "25cc4393-40aa-40f7-ac10-df0333ba2134",
     teamMembers: "Individual",
     thumbnail: thumbnail,
     company: "Avisa Dev",

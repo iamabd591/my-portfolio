@@ -1,9 +1,9 @@
-const Project = () => {
-  return (
-    <div id="projects" className="w-full min-h-dvh bg-white">
-      Project
-    </div>
-  );
-};
+import React from 'react'
 
-export default Project;
+function Project() {
+  return (
+    <div>Project</div>
+  )
+}
+
+export default Project

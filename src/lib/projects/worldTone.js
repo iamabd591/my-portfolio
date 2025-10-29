@@ -31,7 +31,7 @@ export const worldToneDashboard = [
       pic12,
     ],
     technologies: ["React.js", "Bootstrap", "Redux.js"],
-    id: "960c810a-78d6-4799-8448-d73b1fd1763f",
+    id: "9cfff0dc-08f6-4245-9209-4c77e6373bf7",
     title: "Worldtone Dashboard",
     thumbnail: thumbnail,
     company: "Avisa Dev",

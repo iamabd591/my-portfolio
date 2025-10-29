@@ -12,7 +12,7 @@ export const pushTelaDoc = [
       "Push Tel a Doc is an online healthcare platform that enables patients to easily book virtual consultations with doctors. Patients can schedule appointments, connect with doctors at their chosen time, and securely complete payments for the sessions. I worked with the Avisa Dev team on the development and maintenance of the platform, focusing on creating an intuitive and responsive front-end using React.js, Redux, and Bootstrap. My contributions included implementing dynamic appointment management, optimizing performance for real-time interactions, and ensuring a smooth, user-friendly experience across devices. This project highlights my ability to build scalable, interactive, and reliable web applications tailored for the healthcare industry.",
     technologies: ["React.js", "Redux", "Bootstrap"],
     images: [pic1, pic2, pic3, pic4, pic5, pic6],
-    id: "5f3836e0-1388-4aab-82ec-5e19b6d2a7d3",
+    id: "06fd868f-5099-4aed-b2ff-c7a3558dc4cc",
     title: "Push Tel a Doc",
     thumbnail: thumbnail,
     company: "Avisa Dev",

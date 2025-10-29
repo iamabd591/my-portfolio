@@ -31,7 +31,7 @@ export const yimpyDashboard = [
       pic12,
     ],
     technologies: ["React.js", "Bootstrap", "Redux.js"],
-    id: "e9186aab-f354-47ce-a52e-51e02953095b",
+    id: "9ea78dcf-4843-4375-b23d-4ba70a1377a8",
     title: "Yimpy Dashboard",
     thumbnail: thumbnail,
     company: "Avisa Dev",

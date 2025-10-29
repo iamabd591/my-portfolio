@@ -16,6 +16,13 @@ export const myLinkDashboard = [
   {
     description:
       "My Link Dashboard is the administrative management system for the My Link dating and marriage application — a modern platform built to help Muslims form meaningful and lasting connections. The dashboard enables administrators to efficiently manage users, monitor engagement, handle reports, configure app settings, and maintain the integrity of the platform. I collaborated with the Avisa Dev team to design, develop, and optimize the dashboard using React.js, Bootstrap, and Redux.js, focusing on scalability, maintainability, and performance. The user interface was crafted to be clean, intuitive, and data-centric, ensuring quick access to insights and smooth workflow management. This project highlights my ability to build high-performing, enterprise-grade admin panels that support complex platform operations.",
+    technologies: ["React.js", "Bootstrap", "Redux.js"],
+    id: "66ffbf4a-d4fa-41dd-a129-c08a903e5c87",
+    title: "My Link Dashboard",
+    thumbnail: thumbnail,
+    company: "Avisa Dev",
+    teamMembers: "2-3",
+    type: "Website",
     images: [
       pic1,
       pic2,
@@ -30,12 +37,5 @@ export const myLinkDashboard = [
       pic11,
       pic12,
     ],
-    technologies: ["React.js", "Bootstrap", "Redux.js"],
-    id: "cf69a61c-31f1-4193-9fe5-6ee696a9dd47",
-    title: "My Link Dashboard",
-    thumbnail: thumbnail,
-    company: "Avisa Dev",
-    teamMembers: "2-3",
-    type: "Website",
   },
 ];
