@@ -9,8 +9,8 @@ import pic4 from "../../assets/projects/yimpy/pic4.png";
 import pic5 from "../../assets/projects/yimpy/pic5.png";
 import pic6 from "../../assets/projects/yimpy/pic6.png";
 import pic7 from "../../assets/projects/yimpy/pic7.png";
-import pic8 from "../../assets/projects/yimpy/pic7.png";
-import pic9 from "../../assets/projects/yimpy/pic7.png";
+import pic8 from "../../assets/projects/yimpy/pic8.png";
+import pic9 from "../../assets/projects/yimpy/pic9.png";
 
 export const yimpyDashboard = [
   {
