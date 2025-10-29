@@ -1,9 +1,9 @@
 import ProjectCard from "../../components/common/ProjectCard/ProjectCard";
-import { Projects as myProjects } from "../../lib/Projects";
+import { Projects as featuredProjects } from "../../lib/Projects";
 import { useNavigate } from "react-router-dom";
 
 const Projects = () => {
-  const flattenedProjects = myProjects.flat().slice(0, 6);
+  const flattenedProjects = featuredProjects.flat().slice(0, 6);
   const navigate = useNavigate();
   return (
     <section

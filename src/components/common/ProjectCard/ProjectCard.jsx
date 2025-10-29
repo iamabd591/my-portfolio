@@ -7,8 +7,10 @@ import {
   SiExpress,
   SiRedux,
 } from "react-icons/si";
+import { useNavigate } from "react-router-dom";
+import { FaArrowRightLong } from "react-icons/fa6";
 
-const techIcons = {
+export const techIcons = {
   "Next.js": <SiNextdotjs className="text-black dark:text-white" />,
   "Tailwind CSS": <SiTailwindcss className="text-sky-500" />,
   TypeScript: <SiTypescript className="text-blue-500" />,
@@ -20,14 +22,14 @@ const techIcons = {
 };
 
 const ProjectCard = ({ project }) => {
-  const { title, company, thumbnail, technologies, type } = project;
+  const { id, title, company, thumbnail, technologies, type } = project;
+  const navigate = useNavigate();
 
   return (
     <motion.div
       className="
-        group relative bg-[#1b1b1b] rounded-xl overflow-hidden 
-        transition-all ease-in-out duration-500 border border-200 cursor-pointer
-      "
+      group relative bg-[#1b1b1b] rounded-xl overflow-hidden transition-all ease-in-out duration-500 border border-white/10 cursor-pointer"
+      transition={{ duration: 0.3 }}
       whileHover={{ scale: 1.06 }}
     >
       <div className="relative w-full h-56 overflow-hidden">
@@ -60,6 +62,13 @@ const ProjectCard = ({ project }) => {
             </div>
           ))}
         </div>
+
+        <button
+          onClick={() => navigate(`/project/${id}`)}
+          className="mt-4 w-fit text-sm font-semibold bg-sky-400/20 text-sky-400 flex justify-between items-center gap-x-3 p-3 rounded-3xl cursor-pointer"
+        >
+          View Details <FaArrowRightLong className="text-sm" />
+        </button>
       </div>
     </motion.div>
   );
