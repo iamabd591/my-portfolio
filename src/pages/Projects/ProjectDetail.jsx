@@ -6,7 +6,7 @@ import { FaArrowLeftLong } from "react-icons/fa6";
 import { Projects } from "../../lib/Projects";
 import { motion } from "framer-motion";
 
-function Project() {
+const ProjectDetail = () => {
   const { id } = useParams();
   const navigate = useNavigate();
 
@@ -120,6 +120,6 @@ function Project() {
       </motion.div>
     </div>
   );
-}
+};
 
-export default Project;
+export default ProjectDetail;

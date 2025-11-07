@@ -1,6 +1,7 @@
 import Header from "../../components/Header";
 import Services from "./Services";
 import Projects from "./Projects";
+import AboutMe from "./AboutMe";
 
 const Home = () => {
   return (
@@ -8,6 +9,7 @@ const Home = () => {
       <Header />
       <Services />
       <Projects/>
+      <AboutMe/>
     </div>
   );
 };
