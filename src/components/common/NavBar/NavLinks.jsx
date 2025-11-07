@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 const NavLinks = ({ onClick }) => {
   const links = [
     { to: "/", label: "Home" },
-    { to: "/about", label: "About Me" },
+    { to: "#about", label: "About Me" },
     { to: "#services", label: "Services" },
     { to: "#projects", label: "Projects" },
   ];
