@@ -1,4 +1,5 @@
 import HaveAProject from "../../components/common/HaveAProject";
+import Footer from "../../components/Footer";
 import Header from "../../components/Header";
 import Services from "./Services";
 import Projects from "./Projects";
@@ -12,6 +13,7 @@ const Home = () => {
       <Projects/>
       <AboutMe/>
       <HaveAProject/>
+      <Footer/>
     </div>
   );
 };
