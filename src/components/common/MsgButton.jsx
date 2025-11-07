@@ -16,7 +16,7 @@ function MsgButton() {
       hover:shadow-purple-400/30 cursor-pointer"
       onClick={handleWhatsAppClick}
     >
-      <span className="text-lg capitalize tracking-wide">Message Now</span>
+      <span className="text-lg capitalize tracking-wide">Let's talk now</span>
       <span
         className="w-10 h-10 bg-white rounded-full flex justify-center items-center 
        text-black transition-all duration-300 group-hover:translate-x-1 
