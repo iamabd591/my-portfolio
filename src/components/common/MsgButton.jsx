@@ -1,6 +1,6 @@
 import { FaArrowRight } from "react-icons/fa6";
 
-function CallButton() {
+function MsgButton() {
   const handleWhatsAppClick = () => {
     const phoneNumber = "923351338139";
     const message = "Hi Abdul Hanan! I’d like to discuss a project with you.";
@@ -16,7 +16,7 @@ function CallButton() {
       hover:shadow-purple-400/30 cursor-pointer"
       onClick={handleWhatsAppClick}
     >
-      <span className="text-lg capitalize tracking-wide">Call Now</span>
+      <span className="text-lg capitalize tracking-wide">Message Now</span>
       <span
         className="w-10 h-10 bg-white rounded-full flex justify-center items-center 
        text-black transition-all duration-300 group-hover:translate-x-1 
@@ -28,4 +28,4 @@ function CallButton() {
   );
 }
 
-export default CallButton;
+export default MsgButton;

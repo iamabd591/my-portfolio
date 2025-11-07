@@ -1,4 +1,4 @@
-import CallButton from "../../components/common/CallButton";
+import MsgButton from "../../components/common/MsgButton";
 import profile from "../../assets/images/profile.jpg";
 
 const HeroSection = () => {
@@ -24,7 +24,7 @@ const HeroSection = () => {
           enabling me to build complete end-to-end solutions.
         </p>
 
-        <CallButton/>
+        <MsgButton/>
       </div>
 
       <div className="w-full lg:w-1/3 flex lg:justify-center items-center">
