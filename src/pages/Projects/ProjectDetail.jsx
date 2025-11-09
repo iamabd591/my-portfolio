@@ -1,15 +1,23 @@
 import { techIcons } from "../../components/common/ProjectCard/ProjectCard";
+import Slideshow from "yet-another-react-lightbox/plugins/slideshow";
 import EmptyState from "../../components/common/EmptyState";
-import LazyImage from "../../components/common/LazyImage";
+import "yet-another-react-lightbox/plugins/thumbnails.css";
+import Zoom from "yet-another-react-lightbox/plugins/zoom";
 import { useParams, useNavigate } from "react-router-dom";
+import LazyImage from "../../components/common/LazyImage";
+import "yet-another-react-lightbox/plugins/captions.css";
 import NavBar from "../../components/common/NavBar";
+import Lightbox from "yet-another-react-lightbox";
 import { FaArrowLeftLong } from "react-icons/fa6";
+import "yet-another-react-lightbox/styles.css";
 import { Projects } from "../../lib/Projects";
 import { motion } from "framer-motion";
+import { useState } from "react";
 
 const ProjectDetail = () => {
-  const { id } = useParams();
+  const [lightboxIndex, setLightboxIndex] = useState(-1);
   const navigate = useNavigate();
+  const { id } = useParams();
 
   const flatProjects = Projects.flatMap((group) => group);
   const project = flatProjects.find((p) => p.id === id);
@@ -17,12 +25,13 @@ const ProjectDetail = () => {
   if (!project)
     return (
       <EmptyState
-        title={"Project Not Found"}
-        message={
-          "The project you’re looking for doesn’t exist or may have been removed. Please verify the URL or return to the projects list."
-        }
+        title="Project Not Found"
+        message="The project you’re looking for doesn’t exist or may have been removed. Please verify the URL or return to the projects list."
       />
     );
+
+  const openLightbox = (index) => setLightboxIndex(index);
+  const closeLightbox = () => setLightboxIndex(-1);
 
   return (
     <div className="min-h-screen bg-primary">
@@ -89,9 +98,11 @@ const ProjectDetail = () => {
           >
             {project.images.map((img, index) => (
               <motion.div
-                className="overflow-hidden rounded-xl border border-white/10"
+                className="overflow-hidden rounded-xl border border-white/10 cursor-pointer"
+                onClick={() => openLightbox(index)}
                 transition={{ duration: 0.3 }}
                 whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
                 key={index}
               >
                 <LazyImage
@@ -123,6 +134,119 @@ const ProjectDetail = () => {
           </div>
         </div>
       </motion.div>
+
+      <Lightbox
+        open={lightboxIndex >= 0}
+        index={lightboxIndex}
+        close={closeLightbox}
+        slides={project.images.map((src, index) => ({
+          src,
+          alt: `${project.title} - Image ${index + 1}`,
+          title: `${project.title} - Image ${index + 1} of ${
+            project.images.length
+          }`,
+        }))}
+        plugins={[Zoom, Slideshow]}
+        zoom={{
+          wheelZoomDistanceFactor: 100,
+          pinchZoomDistanceFactor: 100,
+          keyboardMoveDistance: 50,
+          doubleClickMaxStops: 2,
+          doubleClickDelay: 300,
+          maxZoomPixelRatio: 3,
+          zoomInMultiplier: 2,
+          doubleTapDelay: 300,
+          scrollToZoom: true,
+        }}
+        slideshow={{
+          autoplay: false,
+          delay: 5000,
+        }}
+        controller={{ closeOnBackdropClick: true }}
+        carousel={{
+          finite: true,
+          preload: 2,
+        }}
+        animation={{
+          fade: 300,
+          swipe: 300,
+        }}
+        styles={{
+          container: {
+            backgroundColor: "rgba(0, 0, 0, 0.95)",
+            backdropFilter: "blur(20px)",
+          },
+          button: {
+            boxShadow: "0 2px 10px rgba(0, 0, 0, 0.3)",
+            backgroundColor: "rgba(255, 255, 255, 0.1)",
+            transition: "all 0.2s ease",
+            justifyContent: "center",
+            alignItems: "center",
+            borderRadius: "50%",
+            color: "#ffffff",
+            cursor: "pointer",
+            fontSize: "18px",
+            display: "flex",
+            height: "44px",
+            border: "none",
+            width: "44px",
+          },
+          buttonHover: {
+            backgroundColor: "rgba(255, 255, 255, 0.2)",
+            transform: "scale(1.05)",
+          },
+          buttonActive: {
+            backgroundColor: "rgba(255, 255, 255, 0.3)",
+            transform: "scale(0.95)",
+          },
+          toolbar: {
+            backgroundColor: "rgba(0, 0, 0, 0.5)",
+            backdropFilter: "blur(10px)",
+            borderRadius: "8px",
+            padding: "8px",
+            margin: "16px",
+          },
+        }}
+        toolbar={{
+          buttons: [
+            <button
+              key="close"
+              onClick={closeLightbox}
+              style={{
+                backgroundColor: "rgba(255, 255, 255, 0.1)",
+                boxShadow: "0 2px 10px rgba(0, 0, 0, 0.3)",
+                transition: "all 0.2s ease",
+                justifyContent: "center",
+                alignItems: "center",
+                borderRadius: "50%",
+                color: "#ffffff",
+                cursor: "pointer",
+                fontSize: "20px",
+                display: "flex",
+                height: "44px",
+                border: "none",
+                width: "44px",
+              }}
+              onMouseEnter={(e) => {
+                e.target.style.backgroundColor = "rgba(255, 255, 255, 0.2)";
+                e.target.style.transform = "scale(1.05)";
+              }}
+              onMouseLeave={(e) => {
+                e.target.style.backgroundColor = "rgba(255, 255, 255, 0.1)";
+                e.target.style.transform = "scale(1)";
+              }}
+              aria-label="Close lightbox"
+            >
+              ✕
+            </button>,
+          ],
+        }}
+        on={{
+          view: ({ index }) => setLightboxIndex(index),
+          entered: () => {},
+          exited: () => {},
+        }}
+      />
     </div>
   );
 };
