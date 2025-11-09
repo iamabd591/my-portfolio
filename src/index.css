@@ -7,3 +7,40 @@
   --color-200: #9068ef;
   --color-300: #191919;
 }
+
+* {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+.animate-pulse {
+  will-change: opacity;
+}
+
+.animate-bounce {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+[data-framer-appear-id] {
+  will-change: transform, opacity;
+}
+
+img {
+  will-change: auto;
+}
+
+img[loading="lazy"] {
+  will-change: opacity, transform;
+}

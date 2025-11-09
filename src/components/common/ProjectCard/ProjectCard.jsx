@@ -1,5 +1,8 @@
 import { FaReact, FaBootstrap, FaNodeJs } from "react-icons/fa";
+import { FaArrowRightLong } from "react-icons/fa6";
+import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
+import LazyImage from "../LazyImage";
 import {
   SiTailwindcss,
   SiTypescript,
@@ -7,8 +10,6 @@ import {
   SiExpress,
   SiRedux,
 } from "react-icons/si";
-import { useNavigate } from "react-router-dom";
-import { FaArrowRightLong } from "react-icons/fa6";
 
 export const techIcons = {
   "Next.js": <SiNextdotjs className="text-black dark:text-white" />,
@@ -33,8 +34,8 @@ const ProjectCard = ({ project }) => {
       whileHover={{ scale: 1.06 }}
     >
       <div className="relative w-full h-56 overflow-hidden">
-        <img
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+        <LazyImage
+          className="transition-transform duration-500 group-hover:scale-110"
           src={thumbnail}
           alt={title}
         />

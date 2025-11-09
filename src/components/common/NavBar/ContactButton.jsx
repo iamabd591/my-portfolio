@@ -1,10 +1,23 @@
+import { motion } from "framer-motion";
+
 const ContactButton = ({ onClick, mobile = false }) => (
-  <button
+  <motion.button
+    className={`bg-300 ${
+      mobile ? "px-6 py-3" : "h-12 w-44"
+    } rounded-2xl font-semibold text-base hover:opacity-80`}
+    whileHover={{
+      backgroundColor: "#c813a2",
+      transition: { duration: 0.3 },
+      scale: 1.05,
+    }}
+    initial={{ opacity: 0, scale: 0.8 }}
+    animate={{ opacity: 1, scale: 1 }}
+    transition={{ duration: 0.3 }}
+    whileTap={{ scale: 0.95 }}
     onClick={onClick}
-    className={`bg-300 ${mobile ? "px-6 py-3" : "h-12 w-44"} rounded-2xl font-semibold text-base hover:opacity-80`}
   >
     <a href="/contact">Contact Me</a>
-  </button>
+  </motion.button>
 );
 
 export default ContactButton;

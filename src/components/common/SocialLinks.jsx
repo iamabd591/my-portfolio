@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import {
   FaFacebook,
   FaInstagram,
@@ -42,29 +43,72 @@ const SocialLinks = ({ title = "Social Accounts", links = [] }) => {
 
   const socialLinks = links.length > 0 ? links : defaultLinks;
 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        duration: 0.6,
+        staggerChildren: 0.1,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20, scale: 0.8 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      transition: {
+        duration: 0.5,
+        ease: "easeOut",
+      },
+    },
+  };
+
   return (
-    <div className="text-left">
-      <h3 className="text-xl sm:text-2xl font-semibold mb-4 sm:mb-6">
+    <motion.div
+      viewport={{ once: true, amount: 0.3 }}
+      variants={containerVariants}
+      className="text-left"
+      whileInView="visible"
+      initial="hidden"
+    >
+      <motion.h3
+        className="text-xl sm:text-2xl font-semibold mb-4 sm:mb-6"
+        variants={itemVariants}
+      >
         {title}
-      </h3>
-      <div className="flex justify-start space-x-4 sm:space-x-6 flex-wrap">
+      </motion.h3>
+      <motion.div
+        className="flex justify-start space-x-4 sm:space-x-6 flex-wrap"
+        variants={containerVariants}
+      >
         {socialLinks.map((link, index) => {
           const IconComponent = link.icon;
           return (
-            <a
+            <motion.a
               className={`text-gray-400 ${link.hoverColor} transition-all duration-300 transform hover:scale-110 mb-2`}
               aria-label={link.ariaLabel}
+              whileTap={{ scale: 0.9 }}
               rel="noopener noreferrer"
+              variants={itemVariants}
               href={link.href}
               target="_blank"
               key={index}
+              whileHover={{
+                scale: 1.2,
+                rotate: 5,
+                transition: { duration: 0.3 },
+              }}
             >
               <IconComponent size={24} />
-            </a>
+            </motion.a>
           );
         })}
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 };
 

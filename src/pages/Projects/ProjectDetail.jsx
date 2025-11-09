@@ -1,5 +1,6 @@
 import { techIcons } from "../../components/common/ProjectCard/ProjectCard";
 import EmptyState from "../../components/common/EmptyState";
+import LazyImage from "../../components/common/LazyImage";
 import { useParams, useNavigate } from "react-router-dom";
 import NavBar from "../../components/common/NavBar";
 import { FaArrowLeftLong } from "react-icons/fa6";
@@ -40,14 +41,18 @@ const ProjectDetail = () => {
         </button>
 
         <div className="max-w-6xl mx-auto">
-          <motion.img
-            className="w-full rounded-xl shadow-lg mb-10 object-cover max-h-[420px]"
+          <motion.div
+            className="w-full rounded-xl shadow-lg mb-10 overflow-hidden max-h-[420px]"
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6 }}
-            src={project.thumbnail}
-            alt={project.title}
-          />
+          >
+            <LazyImage
+              className="w-full object-cover max-h-[420px]"
+              src={project.thumbnail}
+              alt={project.title}
+            />
+          </motion.div>
 
           <div className="flex flex-col gap-4 mb-10">
             <h1 className="text-4xl md:text-5xl font-semibold text-secondary">
@@ -89,7 +94,7 @@ const ProjectDetail = () => {
                 whileHover={{ scale: 1.05 }}
                 key={index}
               >
-                <img
+                <LazyImage
                   className="object-cover w-full h-56 hover:opacity-90 transition"
                   alt={`project-${index}`}
                   src={img}

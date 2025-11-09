@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 
 const PageLinks = ({ title = "Links", links = [] }) => {
   const defaultLinks = [
@@ -11,14 +12,57 @@ const PageLinks = ({ title = "Links", links = [] }) => {
 
   const pageLinks = links.length > 0 ? links : defaultLinks;
 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        duration: 0.6,
+        staggerChildren: 0.1,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, x: -20 },
+    visible: {
+      opacity: 1,
+      x: 0,
+      transition: {
+        duration: 0.5,
+        ease: "easeOut",
+      },
+    },
+  };
+
   return (
-    <div className="text-left">
-      <h3 className="text-xl sm:text-2xl font-semibold mb-4 sm:mb-6">
+    <motion.div
+      viewport={{ once: true, amount: 0.3 }}
+      variants={containerVariants}
+      whileInView="visible"
+      className="text-left"
+      initial="hidden"
+    >
+      <motion.h3
+        className="text-xl sm:text-2xl font-semibold mb-4 sm:mb-6"
+        variants={itemVariants}
+      >
         {title}
-      </h3>
-      <ul className="space-y-2 sm:space-y-3">
+      </motion.h3>
+      <motion.ul
+        className="space-y-2 sm:space-y-3"
+        variants={containerVariants}
+      >
         {pageLinks.map((link, index) => (
-          <li key={index}>
+          <motion.li
+            key={index}
+            variants={itemVariants}
+            whileHover={{
+              transition: { duration: 0.2 },
+              color: "#c813a2",
+              x: 5,
+            }}
+          >
             {link.isAnchor ? (
               <a
                 href={link.href}
@@ -34,10 +78,10 @@ const PageLinks = ({ title = "Links", links = [] }) => {
                 {link.label}
               </Link>
             )}
-          </li>
+          </motion.li>
         ))}
-      </ul>
-    </div>
+      </motion.ul>
+    </motion.div>
   );
 };
 

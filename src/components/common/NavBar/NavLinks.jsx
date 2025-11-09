@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 
 const NavLinks = ({ onClick }) => {
   const links = [
@@ -22,17 +23,39 @@ const NavLinks = ({ onClick }) => {
     if (onClick) onClick();
   };
 
+  const linkVariants = {
+    hidden: { opacity: 0, y: -10 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.3,
+        ease: "easeOut",
+      },
+    },
+  };
+
   return (
     <>
-      {links.map(({ to, label }) => (
-        <Link
-          className="text-white font-semibold"
-          onClick={(e) => handleNavigation(e, to)}
+      {links.map(({ to, label }, index) => (
+        <motion.div
           key={to}
-          to={to}
+          variants={linkVariants}
+          whileHover={{
+            scale: 1.05,
+            color: "#c813a2",
+            transition: { duration: 0.2 }
+          }}
+          whileTap={{ scale: 0.95 }}
         >
-          {label}
-        </Link>
+          <Link
+            className="text-white font-semibold"
+            onClick={(e) => handleNavigation(e, to)}
+            to={to}
+          >
+            {label}
+          </Link>
+        </motion.div>
       ))}
     </>
   );
