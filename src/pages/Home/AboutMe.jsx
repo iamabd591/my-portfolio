@@ -1,3 +1,4 @@
+import profile from "/src/assets/images/profile.jpg";
 const AboutMe = () => {
   return (
     <section
@@ -10,7 +11,7 @@ const AboutMe = () => {
             <div className="relative">
               <img
                 className="w-80 h-80 object-cover rounded-full shadow-2xl border-4 border-white"
-                src="/src/assets/images/profile.jpg"
+                src={profile}
                 alt="Profile"
               />
               <div className="absolute inset-0 rounded-full bg-gradient-to-t from-black/20 to-transparent"></div>

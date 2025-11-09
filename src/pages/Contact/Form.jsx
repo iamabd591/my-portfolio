@@ -3,7 +3,7 @@ const Form = () => {
     <section className="w-full min-h-screen bg-primary flex flex-col lg:flex-row justify-center items-center px-4 py-12">
       <div className="w-full lg:w-1/2 h-full flex flex-col justify-center items-start lg:items-center mb-10 lg:mb-0">
         <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl max-w-full lg:max-w-lg font-bold text-white leading-tight mb-6">
-          Have projects in mind? Let’s work <br className="hidden sm:block" />
+          Have projects in mind? Let’s work  {" "}
           <span className="bg-gradient-to-r from-[#c813a2] to-[#9068ef] bg-clip-text text-transparent">
             together
           </span>
