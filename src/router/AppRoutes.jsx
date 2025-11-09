@@ -1,7 +1,7 @@
 import ProjectDetail from "../pages/Projects/ProjectDetail";
 import AllProjects from "../pages/Projects/AllProjects";
+import Contact from "../pages/Contact/Contact";
 import { Route, Routes } from "react-router";
-import Contact from "../pages/Contact";
 import Home from "../pages/Home/Home";
 
 const AppRoutes = () => {

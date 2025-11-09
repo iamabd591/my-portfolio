@@ -3,7 +3,7 @@ import NavBar from "./common/NavBar";
 
 function Header() {
   return (
-    <div className="w-full min-h-dvh bg-primary flex flex-col gap-y-8 lg:gap-y-4">
+    <div className="w-full min-h-screen bg-primary flex flex-col gap-y-8 lg:gap-y-4">
       <NavBar />
       <HeroSection/>
     </div>
