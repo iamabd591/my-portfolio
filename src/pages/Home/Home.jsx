@@ -1,27 +1,27 @@
-import { motion } from "framer-motion";
 import HaveAProject from "../../components/common/HaveAProject";
+import { pageTransition } from "../../lib/animations";
 import Footer from "../../components/Footer";
 import Header from "../../components/Header";
+import { motion } from "framer-motion";
 import Services from "./Services";
 import Projects from "./Projects";
 import AboutMe from "./AboutMe";
-import { pageTransition } from "../../lib/animations";
 
 const Home = () => {
   return (
-    <motion.div 
+    <motion.div
       className="w-full min-h-screen"
+      variants={pageTransition}
       initial="initial"
       animate="animate"
       exit="exit"
-      variants={pageTransition}
     >
       <Header />
       <Services />
-      <Projects/>
-      <AboutMe/>
-      <HaveAProject/>
-      <Footer/>
+      <Projects />
+      <AboutMe />
+      <HaveAProject />
+      <Footer />
     </motion.div>
   );
 };

@@ -1,33 +1,33 @@
-import { motion } from "framer-motion";
+import { slideUp, staggerContainer, viewport } from "../../lib/animations";
 import { SlScreenDesktop, SlScreenSmartphone } from "react-icons/sl";
 import { AiOutlineFundProjectionScreen } from "react-icons/ai";
 import ServiceCard from "../../components/ServiceCard";
-import { slideUp, staggerContainer, viewport } from "../../lib/animations";
+import { motion } from "framer-motion";
 
 function Services() {
   const services = [
     {
-      id: 1,
-      title: "Web Development",
-      icon: <SlScreenDesktop className="text-4xl text-[#c813a2]" />,
       description:
         "Building fast, scalable, and responsive web applications using React.js and modern frontend technologies. I focus on clean architecture, performance optimization, and maintainable codebases for long-term growth.",
+      icon: <SlScreenDesktop className="text-4xl text-[#c813a2]" />,
+      title: "Web Development",
+      id: 1,
     },
     {
-      id: 2,
-      title: "Mobile Development",
-      icon: <SlScreenSmartphone className="text-4xl text-[#c813a2]" />,
       description:
         "Developing high-performance cross-platform mobile apps with React Native, delivering native-like experiences for both iOS and Android while maintaining a single, efficient codebase.",
+      icon: <SlScreenSmartphone className="text-4xl text-[#c813a2]" />,
+      title: "Mobile Development",
+      id: 2,
     },
     {
-      id: 3,
-      title: "SEO",
+      description:
+        "Optimizing websites for maximum visibility and performance across search engines through clean code, improved site speed, and SEO-friendly architecture that enhances user engagement and conversions.",
       icon: (
         <AiOutlineFundProjectionScreen className="text-4xl text-[#c813a2]" />
       ),
-      description:
-        "Optimizing websites for maximum visibility and performance across search engines through clean code, improved site speed, and SEO-friendly architecture that enhances user engagement and conversions.",
+      title: "SEO",
+      id: 3,
     },
   ];
 
@@ -36,12 +36,12 @@ function Services() {
       className="w-full h-full bg-primary flex flex-col justify-center items-center py-20 px-6"
       id="services"
     >
-      <motion.div 
+      <motion.div
         className="text-center mb-16"
-        initial="hidden"
         whileInView="visible"
         viewport={viewport}
         variants={slideUp}
+        initial="hidden"
       >
         <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
           Look at my{" "}
@@ -56,12 +56,12 @@ function Services() {
         </p>
       </motion.div>
 
-      <motion.div 
+      <motion.div
         className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 max-w-7xl w-full"
         variants={staggerContainer}
-        initial="hidden"
         whileInView="visible"
         viewport={viewport}
+        initial="hidden"
       >
         {services.map((service) => (
           <motion.div key={service.id} variants={slideUp}>

@@ -17,8 +17,8 @@ const PageLinks = ({ title = "Links", links = [] }) => {
     visible: {
       opacity: 1,
       transition: {
-        duration: 0.6,
         staggerChildren: 0.1,
+        duration: 0.6,
       },
     },
   };

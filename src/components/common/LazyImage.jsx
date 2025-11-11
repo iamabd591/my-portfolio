@@ -37,18 +37,14 @@ const LazyImage = ({
     <div ref={imgRef} className={`relative overflow-hidden ${className}`}>
       {isInView ? (
         <img
-          src={src}
-          alt={alt}
           className="w-full h-full object-cover"
           onError={handleError}
+          alt={alt}
+          src={src}
           {...props}
         />
       ) : (
-        <img
-          className="w-full h-full object-cover"
-          src={placeholder}
-          alt=""
-        />
+        <img className="w-full h-full object-cover" src={placeholder} alt="" />
       )}
 
       {hasError && (

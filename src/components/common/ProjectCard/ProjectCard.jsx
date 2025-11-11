@@ -1,7 +1,7 @@
-import { motion } from "framer-motion";
 import { FaReact, FaBootstrap, FaNodeJs } from "react-icons/fa";
 import { FaArrowRightLong } from "react-icons/fa6";
 import { useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
 import LazyImage from "../LazyImage";
 import {
   SiTailwindcss,
@@ -34,11 +34,10 @@ const ProjectCard = ({ project }) => {
     >
       <div className="relative w-full h-56 overflow-hidden">
         <motion.div
-          whileHover={{ scale: 1.1 }}
           transition={{ duration: 0.4, ease: "easeOut" }}
+          whileHover={{ scale: 1.1 }}
         >
           <LazyImage
-            className=""
             src={thumbnail}
             alt={title}
           />
@@ -59,12 +58,12 @@ const ProjectCard = ({ project }) => {
             <motion.div
               key={index}
               className="flex items-center gap-2 bg-primary/20 px-3 py-1.5 rounded-md backdrop-blur-sm border border-white/10"
-              whileHover={{ 
-                scale: 1.05, 
-                backgroundColor: "rgba(255, 255, 255, 0.1)",
-                borderColor: "rgba(200, 19, 162, 0.3)"
-              }}
               transition={{ duration: 0.2 }}
+              whileHover={{ 
+                backgroundColor: "rgba(255, 255, 255, 0.1)",
+                borderColor: "rgba(200, 19, 162, 0.3)",
+                scale: 1.05, 
+              }}
             >
               {techIcons[tech] || (
                 <span className="text-xs text-gray-400">{tech}</span>
@@ -78,16 +77,16 @@ const ProjectCard = ({ project }) => {
           onClick={() => navigate(`/project/${id}`)}
           className="mt-auto pt-4 w-fit text-sm font-semibold bg-sky-400/20 text-sky-400 flex justify-between items-center gap-x-3 p-3 rounded-3xl cursor-pointer"
           whileHover={{ 
+            backgroundColor: "rgba(56, 189, 248, 0.3)",
             scale: 1.05,
-            backgroundColor: "rgba(56, 189, 248, 0.3)"
           }}
-          whileTap={{ scale: 0.95 }}
           transition={{ duration: 0.2 }}
+          whileTap={{ scale: 0.95 }}
         >
           View Details 
           <motion.span
-            animate={{ x: [0, 5, 0] }}
             transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+            animate={{ x: [0, 5, 0] }}
           >
             <FaArrowRightLong className="text-sm" />
           </motion.span>

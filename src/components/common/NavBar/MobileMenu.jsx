@@ -9,8 +9,8 @@ const MobileMenu = ({ handleToggle }) => {
       className="fixed inset-0 min-h-dvh bg-black flex flex-col justify-center items-center gap-14 text-xl font-semibold z-40"
       transition={{ duration: 0.5, ease: "easeInOut" }}
       initial={{ x: "100%", opacity: 0 }}
-      exit={{ x: "-100%", opacity: 0 }}
-      animate={{ x: 1, opacity: 1 }}
+      exit={{ x: "100%", opacity: 0 }}
+      animate={{ x: 0, opacity: 1 }}
       key="mobileMenu"
     >
       <button

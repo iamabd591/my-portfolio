@@ -4,6 +4,7 @@ import MobileMenu from "./NavBar/MobileMenu";
 import NavLinks from "./NavBar/NavLinks";
 import { useState } from "react";
 import Logo from "./NavBar/Logo";
+import { AnimatePresence } from "framer-motion";
 
 const NavBar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -27,7 +28,9 @@ const NavBar = () => {
         </button>
       </div>
 
-      {isOpen && <MobileMenu handleToggle={handleToggle} />}
+      <AnimatePresence>
+        {isOpen && <MobileMenu handleToggle={handleToggle} />}
+      </AnimatePresence>
     </div>
   );
 };

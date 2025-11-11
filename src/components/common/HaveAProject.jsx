@@ -50,37 +50,37 @@ const HaveAProject = () => {
   };
 
   return (
-    <section
+    <motion.section
       className="w-full min-h-screen bg-gradient-to-br from-gray-900 via-purple-900 to-gray-900 flex flex-col justify-center items-center py-20 px-6 relative overflow-hidden"
-      variants={containerVariants}
-      initial="hidden"
-      whileInView="visible"
       viewport={{ once: true, amount: 0.3 }}
+      variants={containerVariants}
+      whileInView="visible"
+      initial="hidden"
     >
-      <div
+      <motion.div
         className="absolute inset-0 opacity-10"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 0.1 }}
         transition={{ duration: 1 }}
+        animate={{ opacity: 0.1 }}
+        initial={{ opacity: 0 }}
       >
-        <div
+        <motion.div
           className="absolute top-20 left-10 w-32 h-32 bg-purple-500 rounded-full blur-xl"
           variants={floatingVariants}
           animate="animate"
-        ></div>
-        <div
+        ></motion.div>
+        <motion.div
           className="absolute bottom-20 right-10 w-40 h-40 bg-pink-500 rounded-full blur-xl"
           variants={floatingVariants}
           animate="animate"
           transition={{ delay: 1 }}
-        ></div>
-        <div
+        ></motion.div>
+        <motion.div
           className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-60 h-60 bg-blue-500 rounded-full blur-2xl"
           variants={floatingVariants}
-          animate="animate"
           transition={{ delay: 2 }}
-        ></div>
-      </div>
+          animate="animate"
+        ></motion.div>
+      </motion.div>
 
       <div className="relative z-10 max-w-4xl mx-auto text-center">
         <h2
@@ -109,13 +109,13 @@ const HaveAProject = () => {
       <div
         className="absolute top-10 left-10 w-4 h-4 bg-white rounded-full opacity-60"
         animate={{
-          scale: [1, 1.2, 1],
           opacity: [0.6, 1, 0.6],
+          scale: [1, 1.2, 1],
         }}
         transition={{
-          duration: 2,
-          repeat: Infinity,
           ease: "easeInOut",
+          repeat: Infinity,
+          duration: 2,
         }}
       ></div>
       <div
@@ -124,21 +124,21 @@ const HaveAProject = () => {
           y: [0, -15, 0],
         }}
         transition={{
-          duration: 2.5,
           repeat: Infinity,
           ease: "easeInOut",
+          duration: 2.5,
         }}
       ></div>
       <div
         className="absolute bottom-10 left-20 w-3 h-3 bg-pink-400 rounded-full opacity-50"
         animate={{
-          scale: [1, 1.3, 1],
           opacity: [0.5, 1, 0.5],
+          scale: [1, 1.3, 1],
         }}
         transition={{
-          duration: 1.8,
           repeat: Infinity,
           ease: "easeInOut",
+          duration: 1.8,
         }}
       ></div>
       <div
@@ -147,12 +147,12 @@ const HaveAProject = () => {
           y: [0, -20, 0],
         }}
         transition={{
-          duration: 3,
-          repeat: Infinity,
           ease: "easeInOut",
+          repeat: Infinity,
+          duration: 3,
         }}
       ></div>
-    </section>
+    </motion.section>
   );
 };
 

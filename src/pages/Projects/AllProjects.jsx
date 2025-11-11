@@ -1,23 +1,28 @@
-import { motion } from "framer-motion";
 import ProjectCard from "../../components/common/ProjectCard/ProjectCard";
 import NavBar from "../../components/common/NavBar";
 import { Projects } from "../../lib/Projects";
-import { slideUp, staggerContainer, viewport, pageTransition } from "../../lib/animations";
+import { motion } from "framer-motion";
+import {
+  staggerContainer,
+  pageTransition,
+  viewport,
+  slideUp,
+} from "../../lib/animations";
 
 const AllProjects = () => {
   const allProjects = Projects.flat();
 
   return (
-    <motion.div 
+    <motion.div
       className="w-full min-h-screen bg-primary flex flex-col items-center"
+      variants={pageTransition}
       initial="initial"
       animate="animate"
       exit="exit"
-      variants={pageTransition}
     >
       <NavBar />
       <section className="py-20 px-6">
-        <motion.h2 
+        <motion.h2
           className="text-3xl md:text-4xl font-bold text-white mb-10 text-center"
           initial={{ opacity: 0, y: -30 }}
           animate={{ opacity: 1, y: 0 }}
@@ -28,12 +33,12 @@ const AllProjects = () => {
             Projects
           </span>
         </motion.h2>
-        <motion.div 
+        <motion.div
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 w-full sm:px-8 md:px-10"
           variants={staggerContainer}
-          initial="hidden"
-          animate="visible"
           viewport={viewport}
+          animate="visible"
+          initial="hidden"
         >
           {allProjects.map((p) => (
             <motion.div key={p.id} variants={slideUp}>

@@ -39,14 +39,14 @@ const NavLinks = ({ onClick }) => {
     <>
       {links.map(({ to, label }) => (
         <motion.div
-          key={to}
-          variants={linkVariants}
           whileHover={{
-            scale: 1.05,
+            transition: { duration: 0.2 },
             color: "#c813a2",
-            transition: { duration: 0.2 }
+            scale: 1.05,
           }}
+          variants={linkVariants}
           whileTap={{ scale: 0.95 }}
+          key={to}
         >
           <Link
             className="text-white font-semibold"

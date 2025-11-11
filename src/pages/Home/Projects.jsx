@@ -1,8 +1,13 @@
-import { motion } from "framer-motion";
 import ProjectCard from "../../components/common/ProjectCard/ProjectCard";
 import { Projects as featuredProjects } from "../../lib/Projects";
 import { useNavigate } from "react-router-dom";
-import { slideUp, staggerContainer, buttonHover, viewport } from "../../lib/animations";
+import { motion } from "framer-motion";
+import {
+  staggerContainer,
+  buttonHover,
+  viewport,
+  slideUp,
+} from "../../lib/animations";
 
 const Projects = () => {
   const flattenedProjects = featuredProjects.flat().slice(0, 6);
@@ -13,12 +18,12 @@ const Projects = () => {
       className="w-full min-h-screen bg-primary flex flex-col items-center justify-center py-20 px-6"
       id="projects"
     >
-      <motion.div 
+      <motion.div
         className="text-center mb-16"
-        initial="hidden"
         whileInView="visible"
         viewport={viewport}
         variants={slideUp}
+        initial="hidden"
       >
         <h2 className="text-4xl md:text-5xl font-bold text-white mb-10">
           Featured
@@ -35,12 +40,12 @@ const Projects = () => {
         </p>
       </motion.div>
 
-      <motion.div 
+      <motion.div
         className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 max-w-7xl w-full px-4 md:px-0"
         variants={staggerContainer}
-        initial="hidden"
         whileInView="visible"
         viewport={viewport}
+        initial="hidden"
       >
         {flattenedProjects.map((p) => (
           <motion.div key={p.id} variants={slideUp}>
@@ -49,21 +54,21 @@ const Projects = () => {
         ))}
       </motion.div>
 
-      <motion.div 
-        className="mt-12"
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={viewport}
+      <motion.div
         transition={{ duration: 0.6, delay: 0.3 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        initial={{ opacity: 0, y: 30 }}
+        viewport={viewport}
+        className="mt-12"
       >
         <motion.button
           className="group relative w-60 h-16 flex items-center justify-center px-6 rounded-full
           bg-gradient-to-r from-[#c813a2] to-[#9068ef] text-white font-semibold cursor-pointer"
           onClick={() => navigate("/projects")}
           variants={buttonHover}
-          initial="rest"
           whileHover="hover"
           whileTap="tap"
+          initial="rest"
         >
           Explore More Projects
         </motion.button>
