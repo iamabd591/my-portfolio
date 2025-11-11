@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router";
 
 const ContactButton = ({ onClick, mobile = false }) => (
   <motion.button
@@ -16,7 +17,7 @@ const ContactButton = ({ onClick, mobile = false }) => (
     whileTap={{ scale: 0.95 }}
     onClick={onClick}
   >
-    <a href="/contact">Contact Me</a>
+    <Link to="/contact">Contact Me</Link>
   </motion.button>
 );
 

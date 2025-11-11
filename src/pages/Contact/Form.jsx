@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import { useState } from "react";
 
 const Form = () => {
@@ -99,12 +100,15 @@ const Form = () => {
                 rows="5"
               ></textarea>
             </div>
-            <button
-              className="w-full bg-gradient-to-r from-[#c813a2] to-[#9068ef] text-white py-3 px-6 rounded-lg font-semibold"
+            <motion.button
+              className="w-full bg-gradient-to-r from-[#c813a2] to-[#9068ef] text-white py-3 px-6 rounded-lg font-semibold cursor-pointer"
+              transition={{ type: "spring", stiffness: 300 }}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
               type="submit"
             >
               Send via WhatsApp
-            </button>
+            </motion.button>
           </form>
         </div>
       </div>
