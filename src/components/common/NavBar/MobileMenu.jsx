@@ -6,7 +6,7 @@ import NavLinks from "./NavLinks";
 const MobileMenu = ({ handleToggle }) => {
   return (
     <motion.div
-      className="fixed inset-0 bg-black flex flex-col justify-center items-center gap-14 text-xl font-semibold z-40"
+      className="fixed inset-0 min-h-dvh bg-black flex flex-col justify-center items-center gap-14 text-xl font-semibold z-40"
       transition={{ duration: 0.5, ease: "easeInOut" }}
       initial={{ x: "100%", opacity: 0 }}
       exit={{ x: "-100%", opacity: 0 }}

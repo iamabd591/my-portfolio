@@ -38,7 +38,7 @@ const NavLinks = ({ onClick }) => {
   return (
     <>
       {links.map(({ to, label }, index) => (
-        <motion.div
+        <div
           key={to}
           variants={linkVariants}
           whileHover={{
@@ -55,7 +55,7 @@ const NavLinks = ({ onClick }) => {
           >
             {label}
           </Link>
-        </motion.div>
+        </div>
       ))}
     </>
   );

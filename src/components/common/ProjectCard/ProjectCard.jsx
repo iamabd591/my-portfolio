@@ -1,7 +1,6 @@
 import { FaReact, FaBootstrap, FaNodeJs } from "react-icons/fa";
 import { FaArrowRightLong } from "react-icons/fa6";
 import { useNavigate } from "react-router-dom";
-import { motion } from "framer-motion";
 import LazyImage from "../LazyImage";
 import {
   SiTailwindcss,
@@ -27,19 +26,14 @@ const ProjectCard = ({ project }) => {
   const navigate = useNavigate();
 
   return (
-    <motion.div
-      className="
-      group relative bg-[#1b1b1b] rounded-xl overflow-hidden transition-all ease-in-out duration-500 border border-white/10 cursor-pointer"
-      transition={{ duration: 0.3 }}
-      whileHover={{ scale: 1.06 }}
-    >
+    <div className="group relative bg-[#1b1b1b] rounded-xl overflow-hidden border border-white/10 cursor-pointer">
       <div className="relative w-full h-56 overflow-hidden">
         <LazyImage
-          className="transition-transform duration-500 group-hover:scale-110"
+          className=""
           src={thumbnail}
           alt={title}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-80 group-hover:opacity-90 transition-opacity duration-300" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-80" />
       </div>
 
       <div className="p-5 flex flex-col gap-3">
@@ -71,7 +65,7 @@ const ProjectCard = ({ project }) => {
           View Details <FaArrowRightLong className="text-sm" />
         </button>
       </div>
-    </motion.div>
+    </div>
   );
 };
 

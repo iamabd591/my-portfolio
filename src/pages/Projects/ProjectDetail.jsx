@@ -11,7 +11,6 @@ import Lightbox from "yet-another-react-lightbox";
 import { FaArrowLeftLong } from "react-icons/fa6";
 import "yet-another-react-lightbox/styles.css";
 import { Projects } from "../../lib/Projects";
-import { motion } from "framer-motion";
 import { useState } from "react";
 
 const ProjectDetail = () => {
@@ -36,12 +35,7 @@ const ProjectDetail = () => {
   return (
     <div className="min-h-screen bg-primary">
       <NavBar />
-      <motion.div
-        className="text-white py-16 px-6 md:px-12"
-        initial={{ opacity: 0, y: 40 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-      >
+      <div className="text-white py-16 px-6 md:px-12">
         <button
           className="flex items-center gap-2 text-gray-300 hover:text-white transition mb-8 cursor-pointer"
           onClick={() => navigate(-1)}
@@ -50,18 +44,13 @@ const ProjectDetail = () => {
         </button>
 
         <div className="max-w-6xl mx-auto">
-          <motion.div
-            className="w-full rounded-xl shadow-lg mb-10 overflow-hidden max-h-[420px]"
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6 }}
-          >
+          <div className="w-full rounded-xl shadow-lg mb-10 overflow-hidden max-h-[420px]">
             <LazyImage
               className="w-full object-cover max-h-[420px]"
               src={project.thumbnail}
               alt={project.title}
             />
-          </motion.div>
+          </div>
 
           <div className="flex flex-col gap-4 mb-10">
             <h1 className="text-4xl md:text-5xl font-semibold text-secondary">
@@ -81,38 +70,25 @@ const ProjectDetail = () => {
             </div>
           </div>
 
-          <motion.p
-            className="text-gray-300 leading-relaxed text-[15px] md:text-base mb-12 text-justify"
-            transition={{ delay: 0.2 }}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-          >
+          <p className="text-gray-300 leading-relaxed text-[15px] md:text-base mb-12 text-justify">
             {project.description}
-          </motion.p>
+          </p>
 
-          <motion.div
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-14"
-            transition={{ delay: 0.3 }}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-          >
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-14">
             {project.images.map((img, index) => (
-              <motion.div
+              <div
                 className="overflow-hidden rounded-xl border border-white/10 cursor-pointer"
                 onClick={() => openLightbox(index)}
-                transition={{ duration: 0.3 }}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
                 key={index}
               >
                 <LazyImage
-                  className="object-cover w-full h-56 hover:opacity-90 transition"
+                  className="object-cover w-full h-56"
                   alt={`project-${index}`}
                   src={img}
                 />
-              </motion.div>
+              </div>
             ))}
-          </motion.div>
+          </div>
 
           <div>
             <h2 className="text-xl font-semibold mb-4 text-white/90">
@@ -122,7 +98,7 @@ const ProjectDetail = () => {
               {project.technologies.map((tech, index) => (
                 <span
                   key={index}
-                  className="flex justify-between items-center gap-x-2 px-3 py-1.5 bg-gradient-to-r from-sky-500/20 to-violet-500/20 border border-white/10 text-sm text-gray-200 rounded-md hover:scale-105 transition"
+                  className="flex justify-between items-center gap-x-2 px-3 py-1.5 bg-gradient-to-r from-sky-500/20 to-violet-500/20 border border-white/10 text-sm text-gray-200 rounded-md"
                 >
                   {techIcons[tech]}
                   <span className="text-xs text-gray-300 font-medium">
@@ -133,7 +109,7 @@ const ProjectDetail = () => {
             </div>
           </div>
         </div>
-      </motion.div>
+      </div>
 
       <Lightbox
         open={lightboxIndex >= 0}

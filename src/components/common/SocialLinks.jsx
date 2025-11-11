@@ -68,27 +68,27 @@ const SocialLinks = ({ title = "Social Accounts", links = [] }) => {
   };
 
   return (
-    <motion.div
+    <div
       viewport={{ once: true, amount: 0.3 }}
       variants={containerVariants}
       className="text-left"
       whileInView="visible"
       initial="hidden"
     >
-      <motion.h3
+      <h3
         className="text-xl sm:text-2xl font-semibold mb-4 sm:mb-6"
         variants={itemVariants}
       >
         {title}
-      </motion.h3>
-      <motion.div
+      </h3>
+      <div
         className="flex justify-start space-x-4 sm:space-x-6 flex-wrap"
         variants={containerVariants}
       >
         {socialLinks.map((link, index) => {
           const IconComponent = link.icon;
           return (
-            <motion.a
+            <a
               className={`text-gray-400 ${link.hoverColor} transition-all duration-300 transform hover:scale-110 mb-2`}
               aria-label={link.ariaLabel}
               whileTap={{ scale: 0.9 }}
@@ -104,11 +104,11 @@ const SocialLinks = ({ title = "Social Accounts", links = [] }) => {
               }}
             >
               <IconComponent size={24} />
-            </motion.a>
+            </a>
           );
         })}
-      </motion.div>
-    </motion.div>
+      </div>
+    </div>
   );
 };
 

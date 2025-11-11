@@ -1,5 +1,3 @@
-import React from "react";
-import { motion } from "framer-motion";
 import { FaExclamationTriangle } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 
@@ -32,18 +30,15 @@ function EmptyState({ title, message }) {
   };
 
   return (
-    <motion.div
+    <div
       className="min-h-screen bg-primary flex flex-col items-center justify-center text-center px-6"
       variants={containerVariants}
       animate="visible"
       initial="hidden"
     >
-      <motion.div
-        className="flex flex-col items-center gap-6"
-        variants={itemVariants}
-      >
-        <motion.div variants={itemVariants} className="relative">
-          <motion.div
+      <div className="flex flex-col items-center gap-6" variants={itemVariants}>
+        <div variants={itemVariants} className="relative">
+          <div
             className="absolute inset-0 rounded-full bg-gradient-to-r from-pink-600 to-violet-600 blur-lg opacity-40"
             animate={{
               scale: [1, 1.2, 1],
@@ -55,7 +50,7 @@ function EmptyState({ title, message }) {
               duration: 2,
             }}
           />
-          <motion.div
+          <div
             animate={{
               rotate: [0, 10, -10, 0],
             }}
@@ -66,24 +61,24 @@ function EmptyState({ title, message }) {
             }}
           >
             <FaExclamationTriangle className="text-5xl text-red-500 relative z-10" />
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
 
-        <motion.h1
+        <h1
           className="text-2xl md:text-3xl font-semibold text-white"
           variants={itemVariants}
         >
           {title}
-        </motion.h1>
+        </h1>
 
-        <motion.p
+        <p
           className="text-gray-400 max-w-md leading-relaxed text-sm md:text-base"
           variants={itemVariants}
         >
           {message}
-        </motion.p>
+        </p>
 
-        <motion.button
+        <button
           className="mt-4 px-6 py-2.5 rounded-md bg-gradient-to-r from-[#c813a2] to-[#9068ef] text-white font-medium shadow-lg hover:shadow-xl transition"
           onClick={() => navigate(-1)}
           whileTap={{ scale: 0.95 }}
@@ -95,9 +90,9 @@ function EmptyState({ title, message }) {
           }}
         >
           Back
-        </motion.button>
-      </motion.div>
-    </motion.div>
+        </button>
+      </div>
+    </div>
   );
 }
 

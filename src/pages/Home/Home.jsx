@@ -7,7 +7,7 @@ import AboutMe from "./AboutMe";
 
 const Home = () => {
   return (
-    <div className="w-full min-h-dvh">
+    <div className="w-full min-h-screen">
       <Header />
       <Services />
       <Projects/>

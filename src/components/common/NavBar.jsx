@@ -1,6 +1,5 @@
 import ContactButton from "./NavBar/ContactButton";
 import { GiHamburgerMenu } from "react-icons/gi";
-import { AnimatePresence } from "framer-motion";
 import MobileMenu from "./NavBar/MobileMenu";
 import NavLinks from "./NavBar/NavLinks";
 import { useState } from "react";
@@ -28,9 +27,7 @@ const NavBar = () => {
         </button>
       </div>
 
-      <AnimatePresence>
-        {isOpen && <MobileMenu handleToggle={handleToggle} />}
-      </AnimatePresence>
+      {isOpen && <MobileMenu handleToggle={handleToggle} />}
     </div>
   );
 };

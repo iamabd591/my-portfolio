@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { SlScreenDesktop, SlScreenSmartphone } from "react-icons/sl";
 import { AiOutlineFundProjectionScreen } from "react-icons/ai";
 import ServiceCard from "../../components/ServiceCard";
@@ -30,96 +29,37 @@ function Services() {
     },
   ];
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        duration: 0.6,
-        staggerChildren: 0.2,
-      },
-    },
-  };
-
-  const headerVariants = {
-    hidden: { opacity: 0, y: -30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.8,
-        ease: "easeOut",
-      },
-    },
-  };
-
-  const cardVariants = {
-    hidden: { opacity: 0, y: 50 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.6,
-        ease: "easeOut",
-      },
-    },
-  };
-
   return (
-    <motion.section
+    <section
       className="w-full h-full bg-primary flex flex-col justify-center items-center py-20 px-6"
       id="services"
-      variants={containerVariants}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.3 }}
     >
-      <motion.div
-        className="text-center mb-16"
-        variants={headerVariants}
-      >
-        <motion.h1
-          className="text-4xl md:text-5xl font-bold text-white mb-4"
-          variants={headerVariants}
-        >
+      <div className="text-center mb-16">
+        <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
           Look at my{" "}
           <span className="bg-gradient-to-r from-[#c813a2] to-[#9068ef] bg-clip-text text-transparent">
             Services
           </span>
-        </motion.h1>
-        <motion.p
-          className="text-gray-400 text-base md:text-lg leading-relaxed"
-          variants={headerVariants}
-        >
+        </h1>
+        <p className="text-gray-400 text-base md:text-lg leading-relaxed">
           If you're looking for someone who can help you build a strong digital
           presence,
           <br className="hidden md:block" /> you're in the right place.
-        </motion.p>
-      </motion.div>
+        </p>
+      </div>
 
-      <motion.div
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 max-w-7xl w-full"
-        variants={containerVariants}
-      >
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 max-w-7xl w-full">
         {services.map((service, index) => (
-          <motion.div
-            key={service.id}
-            variants={cardVariants}
-            custom={index}
-            whileHover={{
-              y: -10,
-              transition: { duration: 0.3 }
-            }}
-          >
+          <div key={service.id}>
             <ServiceCard
               description={service.description}
               title={service.title}
               icon={service.icon}
             />
-          </motion.div>
+          </div>
         ))}
-      </motion.div>
-    </motion.section>
+      </div>
+    </section>
   );
 }
 

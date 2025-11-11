@@ -1,7 +1,5 @@
-import { motion } from "framer-motion";
-
 const ContactButton = ({ onClick, mobile = false }) => (
-  <motion.button
+  <button
     className={`bg-300 ${
       mobile ? "px-6 py-3" : "h-12 w-44"
     } rounded-2xl font-semibold text-base hover:opacity-80`}
@@ -17,7 +15,7 @@ const ContactButton = ({ onClick, mobile = false }) => (
     onClick={onClick}
   >
     <a href="/contact">Contact Me</a>
-  </motion.button>
+  </button>
 );
 
 export default ContactButton;
