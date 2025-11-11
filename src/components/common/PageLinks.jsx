@@ -36,22 +36,22 @@ const PageLinks = ({ title = "Links", links = [] }) => {
   };
 
   return (
-    <div
+    <motion.div
       viewport={{ once: true, amount: 0.3 }}
       variants={containerVariants}
       whileInView="visible"
       className="text-left"
       initial="hidden"
     >
-      <h3
+      <motion.h3
         className="text-xl sm:text-2xl font-semibold mb-4 sm:mb-6"
         variants={itemVariants}
       >
         {title}
-      </h3>
-      <ul className="space-y-2 sm:space-y-3" variants={containerVariants}>
+      </motion.h3>
+      <motion.ul className="space-y-2 sm:space-y-3" variants={containerVariants}>
         {pageLinks.map((link, index) => (
-          <li
+          <motion.li
             key={index}
             variants={itemVariants}
             whileHover={{
@@ -75,10 +75,10 @@ const PageLinks = ({ title = "Links", links = [] }) => {
                 {link.label}
               </Link>
             )}
-          </li>
+          </motion.li>
         ))}
-      </ul>
-    </div>
+      </motion.ul>
+    </motion.div>
   );
 };
 

@@ -1,6 +1,8 @@
+import { motion } from "framer-motion";
 import { SlScreenDesktop, SlScreenSmartphone } from "react-icons/sl";
 import { AiOutlineFundProjectionScreen } from "react-icons/ai";
 import ServiceCard from "../../components/ServiceCard";
+import { slideUp, staggerContainer, viewport } from "../../lib/animations";
 
 function Services() {
   const services = [
@@ -34,7 +36,13 @@ function Services() {
       className="w-full h-full bg-primary flex flex-col justify-center items-center py-20 px-6"
       id="services"
     >
-      <div className="text-center mb-16">
+      <motion.div 
+        className="text-center mb-16"
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewport}
+        variants={slideUp}
+      >
         <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
           Look at my{" "}
           <span className="bg-gradient-to-r from-[#c813a2] to-[#9068ef] bg-clip-text text-transparent">
@@ -46,19 +54,25 @@ function Services() {
           presence,
           <br className="hidden md:block" /> you're in the right place.
         </p>
-      </div>
+      </motion.div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 max-w-7xl w-full">
-        {services.map((service, index) => (
-          <div key={service.id}>
+      <motion.div 
+        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 max-w-7xl w-full"
+        variants={staggerContainer}
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewport}
+      >
+        {services.map((service) => (
+          <motion.div key={service.id} variants={slideUp}>
             <ServiceCard
               description={service.description}
               title={service.title}
               icon={service.icon}
             />
-          </div>
+          </motion.div>
         ))}
-      </div>
+      </motion.div>
     </section>
   );
 }
