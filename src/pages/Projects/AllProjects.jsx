@@ -1,6 +1,7 @@
 import ProjectCard from "../../components/common/ProjectCard/ProjectCard";
-import NavBar from "../../components/common/NavBar";
 import { Projects } from "../../lib/Projects";
+import Footer from "../../components/Footer";
+import Header from "../../components/Header";
 import { motion } from "framer-motion";
 import {
   staggerContainer,
@@ -20,7 +21,7 @@ const AllProjects = () => {
       animate="animate"
       exit="exit"
     >
-      <NavBar />
+      <Header />
       <section className="py-20 px-6">
         <motion.h2
           className="text-3xl md:text-4xl font-bold text-white mb-10 text-center"
@@ -47,6 +48,7 @@ const AllProjects = () => {
           ))}
         </motion.div>
       </section>
+      <Footer />
     </motion.div>
   );
 };
