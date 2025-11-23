@@ -10,8 +10,14 @@ import {
   slideUp,
 } from "../../lib/animations";
 
+import { useEffect } from "react";
+
 const AllProjects = () => {
   const allProjects = Projects.flat();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   return (
     <motion.div
