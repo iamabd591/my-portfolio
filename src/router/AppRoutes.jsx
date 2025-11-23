@@ -1,8 +1,8 @@
-import { AnimatePresence } from "framer-motion";
 import ProjectDetail from "../pages/Projects/ProjectDetail";
-import AllProjects from "../pages/Projects/AllProjects";
-import Contact from "../pages/Contact/Contact";
 import { Route, Routes, useLocation } from "react-router";
+import AllProjects from "../pages/Projects/AllProjects";
+import { AnimatePresence } from "framer-motion";
+import Contact from "../pages/Contact/Contact";
 import Home from "../pages/Home/Home";
 
 const AppRoutes = () => {
