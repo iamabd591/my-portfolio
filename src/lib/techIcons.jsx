@@ -1,15 +1,15 @@
-import { BsChatDots } from "react-icons/bs";
 import { FaReact, FaBootstrap, FaNodeJs } from "react-icons/fa";
 import { TbBrandReactNative } from "react-icons/tb";
 import {
   SiTailwindcss,
   SiTypescript,
   SiReactquery,
+  SiPostgresql,
   SiNextdotjs,
+  SiStreamlit,
   SiSupabase,
   SiExpress,
   SiRedux,
-  SiPostgresql,
 } from "react-icons/si";
 
 export const techIcons = {
@@ -17,7 +17,7 @@ export const techIcons = {
   "React Native": <TbBrandReactNative className="text-sky-500" />,
   "TanStack Query": <SiReactquery className="text-red-500" />,
   "Tailwind CSS": <SiTailwindcss className="text-sky-500" />,
-  "GetStream.io": <BsChatDots className="text-blue-400" />,
+  "GetStream.io": <SiStreamlit className="text-blue-400" />,
   TypeScript: <SiTypescript className="text-blue-500" />,
   Supabase: <SiSupabase className="text-emerald-500" />,
   PostgreSQL: <SiPostgresql className="text-blue-600" />,

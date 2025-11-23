@@ -1,4 +1,3 @@
-import { techIcons } from "../../components/common/ProjectCard/ProjectCard";
 import Slideshow from "yet-another-react-lightbox/plugins/slideshow";
 import EmptyState from "../../components/common/EmptyState";
 import "yet-another-react-lightbox/plugins/thumbnails.css";
@@ -7,8 +6,9 @@ import { useParams, useNavigate } from "react-router-dom";
 import LazyImage from "../../components/common/LazyImage";
 import "yet-another-react-lightbox/plugins/captions.css";
 import NavBar from "../../components/common/NavBar";
-import Lightbox from "yet-another-react-lightbox";
 import { FaArrowLeftLong } from "react-icons/fa6";
+import Lightbox from "yet-another-react-lightbox";
+import { techIcons } from "../../lib/techIcons";
 import "yet-another-react-lightbox/styles.css";
 import { Projects } from "../../lib/Projects";
 import { useState } from "react";

@@ -1,33 +1,15 @@
-import { FaReact, FaBootstrap, FaNodeJs } from "react-icons/fa";
+import { techIcons } from "../../../lib/techIcons";
 import { FaArrowRightLong } from "react-icons/fa6";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import LazyImage from "../LazyImage";
-import {
-  SiTailwindcss,
-  SiTypescript,
-  SiNextdotjs,
-  SiExpress,
-  SiRedux,
-} from "react-icons/si";
-
-export const techIcons = {
-  "Next.js": <SiNextdotjs className="text-black dark:text-white" />,
-  "Tailwind CSS": <SiTailwindcss className="text-sky-500" />,
-  TypeScript: <SiTypescript className="text-blue-500" />,
-  Bootstrap: <FaBootstrap className="text-indigo-500" />,
-  "Express.js": <SiExpress className="text-gray-600" />,
-  "Redux.js": <SiRedux className="text-purple-500" />,
-  "Node.js": <FaNodeJs className="text-green-500" />,
-  "React.js": <FaReact className="text-sky-400" />,
-};
 
 const ProjectCard = ({ project }) => {
   const { id, title, company, thumbnail, technologies, type } = project;
   const navigate = useNavigate();
 
   return (
-    <motion.div 
+    <motion.div
       className="group relative bg-[#1b1b1b] rounded-xl overflow-hidden border border-white/10 cursor-pointer h-full flex flex-col"
       whileHover={{ y: -8, borderColor: "rgba(200, 19, 162, 0.4)" }}
       transition={{ duration: 0.3, ease: "easeOut" }}
@@ -37,10 +19,7 @@ const ProjectCard = ({ project }) => {
           transition={{ duration: 0.4, ease: "easeOut" }}
           whileHover={{ scale: 1.1 }}
         >
-          <LazyImage
-            src={thumbnail}
-            alt={title}
-          />
+          <LazyImage src={thumbnail} alt={title} />
         </motion.div>
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-80" />
       </div>
@@ -59,10 +38,10 @@ const ProjectCard = ({ project }) => {
               key={index}
               className="flex items-center gap-2 bg-primary/20 px-3 py-1.5 rounded-md backdrop-blur-sm border border-white/10"
               transition={{ duration: 0.2 }}
-              whileHover={{ 
+              whileHover={{
                 backgroundColor: "rgba(255, 255, 255, 0.1)",
                 borderColor: "rgba(200, 19, 162, 0.3)",
-                scale: 1.05, 
+                scale: 1.05,
               }}
             >
               {techIcons[tech] || (
@@ -76,14 +55,14 @@ const ProjectCard = ({ project }) => {
         <motion.button
           onClick={() => navigate(`/project/${id}`)}
           className="mt-auto pt-4 w-fit text-sm font-semibold bg-sky-400/20 text-sky-400 flex justify-between items-center gap-x-3 p-3 rounded-3xl cursor-pointer"
-          whileHover={{ 
+          whileHover={{
             backgroundColor: "rgba(56, 189, 248, 0.3)",
             scale: 1.05,
           }}
           transition={{ duration: 0.2 }}
           whileTap={{ scale: 0.95 }}
         >
-          View Details 
+          View Details
           <motion.span
             transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
             animate={{ x: [0, 5, 0] }}
