@@ -8,21 +8,21 @@ function Services() {
   const services = [
     {
       description:
-        "Building fast, scalable, and responsive web applications using React.js and modern frontend technologies. I focus on clean architecture, performance optimization, and maintainable codebases for long-term growth.",
+        "Using React.js and modern frontend technologies, create web applications that are responsive, scalable, and quick. For long-term growth, I place a high priority on stable codebases, clean architecture, and performance optimization.",
       icon: <SlScreenDesktop className="text-4xl text-[#c813a2]" />,
       title: "Web Development",
       id: 1,
     },
     {
       description:
-        "Developing high-performance cross-platform mobile apps with React Native, delivering native-like experiences for both iOS and Android while maintaining a single, efficient codebase.",
+        "Using React Native to create high-performance cross-platform mobile apps that provide native-like experiences on iOS and Android while keeping a single, effective codebase.",
       icon: <SlScreenSmartphone className="text-4xl text-[#c813a2]" />,
       title: "Mobile Development",
       id: 2,
     },
     {
       description:
-        "Optimizing websites for maximum visibility and performance across search engines through clean code, improved site speed, and SEO-friendly architecture that enhances user engagement and conversions.",
+        "Ensuring strong visibility and performance across search engines through clean code, on-page and off-page and technical SEO. Focused on building quality backlinks, improving site speed, and creating SEO-friendly site structures that boost user engagement and conversions.",
       icon: (
         <AiOutlineFundProjectionScreen className="text-4xl text-[#c813a2]" />
       ),
@@ -49,7 +49,7 @@ function Services() {
             Services
           </span>
         </h1>
-        <p className="text-gray-400 text-base md:text-lg leading-relaxed">
+        <p className="text-gray-200 text-base md:text-xl leading-relaxed">
           If you're looking for someone who can help you build a strong digital
           presence,
           <br className="hidden md:block" /> you're in the right place.

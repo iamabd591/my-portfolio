@@ -32,7 +32,7 @@ const Projects = () => {
             Projects
           </span>
         </h2>
-        <p className="text-gray-400 text-base md:text-lg leading-relaxed">
+        <p className="text-gray-200 text-base md:text-xl leading-relaxed">
           Over the years, I've partnered with startups of all sizes and various
           stages to create some truly unique products.
           <br className="hidden md:block" /> Here are a few that I feel were the

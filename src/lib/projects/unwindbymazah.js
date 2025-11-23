@@ -7,7 +7,7 @@ import pic4 from "../../assets/projects/unwindbymazah/pic4.png";
 export const unwindbymazah = [
   {
     description:
-      "Unwind by Mazah is an eCommerce website developed at Avisa Dev for the company’s in-house product line. The project involved creating a stylish and user-friendly shopping experience inspired by the Outfiteers website. I collaborated with the Avisa Dev team to build the platform using Next.js, TypeScript, and Tailwind CSS, focusing on performance optimization, responsive design, and a seamless user journey. The website features a clean UI, dynamic product listings, and efficient state management for smooth navigation. This project showcases my ability to develop modern, scalable, and high-performing eCommerce solutions with attention to design and usability.",
+      "Avisa Dev created the eCommerce website Unwind by Mazah for the company's proprietary product line.  Inspired by the Outfiteers website, the project involved developing a fashionable and easy-to-use shopping experience.  Using Next.js, TypeScript, and Tailwind CSS, I worked with the Avisa Dev team to build the platform with an emphasis on responsive design, performance optimization, and a smooth user experience.  For easy navigation, the website has a clear user interface, dynamic product listings, and effective state management.  This project demonstrates my ability to create cutting-edge, scalable, and highly effective eCommerce solutions while paying close attention to usability and design.",
     technologies: ["Next.js", "TypeScript", "Tailwind CSS"],
     id: "346cfa21-3bca-4334-bebd-e51235202ada",
     images: [pic1, pic2, pic3, pic4],

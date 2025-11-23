@@ -48,16 +48,16 @@ const AboutMe = () => {
               About Me
             </motion.h2>
             <motion.p
-              className="text-xl text-gray-600 leading-relaxed mb-8"
+              className="text-xl text-gray-800 text-justify leading-relaxed mb-8"
               variants={slideRight}
             >
-              With over 1 year of hands-on experience in React JS, I've built
-              dynamic and responsive web applications that deliver exceptional
-              user experiences. In the past 5 months, I've expanded my expertise
-              into React Native, developing cross-platform mobile solutions. My
-              journey includes working on multiple diverse projects and
-              freelancing opportunities, where I've honed my skills in creating
-              scalable, efficient, and innovative software solutions.
+              Having worked with React JS for more than a year, I've created
+              dynamic, responsive websites that provide outstanding user
+              experiences. I've developed cross-platform mobile solutions using
+              React Native over the last six months. Throughout my journey, I've
+              worked on a variety of projects and taken advantage of freelance
+              opportunities to improve my skills in developing scalable,
+              effective, and creative software solutions.
             </motion.p>
 
             <motion.div

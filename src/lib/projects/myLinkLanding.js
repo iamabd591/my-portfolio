@@ -10,10 +10,10 @@ import pic7 from "../../assets/projects/myLandingPage/pic7.png";
 export const myLinkLanding = [
   {
     description:
-      "My Link is a modern landing page designed for a Muslim dating and marriage application. The website introduces the app’s core features, values, and purpose — helping users understand how the platform connects individuals seeking meaningful relationships. I independently designed and developed the landing page using React.js and Tailwind CSS, focusing on creating a clean, visually appealing, and responsive layout. The page was optimized for performance, fast load times, and SEO visibility to attract potential users and increase app downloads. This project reflects my expertise in building high-quality, conversion-focused landing pages that effectively communicate brand identity.",
+      "My Link landing page for a Muslim dating and marriage app.  The website helps users understand how the platform connects people looking for meaningful relationships by introducing the app's core features, values, and purpose.  Using React.js and Tailwind CSS, I independently designed and developed the landing page with an emphasis on producing a simple, eye-catching, and responsive layout.  To draw in potential users and boost app downloads, the page was optimized for performance, quick load times, and SEO visibility.  This project demonstrates my proficiency in creating excellent, conversion-focused landing pages that successfully convey brand identity.",
     images: [pic1, pic2, pic3, pic4, pic5, pic6, pic7],
     technologies: ["React.js", "Tailwind CSS"],
-    id: "7c3cf059-1626-4d74-b222-bb96855e7835",
+    id: "a322d8e9-5a39-445f-993b-55da0071498",
     title: "My Link Landing Page",
     teamMembers: "Individual",
     thumbnail: thumbnail,

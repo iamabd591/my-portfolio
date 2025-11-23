@@ -7,7 +7,7 @@ import pic4 from "../../assets/projects/tapToConnect/pic4.png";
 export const tapToConnect = [
   {
     description:
-      "TapToConnect is a support and guidance platform designed to help users easily understand and operate products they purchase. While working with the Deviskey team, I contributed to the development of the website using Next.js and TypeScript. The platform delivers interactive product guides, documentation, and troubleshooting instructions to improve the user experience. I implemented a responsive and modern UI with Tailwind CSS, optimized the performance for seamless navigation, and ensured scalability for future content expansion. This project emphasizes user accessibility, maintainability, and high-performance design.",
+      "TapToConnect is a platform for support and guidance that makes it simple for customers to understand and use the products they buy.  I used Next.js and TypeScript to contribute to the website's development while working with the Deviskey team.  To enhance the user experience, the platform provides interactive product guides, documentation, and troubleshooting instructions.  Using Tailwind CSS, I created a modern and responsive user interface, optimized performance for smooth navigation, and made sure it was scalable for future content growth.  High-performance design, maintainability, and user accessibility are prioritized in this project.",
     technologies: ["Next.js", "TypeScript", "Tailwind CSS"],
     id: "1df919c2-36db-4475-9cbf-2f7c5fb9ae17",
     images: [pic1, pic2, pic3, pic4],

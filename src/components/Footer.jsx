@@ -60,13 +60,13 @@ function Footer() {
         </motion.div>
 
         <motion.div
-          className="border-t border-gray-800 mt-8 sm:mt-12 pt-6 sm:pt-8 text-center"
+          className="border-t border-gray-500 mt-8 sm:mt-12 pt-6 sm:pt-8 text-center"
           transition={{ duration: 0.6, delay: 0.3 }}
           whileInView={{ opacity: 1 }}
           initial={{ opacity: 0 }}
           viewport={viewport}
         >
-          <p className="text-gray-400 text-sm sm:text-base">
+          <p className="text-gray-200 text-sm sm:text-base">
             © {new Date().getFullYear()} Abdul Hanan. All rights reserved.
           </p>
         </motion.div>

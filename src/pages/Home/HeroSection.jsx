@@ -26,7 +26,7 @@ const HeroSection = () => {
           className="text-white text-3xl md:text-4xl lg:text-5xl font-semibold leading-snug capitalize"
           variants={slideLeft}
         >
-          building seamless <br /> web & mobile experiences
+          Provide perfect <br /> mobile & web experiences
         </motion.h2>
 
         <motion.p
@@ -37,10 +37,10 @@ const HeroSection = () => {
           <span className="font-semibold text-secondary cursor-pointer">
             Abdul Hanan
           </span>{" "}
-          — a React and React Native developer passionate about creating
-          high-performance, scalable applications that deliver exceptional user
-          experiences. I also have hands-on experience with backend development,
-          enabling me to build complete end-to-end solutions.
+          a React and React Native developer who is interested about creating
+          scalable, high-performing apps with outstanding user experiences.
+          Additionally, I have practical backend development experience, which
+          enables me to develop complete end-to-end solutions.
         </motion.p>
 
         <motion.div variants={slideLeft}>

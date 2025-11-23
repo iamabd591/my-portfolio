@@ -34,9 +34,7 @@ const Form = () => {
         </h2>
         <p className="text-gray-300 text-sm sm:text-base text-justify md:text-lg max-w-full lg:max-w-lg">
           Have a project in mind? Looking to partner or work together? Reach out
-          through the form and I'll get back to you within 24 hours. I'm Abdul
-          Hanan — a React Developer who builds performant, scalable, and
-          visually engaging web and mobile applications.
+          through the form and I'll get back to you within 24 hours.
         </p>
       </div>
 

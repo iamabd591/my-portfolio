@@ -9,7 +9,7 @@ import pic6 from "../../assets/projects/avisaDev/pic6.png";
 export const avisaDev = [
   {
     description:
-      "Avisa Dev is a software house specializing in providing innovative digital solutions and technology services. During my time there, I led the development of the Avisa Dev website using React.js and Tailwind CSS. My work focused on building a modern, responsive, and high-performance user interface that reflects the company’s brand identity. I implemented reusable components, optimized rendering for faster load times, and ensured seamless responsiveness across all devices. This project highlights my ability to deliver scalable, maintainable, and visually appealing front-end solutions for enterprise-level applications.",
+      "Avisa Dev is a software company that specializes in offering cutting-edge technological services and digital solutions.  I managed the development of the Avisa Dev website using Tailwind CSS and React.js while I was there.  Building a cutting-edge, responsive, and high-performing user interface that reflects the company's brand identity was the main goal of my work.  I made sure that all devices responded flawlessly, added reusable components, and optimized rendering for quicker load times.  This project demonstrates my capacity to provide enterprise-level applications with scalable, maintainable, and aesthetically pleasing front-end solutions.",
     images: [pic1, pic2, pic3, pic4, pic5, pic6],
     technologies: ["React.js", "tailwind.css"],
     id: "25cc4393-40aa-40f7-ac10-df0333ba2134",

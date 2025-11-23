@@ -15,7 +15,7 @@ import pic9 from "../../assets/projects/yimpy/pic9.png";
 export const yimpyDashboard = [
   {
     description:
-      "Yimpy Dashboard is the administrative control panel for the Yimpy dating application — a platform designed to help users build meaningful and lasting connections. Through the dashboard, administrators can manage users, monitor activity, handle reported content, update app configurations, and oversee the overall ecosystem to ensure a safe and seamless user experience. I collaborated with the Avisa Dev team to developed and optimized the dashboard using React.js, Bootstrap, and Redux.js, focusing on modular architecture, performance, and scalability. The UI was designed to be intuitive and data-driven, allowing quick access to key insights and efficient management of platform operations. This project demonstrates my expertise in building robust admin panels for complex, large-scale applications.",
+      "The administrative control panel for the Yimpy dating app, which aims to assist users in creating deep and enduring relationships.  To ensure a secure and seamless user experience, administrators can manage users, keep an eye on activity, handle reported content, update app configurations, and monitor the entire ecosystem through the dashboard.  With a focus on modular architecture, performance, and scalability, I worked with the Avisa development team to develop and optimize the dashboard using React.js, Bootstrap, and Redux.js.  Quick access to important insights and effective platform management are made possible by the UI's intuitive and data-driven design.  My ability to create reliable admin panels for intricate, large-scale applications is demonstrated by this project.",
     images: [
       pic1,
       pic2,

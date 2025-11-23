@@ -8,7 +8,7 @@ import pic5 from "../../assets/projects/glice/pic5.png";
 export const glice = [
   {
     description:
-      "Glice is the official landing page designed to present the app’s roadmap and development phases in a visually engaging and structured manner. The page highlights each phase of the project, guiding users through the app’s evolution and future milestones. Developed using React.js and Tailwind CSS, the interface emphasizes clarity, responsiveness, and smooth animations to enhance user experience. This project demonstrates my ability to create informative and aesthetically refined landing pages that effectively communicate a product’s vision and progress.",
+      "The official landing page, Glice, was created to showcase the app's development phases and roadmap in an organized and visually appealing way.  The page walks users through the development of the app and upcoming milestones by highlighting each stage of the project.  The interface, which was created with React.js and Tailwind CSS, prioritizes responsiveness, clarity, and fluid animations to improve user experience.  This project showcases my ability to design visually appealing and educational landing pages that successfully convey the goals and advancements of a product.",
     id: "7c3cf059-1626-4d74-b222-bb96855e7835",
     images: [pic1, pic2, pic3, pic4, pic5],
     technologies: ["React.js", "Tailwind CSS"],
