@@ -12,9 +12,9 @@ import pic9 from "../../assets/projects/voxNet/pic9.png";
 export const voxNet = [
   {
     description:
-      "Developed as a personal practice project, Vox Net is a full-stack social communication platform.  Like Google Meet, the app lets users,to  send and receive friend requests, and participate in real-time chat and video calls.  After connecting, users can use their cameras for smooth video communication, share their screens, and initiate private conversations. W hile Node.js and Express.js power the backend, GetStream.io is used for real-time messaging and video call features.  In order to guarantee responsive design, effective state management, and optimized API performance, I created the frontend using React.js, Tailwind CSS, and Tanstack Query.  This project demonstrates my ability to create scalable, interactive web applications from start to finish and integrate third-party communication APIs.",
+      "Developed as a personal practice project, Vox Net is a full-stack social communication platform.  Like Google Meet, the app lets users,to  send and receive friend requests, and participate in real-time chat and video calls.  After connecting, users can use their cameras for smooth video communication, share their screens, and initiate private conversations. W hile Node.js and Express.js power the backend, GetStream.io is used for real-time messaging and video call features.  In order to guarantee responsive design, effective state management, and optimized API performance, I created the frontend using React.js, Tailwind CSS, and TanStack Query.  This project demonstrates my ability to create scalable, interactive web applications from start to finish and integrate third-party communication APIs.",
     technologies: [
-      "Tanstack Query",
+      "TanStack Query",
       "Tailwind CSS",
       "GetStream.io",
       "Express.js",

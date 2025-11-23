@@ -6,7 +6,9 @@ import { tapToConnect } from "./projects/tapToConnect";
 import { pushTelaDoc } from "./projects/pushTelaDoc";
 import { myLinkDashboard } from "./projects/mylink";
 import { aaRobotics } from "./projects/aaRobotics";
+import { foodRecipe } from "./projects/foodRecipe";
 import { yimpyDashboard } from "./projects/yimpy";
+import { muharrib } from "./projects/muharrib";
 import { avisaDev } from "./projects/avisaDev";
 import { voxNet } from "./projects/voxNet";
 import { glice } from "./projects/glice";
@@ -17,11 +19,13 @@ export const Projects = [
   enventoContent,
   yimpyDashboard,
   myLinkLanding,
-  tapToConnect,
   unwindbymazah,
+  tapToConnect,
   pushTelaDoc,
   aaRobotics,
+  foodRecipe,
   avisaDev,
+  muharrib,
   voxNet,
   glice,
 ];
