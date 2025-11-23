@@ -6,8 +6,8 @@ import { motion } from "framer-motion";
 
 function Footer() {
   return (
-    <footer className="bg-primary text-white py-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <footer className="bg-primary text-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-12">
         <motion.div
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12"
           variants={staggerContainer}
@@ -58,19 +58,19 @@ function Footer() {
             <SocialLinks />
           </motion.div>
         </motion.div>
-
-        <motion.div
-          className="border-t border-gray-500 mt-8 sm:mt-12 pt-6 sm:pt-8 text-center"
-          transition={{ duration: 0.6, delay: 0.3 }}
-          whileInView={{ opacity: 1 }}
-          initial={{ opacity: 0 }}
-          viewport={viewport}
-        >
-          <p className="text-gray-200 text-sm sm:text-base">
-            © {new Date().getFullYear()} Abdul Hanan. All rights reserved.
-          </p>
-        </motion.div>
       </div>
+
+      <motion.div
+        className="w-full border-t border-gray-500 pt-8 pb-8 text-center"
+        transition={{ duration: 0.6, delay: 0.3 }}
+        whileInView={{ opacity: 1 }}
+        initial={{ opacity: 0 }}
+        viewport={viewport}
+      >
+        <p className="text-gray-200 text-sm sm:text-base">
+          © {new Date().getFullYear()} Abdul Hanan. All rights reserved.
+        </p>
+      </motion.div>
     </footer>
   );
 }
