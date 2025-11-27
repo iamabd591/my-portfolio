@@ -8,12 +8,6 @@
   --color-300: #191919;
 }
 
-* {
-  transform: translateZ(0);
-  backface-visibility: hidden;
-  perspective: 1000px;
-}
-
 .animate-pulse {
   will-change: opacity;
 }

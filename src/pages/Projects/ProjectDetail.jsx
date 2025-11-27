@@ -1,6 +1,7 @@
 import Slideshow from "yet-another-react-lightbox/plugins/slideshow";
 import EmptyState from "../../components/common/EmptyState";
 import "yet-another-react-lightbox/plugins/thumbnails.css";
+import Thumbnails from "yet-another-react-lightbox/plugins/thumbnails";
 import Zoom from "yet-another-react-lightbox/plugins/zoom";
 import { useParams, useNavigate } from "react-router-dom";
 import LazyImage from "../../components/common/LazyImage";
@@ -122,7 +123,17 @@ const ProjectDetail = () => {
             project.images.length
           }`,
         }))}
-        plugins={[Zoom, Slideshow]}
+        plugins={[Zoom, Slideshow, Thumbnails]}
+        thumbnails={{
+          position: "bottom",
+          width: 120,
+          height: 80,
+          border: 1,
+          borderRadius: 4,
+          padding: 0,
+          gap: 16,
+          showToggle: false,
+        }}
         zoom={{
           wheelZoomDistanceFactor: 100,
           pinchZoomDistanceFactor: 100,
@@ -151,6 +162,18 @@ const ProjectDetail = () => {
           container: {
             backgroundColor: "rgba(0, 0, 0, 0.95)",
             backdropFilter: "blur(20px)",
+            position: "fixed",
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            zIndex: 9999,
+          },
+          slide: {
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: "20px",
           },
           button: {
             boxShadow: "0 2px 10px rgba(0, 0, 0, 0.3)",
