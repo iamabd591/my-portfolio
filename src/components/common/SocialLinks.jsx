@@ -11,31 +11,31 @@ const SocialLinks = ({ title = "Social Accounts", links = [] }) => {
   const defaultLinks = [
     {
       href: "https://www.facebook.com/iamabd591",
-      hoverColor: "hover:text-blue-500",
+      hoverColor: "#3b5998",
       ariaLabel: "Facebook",
       icon: FaFacebook,
     },
     {
       href: "https://www.instagram.com/iamabd591/",
-      hoverColor: "hover:text-pink-500",
+      hoverColor: "#E1306C",
       ariaLabel: "Instagram",
       icon: FaInstagram,
     },
     {
       href: "https://www.linkedin.com/in/abdul-hanan-butt/",
-      hoverColor: "hover:text-blue-600",
+      hoverColor: "#0077b5",
       ariaLabel: "LinkedIn",
       icon: FaLinkedin,
     },
     {
       href: "https://github.com/iamabd591",
-      hoverColor: "hover:text-gray-300",
+      hoverColor: "#ffffff",
       ariaLabel: "GitHub",
       icon: FaGithub,
     },
     {
       href: "https://wa.me/923351338139",
-      hoverColor: "hover:text-green-500",
+      hoverColor: "#25D366",
       ariaLabel: "WhatsApp",
       icon: FaWhatsapp,
     },
@@ -48,8 +48,8 @@ const SocialLinks = ({ title = "Social Accounts", links = [] }) => {
     visible: {
       opacity: 1,
       transition: {
-        duration: 0.6,
         staggerChildren: 0.1,
+        duration: 0.6,
       },
     },
   };
@@ -61,8 +61,8 @@ const SocialLinks = ({ title = "Social Accounts", links = [] }) => {
       y: 0,
       scale: 1,
       transition: {
-        duration: 0.5,
         ease: "easeOut",
+        duration: 0.5,
       },
     },
   };
@@ -71,8 +71,8 @@ const SocialLinks = ({ title = "Social Accounts", links = [] }) => {
     <motion.div
       viewport={{ once: true, amount: 0.3 }}
       variants={containerVariants}
-      className="text-left"
       whileInView="visible"
+      className="text-left"
       initial="hidden"
     >
       <motion.h3
@@ -89,7 +89,7 @@ const SocialLinks = ({ title = "Social Accounts", links = [] }) => {
           const IconComponent = link.icon;
           return (
             <motion.a
-              className={`text-gray-400 ${link.hoverColor} transition-all duration-300 transform hover:scale-110 mb-2`}
+              className="text-gray-400 transition-all duration-300 mb-2"
               aria-label={link.ariaLabel}
               whileTap={{ scale: 0.9 }}
               rel="noopener noreferrer"
@@ -98,9 +98,10 @@ const SocialLinks = ({ title = "Social Accounts", links = [] }) => {
               target="_blank"
               key={index}
               whileHover={{
+                transition: { duration: 0.3 },
+                color: link.hoverColor,
                 scale: 1.2,
                 rotate: 5,
-                transition: { duration: 0.3 },
               }}
             >
               <IconComponent size={24} />

@@ -1,15 +1,9 @@
+import { FaMapMarkerAlt, FaEnvelope, FaArrowUp, FaPhone } from "react-icons/fa";
 import { staggerContainer, slideUp, viewport } from "../lib/animations";
 import SocialLinks from "./common/SocialLinks";
 import { useState, useEffect } from "react";
 import PageLinks from "./common/PageLinks";
 import { motion } from "framer-motion";
-import {
-  FaMapMarkerAlt,
-  FaEnvelope,
-  FaArrowUp,
-  FaPhone,
-  FaHeart,
-} from "react-icons/fa";
 
 function Footer() {
   const [showBackToTop, setShowBackToTop] = useState(false);
@@ -116,30 +110,34 @@ function Footer() {
         />
 
         <motion.div
-          className="bg-white flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left"
+          className="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left"
           transition={{ duration: 0.6, delay: 0.2 }}
           whileInView={{ opacity: 1, y: 0 }}
           initial={{ opacity: 0, y: 20 }}
           viewport={viewport}
         >
-          <p className="text-white text-sm sm:text-base flex items-center gap-2 flex-wrap justify-center sm:justify-start">
-            © {new Date().getFullYear()} Abdul Hanan. Crafted with All rights
-            reserved.
+          <p className="text-gray-400 text-sm sm:text-base flex items-center gap-2 flex-wrap justify-center sm:justify-start">
+            © {new Date().getFullYear()} Abdul Hanan.
+            <motion.span
+              transition={{ duration: 1, repeat: Infinity, repeatDelay: 1 }}
+              animate={{ scale: [1, 1.2, 1] }}
+            ></motion.span>
+            All rights reserved.
           </p>
         </motion.div>
       </div>
 
       <motion.button
-        onClick={scrollToTop}
         className="fixed bottom-8 right-8 w-12 h-12 bg-gradient-to-br from-secondary to-200 text-white rounded-full shadow-lg flex items-center justify-center z-50 hover:shadow-2xl hover:shadow-secondary/50 transition-all duration-300"
         initial={{ opacity: 0, scale: 0 }}
+        onClick={scrollToTop}
         animate={{
           opacity: showBackToTop ? 1 : 0,
           scale: showBackToTop ? 1 : 0,
         }}
         whileHover={{ scale: 1.1, rotate: 360 }}
-        whileTap={{ scale: 0.9 }}
         transition={{ duration: 0.3 }}
+        whileTap={{ scale: 0.9 }}
         aria-label="Back to top"
       >
         <FaArrowUp size={20} />
