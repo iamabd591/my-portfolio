@@ -46,7 +46,7 @@ const ProjectDetail = () => {
         <div className="max-w-6xl mx-auto">
           <div className="w-full rounded-xl shadow-lg mb-10 overflow-hidden max-h-[420px]">
             <LazyImage
-              className="w-full object-cover max-h-[420px]"
+              className="w-full object-cover h-full"
               src={project.thumbnail}
               alt={project.title}
             />

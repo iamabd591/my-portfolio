@@ -23,7 +23,7 @@ export const Projects = [
   tapToConnect,
   pushTelaDoc,
   aaRobotics,
-  foodRecipe,
+  // foodRecipe,
   avisaDev,
   muharrib,
   voxNet,
