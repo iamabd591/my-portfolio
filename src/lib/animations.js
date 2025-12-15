@@ -7,9 +7,9 @@ export const fadeIn = {
     opacity: 1,
     transition: {
       duration: 0.6,
-      ease: "easeOut"
-    }
-  }
+      ease: "easeOut",
+    },
+  },
 };
 
 // Slide up animation
@@ -20,9 +20,9 @@ export const slideUp = {
     y: 0,
     transition: {
       duration: 0.7,
-      ease: [0.6, -0.05, 0.01, 0.99]
-    }
-  }
+      ease: [0.6, -0.05, 0.01, 0.99],
+    },
+  },
 };
 
 // Slide down animation
@@ -33,9 +33,9 @@ export const slideDown = {
     y: 0,
     transition: {
       duration: 0.7,
-      ease: [0.6, -0.05, 0.01, 0.99]
-    }
-  }
+      ease: [0.6, -0.05, 0.01, 0.99],
+    },
+  },
 };
 
 // Slide from left
@@ -46,9 +46,9 @@ export const slideLeft = {
     x: 0,
     transition: {
       duration: 0.8,
-      ease: [0.6, -0.05, 0.01, 0.99]
-    }
-  }
+      ease: [0.6, -0.05, 0.01, 0.99],
+    },
+  },
 };
 
 // Slide from right
@@ -59,9 +59,9 @@ export const slideRight = {
     x: 0,
     transition: {
       duration: 0.8,
-      ease: [0.6, -0.05, 0.01, 0.99]
-    }
-  }
+      ease: [0.6, -0.05, 0.01, 0.99],
+    },
+  },
 };
 
 // Scale animation
@@ -72,9 +72,9 @@ export const scaleIn = {
     scale: 1,
     transition: {
       duration: 0.6,
-      ease: [0.6, -0.05, 0.01, 0.99]
-    }
-  }
+      ease: [0.6, -0.05, 0.01, 0.99],
+    },
+  },
 };
 
 // Container with stagger children
@@ -84,9 +84,9 @@ export const staggerContainer = {
     opacity: 1,
     transition: {
       staggerChildren: 0.15,
-      delayChildren: 0.1
-    }
-  }
+      delayChildren: 0.1,
+    },
+  },
 };
 
 // Container with faster stagger
@@ -96,9 +96,9 @@ export const fastStaggerContainer = {
     opacity: 1,
     transition: {
       staggerChildren: 0.08,
-      delayChildren: 0.05
-    }
-  }
+      delayChildren: 0.05,
+    },
+  },
 };
 
 // Card hover effect
@@ -107,17 +107,17 @@ export const cardHover = {
     scale: 1,
     transition: {
       duration: 0.3,
-      ease: "easeInOut"
-    }
+      ease: "easeInOut",
+    },
   },
   hover: {
     scale: 1.05,
     y: -10,
     transition: {
       duration: 0.3,
-      ease: "easeInOut"
-    }
-  }
+      ease: "easeInOut",
+    },
+  },
 };
 
 // Subtle card hover
@@ -126,17 +126,17 @@ export const subtleCardHover = {
     scale: 1,
     transition: {
       duration: 0.3,
-      ease: "easeInOut"
-    }
+      ease: "easeInOut",
+    },
   },
   hover: {
     scale: 1.02,
     y: -5,
     transition: {
       duration: 0.3,
-      ease: "easeInOut"
-    }
-  }
+      ease: "easeInOut",
+    },
+  },
 };
 
 // Button hover effect
@@ -145,19 +145,19 @@ export const buttonHover = {
     scale: 1,
     transition: {
       duration: 0.2,
-      ease: "easeInOut"
-    }
+      ease: "easeInOut",
+    },
   },
   hover: {
     scale: 1.08,
     transition: {
       duration: 0.2,
-      ease: "easeInOut"
-    }
+      ease: "easeInOut",
+    },
   },
   tap: {
-    scale: 0.95
-  }
+    scale: 0.95,
+  },
 };
 
 // Image zoom on hover
@@ -166,29 +166,28 @@ export const imageZoom = {
     scale: 1,
     transition: {
       duration: 0.4,
-      ease: "easeInOut"
-    }
+      ease: "easeInOut",
+    },
   },
   hover: {
     scale: 1.1,
     transition: {
       duration: 0.4,
-      ease: "easeInOut"
-    }
-  }
+      ease: "easeInOut",
+    },
+  },
 };
 
 // Viewport configuration for scroll animations
 export const viewport = {
   once: true,
-  amount: 0.2,
-  margin: "-50px"
+  amount: 0.1,
 };
 
 // Viewport for elements that need more visibility
 export const viewportHigh = {
   once: true,
-  amount: 0.5
+  amount: 0.5,
 };
 
 // Page transition
@@ -199,17 +198,17 @@ export const pageTransition = {
     y: 0,
     transition: {
       duration: 0.5,
-      ease: "easeOut"
-    }
+      ease: "easeOut",
+    },
   },
   exit: {
     opacity: 0,
     y: -20,
     transition: {
       duration: 0.3,
-      ease: "easeIn"
-    }
-  }
+      ease: "easeIn",
+    },
+  },
 };
 
 // Text reveal animation
@@ -221,9 +220,9 @@ export const textReveal = {
     transition: {
       duration: 0.6,
       delay,
-      ease: "easeOut"
-    }
-  })
+      ease: "easeOut",
+    },
+  }),
 };
 
 // Floating animation for decorative elements
@@ -233,9 +232,9 @@ export const floating = {
     transition: {
       duration: 3,
       repeat: Infinity,
-      ease: "easeInOut"
-    }
-  }
+      ease: "easeInOut",
+    },
+  },
 };
 
 // Pulse animation
@@ -245,7 +244,7 @@ export const pulse = {
     transition: {
       duration: 2,
       repeat: Infinity,
-      ease: "easeInOut"
-    }
-  }
+      ease: "easeInOut",
+    },
+  },
 };

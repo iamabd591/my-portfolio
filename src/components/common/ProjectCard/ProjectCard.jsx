@@ -10,7 +10,7 @@ const ProjectCard = ({ project }) => {
 
   return (
     <motion.div
-      className="group relative bg-[#1b1b1b] rounded-xl overflow-hidden border border-white/10 cursor-pointer h-full flex flex-col"
+      className="group relative bg-[#1b1b1b] rounded-xl overflow-hidden border border-white/10 cursor-pointer min-h-[400px] h-full flex flex-col w-full"
       whileHover={{ y: -8, borderColor: "rgba(200, 19, 162, 0.4)" }}
       transition={{ duration: 0.3, ease: "easeOut" }}
     >

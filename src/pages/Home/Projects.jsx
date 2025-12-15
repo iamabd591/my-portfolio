@@ -15,7 +15,7 @@ const Projects = () => {
 
   return (
     <section
-      className="w-full min-h-screen bg-primary flex flex-col items-center justify-center py-20 px-6"
+      className="w-full min-h-screen bg-primary flex flex-col items-center justify-center py-20 px-4 md:px-6"
       id="projects"
     >
       <motion.div
@@ -41,7 +41,7 @@ const Projects = () => {
       </motion.div>
 
       <motion.div
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 max-w-7xl w-full px-4 md:px-0"
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 max-w-7xl w-full"
         variants={staggerContainer}
         whileInView="visible"
         viewport={viewport}

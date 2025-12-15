@@ -55,7 +55,7 @@ function Footer() {
                 className="mt-1 flex-shrink-0 group-hover:scale-110 transition-transform"
                 size={18}
               />
-              <span className="text-sm">Pakistan</span>
+              <span className="text-sm">Lahore, Pakistan</span>
             </motion.div>
           </motion.div>
 
