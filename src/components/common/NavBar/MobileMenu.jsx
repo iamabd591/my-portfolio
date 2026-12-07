@@ -1,32 +1,28 @@
-import ContactButton from "./ContactButton";
 import { IoClose } from "react-icons/io5";
-import ThemeToggle from "../ThemeToggle";
 import { motion } from "framer-motion";
 import NavLinks from "./NavLinks";
 
 const MobileMenu = ({ handleToggle }) => {
   return (
     <motion.div
-      className="fixed inset-0 min-h-dvh bg-background text-foreground flex flex-col justify-center items-center gap-14 text-xl font-semibold z-40"
-      transition={{ duration: 0.5, ease: "easeInOut" }}
-      initial={{ x: "100%", opacity: 0 }}
-      exit={{ x: "100%", opacity: 0 }}
-      animate={{ x: 0, opacity: 1 }}
+      className="fixed inset-0 min-h-dvh bg-background/95 backdrop-blur-xl text-foreground flex flex-col justify-center items-center gap-14 z-40"
+      transition={{ duration: 0.45, ease: "easeInOut" }}
+      initial={{ opacity: 0, y: -12 }}
+      exit={{ opacity: 0, y: -12 }}
+      animate={{ opacity: 1, y: 0 }}
       key="mobileMenu"
     >
-      <div className="absolute top-8 right-8 flex items-center gap-4">
-        <ThemeToggle />
-        <button
-          className="text-3xl text-foreground hover:text-red-400 transition"
-          onClick={handleToggle}
-          aria-label="Close menu"
-        >
-          <IoClose />
-        </button>
-      </div>
+      <button
+        className="absolute top-8 right-8 text-3xl text-foreground hover:text-red-400 transition"
+        onClick={handleToggle}
+        aria-label="Close menu"
+      >
+        <IoClose />
+      </button>
 
-      <NavLinks onClick={handleToggle} />
-      <ContactButton onClick={handleToggle} mobile />
+      <div className="nav-glass rounded-3xl px-10 py-12">
+        <NavLinks onClick={handleToggle} variant="stack" />
+      </div>
     </motion.div>
   );
 };

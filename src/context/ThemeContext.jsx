@@ -10,7 +10,7 @@ import {
 const ThemeContext = createContext(null);
 
 const THEME_COLORS = {
-  dark: "#000000",
+  dark: "#101010",
   light: "#f5f5f7",
 };
 
