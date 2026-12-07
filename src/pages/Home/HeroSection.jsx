@@ -1,5 +1,5 @@
 import SkillsMarquee from "../../components/common/SkillsMarquee";
-import { FaGithub, FaLinkedin, FaMedium } from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
 
 const socials = [
   { href: "https://github.com/iamabd591", label: "GitHub", icon: FaGithub },
@@ -8,7 +8,11 @@ const socials = [
     label: "LinkedIn",
     icon: FaLinkedin,
   },
-  { href: "https://medium.com/", label: "Medium", icon: FaMedium },
+  {
+    href: "mailto:buttabdulhannan708@gmail.com",
+    label: "Email",
+    icon: FaEnvelope,
+  },
 ];
 
 const HeroSection = () => {
@@ -29,18 +33,23 @@ const HeroSection = () => {
             </div>
 
             <div className="flex items-center gap-4">
-              {socials.map(({ href, label, icon: Icon }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#1a1a1a] text-white transition-opacity hover:opacity-80"
-                >
-                  <Icon className="text-xl" />
-                </a>
-              ))}
+              {socials.map(({ href, label, icon: Icon }) => {
+                const isEmail = href.startsWith("mailto:");
+                return (
+                  <a
+                    key={label}
+                    href={href}
+                    {...(!isEmail && {
+                      target: "_blank",
+                      rel: "noopener noreferrer",
+                    })}
+                    aria-label={label}
+                    className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#1a1a1a] text-white transition-opacity hover:opacity-80"
+                  >
+                    <Icon className="text-xl" />
+                  </a>
+                );
+              })}
             </div>
           </div>
 
