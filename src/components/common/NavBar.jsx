@@ -10,8 +10,8 @@ const NavBar = () => {
   const handleToggle = () => setIsOpen((prev) => !prev);
 
   return (
-    <nav className="sticky top-0 z-50 w-full px-4 sm:px-6 py-4">
-      <div className="relative flex items-center justify-end min-h-12">
+    <nav className="sticky top-0 z-50 w-full px-4 sm:px-6 pt-5 pb-3 sm:pt-6 sm:pb-4">
+      <div className="relative flex items-center justify-end min-h-11">
         <div
           className="nav-glass hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 items-center
             min-w-[min(90vw,42rem)] justify-center rounded-full px-4 lg:px-6 py-2"

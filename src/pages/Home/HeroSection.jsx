@@ -1,66 +1,61 @@
-import { slideLeft, slideRight, staggerContainer } from "../../lib/animations";
-import MsgButton from "../../components/common/MsgButton";
-import profile from "../../assets/images/profile.jpg";
-import { motion } from "framer-motion";
+import SkillsMarquee from "../../components/common/SkillsMarquee";
+import { FaGithub, FaLinkedin, FaMedium } from "react-icons/fa";
+
+const socials = [
+  { href: "https://github.com/iamabd591", label: "GitHub", icon: FaGithub },
+  {
+    href: "https://www.linkedin.com/in/abdul-hanan-butt/",
+    label: "LinkedIn",
+    icon: FaLinkedin,
+  },
+  { href: "https://medium.com/", label: "Medium", icon: FaMedium },
+];
 
 const HeroSection = () => {
   return (
-    <motion.section
-      className="flex flex-col lg:flex-row justify-center items-center w-full min-h-dvh px-6 lg:px-10 gap-8"
-      variants={staggerContainer}
-      animate="visible"
-      initial="hidden"
-    >
-      <motion.div
-        className="w-full lg:w-1/2 flex flex-col justify-center items-start text-left gap-5"
-        variants={slideLeft}
-      >
-        <motion.h1
-          className="text-5xl md:text-6xl lg:text-7xl font-bold capitalize bg-gradient-to-r from-secondary to-200 bg-clip-text text-transparent leading-tight"
-          variants={slideLeft}
-        >
-          React Developer
-        </motion.h1>
+    <section className="flex w-full flex-col">
+      <div className="px-6 pt-8 pb-10 sm:px-10 sm:pt-10 sm:pb-12 lg:px-20 xl:px-28">
+        <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-8 md:grid-cols-2 md:gap-12 lg:gap-16">
+          <div className="flex flex-col gap-6 sm:gap-8">
+            <div className="space-y-3">
+              <p className="text-base text-muted sm:text-lg">
+                Hi, I&apos;m Abdul Hanan
+              </p>
+              <h1 className="text-5xl font-bold leading-[1.05] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
+                Software
+                <br />
+                Developer
+              </h1>
+            </div>
 
-        <motion.h2
-          className="text-foreground text-3xl md:text-4xl lg:text-5xl font-semibold leading-snug capitalize"
-          variants={slideLeft}
-        >
-          Provide perfect <br /> mobile & web experiences
-        </motion.h2>
+            <div className="flex items-center gap-4">
+              {socials.map(({ href, label, icon: Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#1a1a1a] text-white transition-opacity hover:opacity-80"
+                >
+                  <Icon className="text-xl" />
+                </a>
+              ))}
+            </div>
+          </div>
 
-        <motion.p
-          className="text-muted text-base md:text-lg leading-relaxed text-justify"
-          variants={slideLeft}
-        >
-          I'm{" "}
-          <span className="font-semibold text-secondary cursor-pointer">
-            Abdul Hanan
-          </span>{" "}
-          a React and React Native developer who is interested about creating
-          scalable, high-performing apps with outstanding user experiences.
-          Additionally, I have practical backend development experience, which
-          enables me to develop complete end-to-end solutions.
-        </motion.p>
+          <div className="flex md:items-center">
+            <p className="max-w-md text-xl sm:text-2xl md:text-3xl">
+              Transforming ideas into interactive and seamless digital
+              experiences with cutting-edge{" "}
+              <span className="text-[#a78bfa]">development</span> technologies.
+            </p>
+          </div>
+        </div>
+      </div>
 
-        <motion.div variants={slideLeft}>
-          <MsgButton />
-        </motion.div>
-      </motion.div>
-
-      <motion.div
-        className="w-full lg:w-1/3 flex lg:justify-center items-center"
-        variants={slideRight}
-      >
-        <motion.img
-          className="rounded-xl object-cover w-[280px] h-[280px] md:w-[400px] md:h-[400px] lg:w-[500px] lg:h-[500px] shadow-lg shadow-secondary cursor-pointer"
-          transition={{ duration: 0.3, ease: "easeInOut" }}
-          whileHover={{ scale: 1.05 }}
-          alt="Abdul Hanan"
-          src={profile}
-        />
-      </motion.div>
-    </motion.section>
+      <SkillsMarquee />
+    </section>
   );
 };
 
