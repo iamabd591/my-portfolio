@@ -1,3 +1,4 @@
+import { BRAND_SECONDARY } from "../../lib/brand";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 
@@ -44,7 +45,7 @@ const PageLinks = ({ title = "Links", links = [] }) => {
       initial="hidden"
     >
       <motion.h3
-        className="text-xl sm:text-2xl font-semibold mb-4 sm:mb-6"
+        className="text-xl sm:text-2xl font-semibold mb-4 sm:mb-6 text-foreground"
         variants={itemVariants}
       >
         {title}
@@ -56,21 +57,21 @@ const PageLinks = ({ title = "Links", links = [] }) => {
             variants={itemVariants}
             whileHover={{
               transition: { duration: 0.2 },
-              color: "#c813a2",
+              color: BRAND_SECONDARY,
               x: 5,
             }}
           >
             {link.isAnchor ? (
               <a
                 href={link.href}
-                className="hover:text-200 transition-colors text-sm sm:text-base block"
+                className="text-muted hover:text-200 transition-colors text-sm sm:text-base block"
               >
                 {link.label}
               </a>
             ) : (
               <Link
                 to={link.href}
-                className="hover:text-200 transition-colors text-sm sm:text-base block"
+                className="text-muted hover:text-200 transition-colors text-sm sm:text-base block"
               >
                 {link.label}
               </Link>

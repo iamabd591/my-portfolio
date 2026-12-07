@@ -16,21 +16,21 @@ const HeroSection = () => {
         variants={slideLeft}
       >
         <motion.h1
-          className="text-5xl md:text-6xl lg:text-7xl font-bold capitalize bg-gradient-to-r from-[#c813a2] to-[#9068ef] bg-clip-text text-transparent leading-tight"
+          className="text-5xl md:text-6xl lg:text-7xl font-bold capitalize bg-gradient-to-r from-secondary to-200 bg-clip-text text-transparent leading-tight"
           variants={slideLeft}
         >
           React Developer
         </motion.h1>
 
         <motion.h2
-          className="text-white text-3xl md:text-4xl lg:text-5xl font-semibold leading-snug capitalize"
+          className="text-foreground text-3xl md:text-4xl lg:text-5xl font-semibold leading-snug capitalize"
           variants={slideLeft}
         >
           Provide perfect <br /> mobile & web experiences
         </motion.h2>
 
         <motion.p
-          className="text-gray-300 text-base md:text-lg leading-relaxed text-justify"
+          className="text-muted text-base md:text-lg leading-relaxed text-justify"
           variants={slideLeft}
         >
           I'm{" "}
@@ -53,7 +53,7 @@ const HeroSection = () => {
         variants={slideRight}
       >
         <motion.img
-          className="rounded-xl object-cover w-[280px] h-[280px] md:w-[400px] md:h-[400px] lg:w-[500px] lg:h-[500px] shadow-lg shadow-[#c813a2] cursor-pointer"
+          className="rounded-xl object-cover w-[280px] h-[280px] md:w-[400px] md:h-[400px] lg:w-[500px] lg:h-[500px] shadow-lg shadow-secondary cursor-pointer"
           transition={{ duration: 0.3, ease: "easeInOut" }}
           whileHover={{ scale: 1.05 }}
           alt="Abdul Hanan"

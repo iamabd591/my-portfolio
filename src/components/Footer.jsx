@@ -22,7 +22,7 @@ function Footer() {
   };
 
   return (
-    <footer className="relative bg-gradient-to-b from-primary via-300 to-black text-white overflow-hidden">
+    <footer className="relative bg-gradient-to-b from-background via-300 to-card text-foreground overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-br from-secondary/5 via-transparent to-200/5 pointer-events-none" />
       <div className="absolute top-0 left-0 w-64 h-64 bg-secondary/10 rounded-full blur-3xl animate-pulse" />
       <div
@@ -42,12 +42,12 @@ function Footer() {
             <h3 className="text-2xl sm:text-3xl font-bold mb-4 bg-gradient-to-r from-secondary to-200 bg-clip-text text-transparent">
               Abdul Hanan
             </h3>
-            <p className="text-gray-300 text-sm sm:text-base leading-relaxed mb-6">
+            <p className="text-muted text-sm sm:text-base leading-relaxed mb-6">
               Full Stack Developer passionate about creating beautiful,
               functional web experiences.
             </p>
             <motion.div
-              className="flex items-start gap-3 text-gray-400 hover:text-100 transition-colors group"
+              className="flex items-start gap-3 text-muted hover:text-100 transition-colors group"
               whileHover={{ x: 5 }}
               transition={{ duration: 0.2 }}
             >
@@ -70,7 +70,7 @@ function Footer() {
             </h3>
             <div className="space-y-4">
               <motion.a
-                className="flex items-center gap-3 text-gray-300 hover:text-secondary transition-colors group"
+                className="flex items-center gap-3 text-muted hover:text-secondary transition-colors group"
                 href="mailto:buttabdulhannan708@gmail.com"
                 transition={{ duration: 0.2 }}
                 whileHover={{ x: 5 }}
@@ -83,7 +83,7 @@ function Footer() {
                 </span>
               </motion.a>
               <motion.a
-                className="flex items-center gap-3 text-gray-300 hover:text-secondary transition-colors group"
+                className="flex items-center gap-3 text-muted hover:text-secondary transition-colors group"
                 transition={{ duration: 0.2 }}
                 href="tel:+923351338139"
                 whileHover={{ x: 5 }}
@@ -116,7 +116,7 @@ function Footer() {
           initial={{ opacity: 0, y: 20 }}
           viewport={viewport}
         >
-          <p className="text-gray-400 text-sm sm:text-base flex items-center gap-2 flex-wrap justify-center sm:justify-start">
+          <p className="text-muted text-sm sm:text-base flex items-center gap-2 flex-wrap justify-center sm:justify-start">
             © {new Date().getFullYear()} Abdul Hanan.
             <motion.span
               transition={{ duration: 1, repeat: Infinity, repeatDelay: 1 }}

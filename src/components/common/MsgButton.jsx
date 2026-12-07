@@ -12,17 +12,17 @@ function MsgButton() {
   return (
     <motion.button
       className="group relative w-60 h-16 flex items-center justify-between px-6 rounded-full
-      bg-gradient-to-r from-[#c813a2] to-[#9068ef] text-white font-semibold cursor-pointer"
+      bg-gradient-to-r from-secondary to-200 text-white font-semibold cursor-pointer"
       onClick={handleWhatsAppClick}
-      whileHover={{ 
+      whileHover={{
         scale: 1.05,
-        boxShadow: "0 10px 30px rgba(200, 19, 162, 0.4)"
+        boxShadow: "0 10px 30px rgba(200, 19, 162, 0.4)",
       }}
       whileTap={{ scale: 0.95 }}
       transition={{ duration: 0.2 }}
     >
       <span className="text-lg capitalize tracking-wide">Let's talk now</span>
-      <motion.span 
+      <motion.span
         className="w-10 h-10 bg-white rounded-full flex justify-center items-center text-black"
         whileHover={{ rotate: 360 }}
         transition={{ duration: 0.6 }}

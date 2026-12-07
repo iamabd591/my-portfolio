@@ -1,10 +1,10 @@
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import { BRAND_SECONDARY } from "../../../lib/brand";
 import { motion } from "framer-motion";
 import ResumePdf from "../../../assets/Doc/Abdul Hanan Resume.pdf";
 
 const NavLinks = ({ onClick }) => {
   const location = useLocation();
-  const navigate = useNavigate();
 
   const links = [
     { to: "/", label: "Home" },
@@ -32,7 +32,7 @@ const NavLinks = ({ onClick }) => {
         <motion.div
           whileHover={{
             transition: { duration: 0.2 },
-            color: "#c813a2",
+            color: BRAND_SECONDARY,
             scale: 1.05,
           }}
           variants={linkVariants}
@@ -44,14 +44,14 @@ const NavLinks = ({ onClick }) => {
               href={to}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-white font-semibold"
+              className="text-foreground font-semibold"
               onClick={onClick}
             >
               {label}
             </a>
           ) : (
             <Link
-              className="text-white font-semibold"
+              className="text-foreground font-semibold"
               to={to}
               onClick={(e) => {
                 if (to.startsWith("/#") && location.pathname === "/") {

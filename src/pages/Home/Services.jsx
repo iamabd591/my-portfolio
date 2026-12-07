@@ -9,14 +9,14 @@ function Services() {
     {
       description:
         "Using React.js and modern frontend technologies, create web applications that are responsive, scalable, and quick. For long-term growth, I place a high priority on stable codebases, clean architecture, and performance optimization.",
-      icon: <SlScreenDesktop className="text-4xl text-[#c813a2]" />,
+      icon: <SlScreenDesktop className="text-4xl text-secondary" />,
       title: "Web Development",
       id: 1,
     },
     {
       description:
         "Using React Native to create high-performance cross-platform mobile apps that provide native-like experiences on iOS and Android while keeping a single, effective codebase.",
-      icon: <SlScreenSmartphone className="text-4xl text-[#c813a2]" />,
+      icon: <SlScreenSmartphone className="text-4xl text-secondary" />,
       title: "Mobile Development",
       id: 2,
     },
@@ -24,7 +24,7 @@ function Services() {
       description:
         "Ensuring strong visibility and performance across search engines through clean code, on-page and off-page and technical SEO. Focused on building quality backlinks, improving site speed, and creating SEO-friendly site structures that boost user engagement and conversions.",
       icon: (
-        <AiOutlineFundProjectionScreen className="text-4xl text-[#c813a2]" />
+        <AiOutlineFundProjectionScreen className="text-4xl text-secondary" />
       ),
       title: "SEO",
       id: 3,
@@ -33,7 +33,7 @@ function Services() {
 
   return (
     <section
-      className="w-full h-full bg-primary flex flex-col justify-center items-center py-20 px-6"
+      className="w-full h-full bg-background flex flex-col justify-center items-center py-20 px-6"
       id="services"
     >
       <motion.div
@@ -43,13 +43,13 @@ function Services() {
         variants={slideUp}
         initial="hidden"
       >
-        <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
+        <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
           Look at my{" "}
-          <span className="bg-gradient-to-r from-[#c813a2] to-[#9068ef] bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-secondary to-200 bg-clip-text text-transparent">
             Services
           </span>
         </h1>
-        <p className="text-gray-200 text-base md:text-xl leading-relaxed">
+        <p className="text-muted text-base md:text-xl leading-relaxed">
           If you're looking for someone who can help you build a strong digital
           presence,
           <br className="hidden md:block" /> you're in the right place.

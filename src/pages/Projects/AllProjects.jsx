@@ -21,7 +21,7 @@ const AllProjects = () => {
   return (
     <>
       <motion.div
-        className="w-full min-h-screen bg-primary flex flex-col items-center"
+        className="w-full min-h-screen bg-background flex flex-col items-center"
         variants={pageTransition}
         initial="initial"
         animate="animate"
@@ -30,13 +30,13 @@ const AllProjects = () => {
         <Header />
         <section className="py-20 px-6">
           <motion.h2
-            className="text-3xl md:text-4xl font-bold text-white mb-10 text-center"
+            className="text-3xl md:text-4xl font-bold text-foreground mb-10 text-center"
             initial={{ opacity: 0, y: -30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
             All{" "}
-            <span className="bg-gradient-to-r from-[#c813a2] to-[#9068ef] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-secondary to-200 bg-clip-text text-transparent">
               Projects
             </span>
           </motion.h2>

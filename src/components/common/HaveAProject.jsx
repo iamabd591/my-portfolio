@@ -51,7 +51,7 @@ const HaveAProject = () => {
 
   return (
     <motion.section
-      className="w-full min-h-screen bg-gradient-to-br from-gray-900 via-purple-900 to-gray-900 flex flex-col justify-center items-center py-20 px-6 relative overflow-hidden"
+      className="w-full min-h-screen bg-gradient-to-br from-background via-200/25 to-background dark:from-gray-900 dark:via-purple-900 dark:to-gray-900 flex flex-col justify-center items-center py-20 px-6 relative overflow-hidden"
       viewport={{ once: true, amount: 0.3 }}
       variants={containerVariants}
       whileInView="visible"
@@ -84,17 +84,17 @@ const HaveAProject = () => {
 
       <div className="relative z-10 max-w-4xl mx-auto text-center">
         <h2
-          className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white mb-8 leading-tight"
+          className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-foreground mb-8 leading-tight"
           variants={textVariants}
         >
           Have projects in mind? <br />
-          <span className="bg-gradient-to-r from-[#c813a2] to-[#9068ef] bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-secondary to-200 bg-clip-text text-transparent">
             Let's work together
           </span>
         </h2>
 
         <p
-          className="text-gray-300 text-lg sm:text-xl md:text-2xl mb-12 max-w-3xl mx-auto leading-relaxed"
+          className="text-muted text-lg sm:text-xl md:text-2xl mb-12 max-w-3xl mx-auto leading-relaxed"
           variants={textVariants}
         >
           I'm Abdul Hanan — a React Developer helping startups build performant,
@@ -107,7 +107,7 @@ const HaveAProject = () => {
       </div>
 
       <div
-        className="absolute top-10 left-10 w-4 h-4 bg-white rounded-full opacity-60"
+        className="absolute top-10 left-10 w-4 h-4 bg-foreground rounded-full opacity-60"
         animate={{
           opacity: [0.6, 1, 0.6],
           scale: [1, 1.2, 1],

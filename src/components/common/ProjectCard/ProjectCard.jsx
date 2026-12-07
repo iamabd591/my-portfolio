@@ -10,7 +10,7 @@ const ProjectCard = ({ project }) => {
 
   return (
     <motion.div
-      className="group relative bg-[#1b1b1b] rounded-xl overflow-hidden border border-white/10 cursor-pointer min-h-[400px] h-full flex flex-col w-full"
+      className="group relative bg-card rounded-xl overflow-hidden border border-border cursor-pointer min-h-[400px] h-full flex flex-col w-full"
       whileHover={{ y: -8, borderColor: "rgba(200, 19, 162, 0.4)" }}
       transition={{ duration: 0.3, ease: "easeOut" }}
     >
@@ -26,8 +26,8 @@ const ProjectCard = ({ project }) => {
 
       <div className="p-5 flex flex-col gap-3 flex-grow">
         <div>
-          <h3 className="text-lg font-semibold text-white">{title}</h3>
-          <p className="font-semibold bg-gradient-to-r from-[#c813a2] to-[#9068ef] bg-clip-text text-transparent">
+          <h3 className="text-lg font-semibold text-foreground">{title}</h3>
+          <p className="font-semibold bg-gradient-to-r from-secondary to-200 bg-clip-text text-transparent">
             {company} • {type}
           </p>
         </div>
@@ -36,18 +36,17 @@ const ProjectCard = ({ project }) => {
           {technologies.map((tech, index) => (
             <motion.div
               key={index}
-              className="flex items-center gap-2 bg-primary/20 px-3 py-1.5 rounded-md backdrop-blur-sm border border-white/10"
+              className="flex items-center gap-2 bg-glass px-3 py-1.5 rounded-md backdrop-blur-sm border border-border"
               transition={{ duration: 0.2 }}
               whileHover={{
-                backgroundColor: "rgba(255, 255, 255, 0.1)",
                 borderColor: "rgba(200, 19, 162, 0.3)",
                 scale: 1.05,
               }}
             >
               {techIcons[tech] || (
-                <span className="text-xs text-gray-400">{tech}</span>
+                <span className="text-xs text-muted">{tech}</span>
               )}
-              <span className="text-xs text-gray-300 font-medium">{tech}</span>
+              <span className="text-xs text-muted font-medium">{tech}</span>
             </motion.div>
           ))}
         </div>

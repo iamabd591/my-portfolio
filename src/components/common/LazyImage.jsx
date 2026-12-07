@@ -48,8 +48,8 @@ const LazyImage = ({
       )}
 
       {hasError && (
-        <div className="absolute inset-0 bg-gray-800 flex items-center justify-center">
-          <span className="text-gray-400 text-sm">Image failed to load</span>
+        <div className="absolute inset-0 bg-card flex items-center justify-center">
+          <span className="text-muted text-sm">Image failed to load</span>
         </div>
       )}
     </div>

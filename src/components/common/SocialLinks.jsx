@@ -29,7 +29,7 @@ const SocialLinks = ({ title = "Social Accounts", links = [] }) => {
     },
     {
       href: "https://github.com/iamabd591",
-      hoverColor: "#ffffff",
+      hoverColor: "#6e40c9",
       ariaLabel: "GitHub",
       icon: FaGithub,
     },
@@ -76,7 +76,7 @@ const SocialLinks = ({ title = "Social Accounts", links = [] }) => {
       initial="hidden"
     >
       <motion.h3
-        className="text-xl sm:text-2xl font-semibold mb-4 sm:mb-6"
+        className="text-xl sm:text-2xl font-semibold mb-4 sm:mb-6 text-foreground"
         variants={itemVariants}
       >
         {title}
@@ -89,7 +89,7 @@ const SocialLinks = ({ title = "Social Accounts", links = [] }) => {
           const IconComponent = link.icon;
           return (
             <motion.a
-              className="text-gray-400 transition-all duration-300 mb-2"
+              className="text-muted transition-all duration-300 mb-2"
               aria-label={link.ariaLabel}
               whileTap={{ scale: 0.9 }}
               rel="noopener noreferrer"

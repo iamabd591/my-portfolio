@@ -34,11 +34,11 @@ const ProjectDetail = () => {
   const closeLightbox = () => setLightboxIndex(-1);
 
   return (
-    <div className="min-h-screen bg-primary">
+    <div className="min-h-screen bg-background">
       <NavBar />
-      <div className="text-white py-16 px-6 md:px-12">
+      <div className="text-foreground py-16 px-6 md:px-12">
         <button
-          className="flex items-center gap-2 text-gray-300 hover:text-white transition mb-8 cursor-pointer"
+          className="flex items-center gap-2 text-muted hover:text-foreground transition mb-8 cursor-pointer"
           onClick={() => navigate(-1)}
         >
           <FaArrowLeftLong className="text-sm" /> Back
@@ -58,27 +58,27 @@ const ProjectDetail = () => {
               {project.title}
             </h1>
 
-            <div className="flex flex-wrap items-center gap-4 text-sm text-white">
-              <span className="px-3 py-1 bg-white/5 border border-200/30 rounded-md">
+            <div className="flex flex-wrap items-center gap-4 text-sm text-foreground">
+              <span className="px-3 py-1 bg-glass border border-200/30 rounded-md">
                 {project.company}
               </span>
-              <span className="px-3 py-1 bg-white/5 border border-200/30 rounded-md">
+              <span className="px-3 py-1 bg-glass border border-200/30 rounded-md">
                 {project.type}
               </span>
-              <span className="px-3 py-1 bg-white/5 border border-200/30 rounded-md">
+              <span className="px-3 py-1 bg-glass border border-200/30 rounded-md">
                 Team: {project.teamMembers}
               </span>
             </div>
           </div>
 
-          <p className="text-gray-300 leading-relaxed text-[15px] md:text-base mb-12 text-justify">
+          <p className="text-muted leading-relaxed text-[15px] md:text-base mb-12 text-justify">
             {project.description}
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-14">
             {project.images.map((img, index) => (
               <div
-                className="overflow-hidden rounded-xl border border-white/10 cursor-pointer"
+                className="overflow-hidden rounded-xl border border-border cursor-pointer"
                 onClick={() => openLightbox(index)}
                 key={index}
               >
@@ -92,17 +92,17 @@ const ProjectDetail = () => {
           </div>
 
           <div>
-            <h2 className="text-xl font-semibold mb-4 text-white/90">
+            <h2 className="text-xl font-semibold mb-4 text-foreground/90">
               Technologies Used
             </h2>
             <div className="flex flex-wrap gap-3">
               {project.technologies.map((tech, index) => (
                 <span
                   key={index}
-                  className="flex justify-between items-center gap-x-2 px-3 py-1.5 bg-gradient-to-r from-sky-500/20 to-violet-500/20 border border-white/10 text-sm text-gray-200 rounded-md"
+                  className="flex justify-between items-center gap-x-2 px-3 py-1.5 bg-gradient-to-r from-sky-500/20 to-violet-500/20 border border-border text-sm text-muted rounded-md"
                 >
                   {techIcons[tech]}
-                  <span className="text-xs text-gray-300 font-medium">
+                  <span className="text-xs text-muted font-medium">
                     {tech}
                   </span>
                 </span>

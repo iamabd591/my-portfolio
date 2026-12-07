@@ -1,11 +1,79 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-secondary: #c813a2;
-  --color-primary: #000000;
   --color-100: #e46292;
   --color-200: #9068ef;
-  --color-300: #191919;
+
+  --color-primary: var(--theme-primary);
+  --color-300: var(--theme-300);
+  --color-background: var(--theme-background);
+  --color-foreground: var(--theme-foreground);
+  --color-muted: var(--theme-muted);
+  --color-card: var(--theme-card);
+  --color-border: var(--theme-border);
+  --color-surface: var(--theme-surface);
+  --color-glass: var(--theme-glass);
+  --color-glass-border: var(--theme-glass-border);
+  --color-input: var(--theme-input);
+}
+
+/* Dark (default / current look) */
+:root,
+.dark {
+  color-scheme: dark;
+  --theme-primary: #000000;
+  --theme-300: #191919;
+  --theme-background: #000000;
+  --theme-foreground: #ffffff;
+  --theme-muted: #d1d5db;
+  --theme-card: #1b1b1b;
+  --theme-border: rgba(255, 255, 255, 0.1);
+  --theme-surface: #ffffff;
+  --theme-glass: rgba(255, 255, 255, 0.1);
+  --theme-glass-border: rgba(255, 255, 255, 0.2);
+  --theme-input: rgba(255, 255, 255, 0.2);
+}
+
+/* Light */
+.light {
+  color-scheme: light;
+  --theme-primary: #f5f5f7;
+  --theme-300: #ebebef;
+  --theme-background: #f5f5f7;
+  --theme-foreground: #111111;
+  --theme-muted: #4b5563;
+  --theme-card: #ffffff;
+  --theme-border: rgba(0, 0, 0, 0.1);
+  --theme-surface: #ffffff;
+  --theme-glass: rgba(0, 0, 0, 0.04);
+  --theme-glass-border: rgba(0, 0, 0, 0.12);
+  --theme-input: rgba(0, 0, 0, 0.05);
+}
+
+/* Circular theme reveal: expands from toggle (top-right) toward bottom-left */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+.theme-reveal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  pointer-events: none;
+  transition: clip-path 0.7s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* Prevent horizontal overflow from animations */
@@ -13,6 +81,8 @@ html,
 body {
   overflow-x: hidden;
   width: 100%;
+  background-color: var(--theme-background);
+  color: var(--theme-foreground);
 }
 
 html {

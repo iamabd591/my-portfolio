@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 const AboutMe = () => {
   return (
     <section
-      className="w-full h-full bg-white flex justify-center items-center py-20 px-6"
+      className="w-full h-full bg-surface flex justify-center items-center py-20 px-6"
       id="about"
     >
       <div className="max-w-6xl mx-auto">
@@ -23,7 +23,7 @@ const AboutMe = () => {
               whileHover={{ scale: 1.05 }}
               className="relative"
             >
-              <div className="w-80 h-80 rounded-full shadow-2xl border-4 border-white overflow-hidden">
+              <div className="w-80 h-80 rounded-full shadow-2xl border-4 border-background overflow-hidden">
                 <LazyImage
                   className="w-full h-full"
                   src={profile}
@@ -42,7 +42,7 @@ const AboutMe = () => {
             initial="hidden"
           >
             <motion.h2
-              className="text-5xl font-bold text-300 mb-6 tracking-tight"
+              className="text-5xl font-bold text-neutral-900 mb-6 tracking-tight"
               variants={slideRight}
             >
               About Me

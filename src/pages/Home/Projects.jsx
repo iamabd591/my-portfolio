@@ -15,7 +15,7 @@ const Projects = () => {
 
   return (
     <section
-      className="w-full min-h-screen bg-primary flex flex-col items-center justify-center py-20 px-4 md:px-6"
+      className="w-full min-h-screen bg-background flex flex-col items-center justify-center py-20 px-4 md:px-6"
       id="projects"
     >
       <motion.div
@@ -25,14 +25,14 @@ const Projects = () => {
         variants={slideUp}
         initial="hidden"
       >
-        <h2 className="text-4xl md:text-5xl font-bold text-white mb-10">
+        <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-10">
           Featured
-          <span className="bg-gradient-to-r from-[#c813a2] to-[#9068ef] bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-secondary to-200 bg-clip-text text-transparent">
             {" "}
             Projects
           </span>
         </h2>
-        <p className="text-gray-200 text-base md:text-xl leading-relaxed">
+        <p className="text-muted text-base md:text-xl leading-relaxed">
           Over the years, I've partnered with startups of all sizes and various
           stages to create some truly unique products.
           <br className="hidden md:block" /> Here are a few that I feel were the
@@ -63,7 +63,7 @@ const Projects = () => {
       >
         <motion.button
           className="group relative w-60 h-16 flex items-center justify-center px-6 rounded-full
-          bg-gradient-to-r from-[#c813a2] to-[#9068ef] text-white font-semibold cursor-pointer"
+          bg-gradient-to-r from-secondary to-200 text-white font-semibold cursor-pointer"
           onClick={() => navigate("/projects")}
           variants={buttonHover}
           whileHover="hover"
