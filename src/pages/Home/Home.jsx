@@ -4,7 +4,7 @@ import Footer from "../../components/Footer";
 import Header from "../../components/Header";
 import { motion } from "framer-motion";
 import { useEffect } from "react";
-import Services from "./Services";
+import Services from "./Services/index.jsx";
 import Projects from "./Projects";
 import AboutMe from "./AboutMe";
 
