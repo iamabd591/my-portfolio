@@ -16,7 +16,7 @@ const Form = () => {
     e.preventDefault();
     const { fullname, email, message } = formData;
 
-    const phoneNumber = "+923351338139";
+    const phoneNumber = "+923114482591";
     const text = `Hello Abdul Hanan,%0A%0AName: ${fullname}%0AEmail: ${email}%0AMessage: ${message}`;
     const whatsappURL = `https://wa.me/${phoneNumber}?text=${text}`;
 

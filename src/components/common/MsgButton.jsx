@@ -3,7 +3,7 @@ import { FaArrowRight } from "react-icons/fa6";
 
 function MsgButton() {
   const handleWhatsAppClick = () => {
-    const phoneNumber = "923351338139";
+    const phoneNumber = "923114482591";
     const message = "Hi Abdul Hanan! I'd like to discuss a project with you.";
     const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
     window.open(whatsappURL, "_blank");

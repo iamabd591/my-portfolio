@@ -1,158 +1,63 @@
+import { FaWhatsapp } from "react-icons/fa";
+import { FiArrowUpRight } from "react-icons/fi";
 import { motion } from "framer-motion";
-import MsgButton from "./MsgButton";
+import { slideLeft, slideRight, viewport } from "../../lib/animations";
+
+const WHATSAPP_URL =
+  "https://wa.me/923114482591?text=" +
+  encodeURIComponent("Hi Abdul Hanan! I'd like to discuss a project with you.");
 
 const HaveAProject = () => {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        duration: 0.6,
-        staggerChildren: 0.3,
-      },
-    },
-  };
-
-  const textVariants = {
-    hidden: { opacity: 0, y: 50 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.8,
-        ease: "easeOut",
-      },
-    },
-  };
-
-  const buttonVariants = {
-    hidden: { opacity: 0, scale: 0.8 },
-    visible: {
-      opacity: 1,
-      scale: 1,
-      transition: {
-        duration: 0.6,
-        ease: "easeOut",
-        delay: 0.6,
-      },
-    },
-  };
-
-  const floatingVariants = {
-    animate: {
-      y: [0, -20, 0],
-      transition: {
-        duration: 3,
-        repeat: Infinity,
-        ease: "easeInOut",
-      },
-    },
-  };
-
   return (
-    <motion.section
-      className="w-full min-h-screen bg-gradient-to-br from-background via-200/25 to-background dark:from-gray-900 dark:via-purple-900 dark:to-gray-900 flex flex-col justify-center items-center py-20 px-6 relative overflow-hidden"
-      viewport={{ once: true, amount: 0.3 }}
-      variants={containerVariants}
-      whileInView="visible"
-      initial="hidden"
-    >
-      <motion.div
-        className="absolute inset-0 opacity-10"
-        transition={{ duration: 1 }}
-        animate={{ opacity: 0.1 }}
-        initial={{ opacity: 0 }}
-      >
+    <section className="w-full bg-background py-16 sm:py-20">
+      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-6 sm:px-10 lg:grid-cols-2 lg:gap-20 xl:gap-28 lg:px-20 xl:px-28">
         <motion.div
-          className="absolute top-20 left-10 w-32 h-32 bg-purple-500 rounded-full blur-xl"
-          variants={floatingVariants}
-          animate="animate"
-        ></motion.div>
-        <motion.div
-          className="absolute bottom-20 right-10 w-40 h-40 bg-pink-500 rounded-full blur-xl"
-          variants={floatingVariants}
-          animate="animate"
-          transition={{ delay: 1 }}
-        ></motion.div>
-        <motion.div
-          className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-60 h-60 bg-blue-500 rounded-full blur-2xl"
-          variants={floatingVariants}
-          transition={{ delay: 2 }}
-          animate="animate"
-        ></motion.div>
-      </motion.div>
-
-      <div className="relative z-10 max-w-4xl mx-auto text-center">
-        <h2
-          className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-foreground mb-8 leading-tight"
-          variants={textVariants}
+          className="flex flex-col gap-6"
+          variants={slideRight}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewport}
         >
-          Have projects in mind? <br />
-          <span className="bg-gradient-to-r from-secondary to-200 bg-clip-text text-transparent">
-            Let's work together
-          </span>
-        </h2>
+          <div className="h-1 w-16 rounded-full bg-200" />
+          <h2 className="text-4xl font-bold leading-tight tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+            Ready to build
+            <br />
+            something <span className="text-200">great?</span>
+          </h2>
+          <p className="max-w-md text-sm leading-relaxed text-muted sm:text-base lg:text-lg">
+            Tell me about your product idea. I help teams ship polished Flutter,
+            React Native, and React experiences — from MVP to production.
+          </p>
+        </motion.div>
 
-        <p
-          className="text-muted text-lg sm:text-xl md:text-2xl mb-12 max-w-3xl mx-auto leading-relaxed"
-          variants={textVariants}
+        <motion.div
+          variants={slideLeft}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewport}
         >
-          I'm Abdul Hanan — a React Developer helping startups build performant,
-          scalable, and visually engaging web and mobile applications.
-        </p>
-
-        <div className="flex justify-center" variants={buttonVariants}>
-          <MsgButton />
-        </div>
+          <a
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex cursor-pointer items-center gap-4 rounded-2xl border border-border bg-card px-5 py-5 transition-colors hover:border-200/40 sm:px-6"
+          >
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-200/15 text-200">
+              <FaWhatsapp className="text-xl" />
+            </span>
+            <span className="min-w-0 flex-1 text-left">
+              <span className="block text-base font-semibold text-foreground sm:text-lg">
+                Chat on WhatsApp
+              </span>
+              <span className="mt-0.5 block text-sm text-muted">
+                Quick reply within hours
+              </span>
+            </span>
+            <FiArrowUpRight className="shrink-0 text-xl text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-200" />
+          </a>
+        </motion.div>
       </div>
-
-      <div
-        className="absolute top-10 left-10 w-4 h-4 bg-foreground rounded-full opacity-60"
-        animate={{
-          opacity: [0.6, 1, 0.6],
-          scale: [1, 1.2, 1],
-        }}
-        transition={{
-          ease: "easeInOut",
-          repeat: Infinity,
-          duration: 2,
-        }}
-      ></div>
-      <div
-        className="absolute top-20 right-20 w-6 h-6 bg-purple-400 rounded-full opacity-40"
-        animate={{
-          y: [0, -15, 0],
-        }}
-        transition={{
-          repeat: Infinity,
-          ease: "easeInOut",
-          duration: 2.5,
-        }}
-      ></div>
-      <div
-        className="absolute bottom-10 left-20 w-3 h-3 bg-pink-400 rounded-full opacity-50"
-        animate={{
-          opacity: [0.5, 1, 0.5],
-          scale: [1, 1.3, 1],
-        }}
-        transition={{
-          repeat: Infinity,
-          ease: "easeInOut",
-          duration: 1.8,
-        }}
-      ></div>
-      <div
-        className="absolute bottom-20 right-10 w-5 h-5 bg-blue-400 rounded-full opacity-45"
-        animate={{
-          y: [0, -20, 0],
-        }}
-        transition={{
-          ease: "easeInOut",
-          repeat: Infinity,
-          duration: 3,
-        }}
-      ></div>
-    </motion.section>
+    </section>
   );
 };
 

@@ -56,7 +56,7 @@ const HeroSection = () => {
           <p className="text-lg text-muted sm:text-xl md:text-2xl">
             Transforming ideas into interactive and seamless digital experiences
             with cutting-edge{" "}
-            <span className="text-[#a78bfa]">development</span> technologies.
+            <span className="text-secondary">development</span> technologies.
           </p>
         </div>
       </div>

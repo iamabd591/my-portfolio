@@ -1,1 +1,1 @@
-export const BRAND_SECONDARY = "#c813a2";
+export const BRAND_SECONDARY = "#9068ef";

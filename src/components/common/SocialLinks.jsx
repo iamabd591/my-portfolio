@@ -7,7 +7,7 @@ import {
   FaGithub,
 } from "react-icons/fa";
 
-const SocialLinks = ({ title = "Social Accounts", links = [] }) => {
+const SocialLinks = ({ title = "Social Accounts", links = [], centered = false }) => {
   const defaultLinks = [
     {
       href: "https://www.facebook.com/iamabd591",
@@ -34,7 +34,7 @@ const SocialLinks = ({ title = "Social Accounts", links = [] }) => {
       icon: FaGithub,
     },
     {
-      href: "https://wa.me/923351338139",
+      href: "https://wa.me/923114482591",
       hoverColor: "#25D366",
       ariaLabel: "WhatsApp",
       icon: FaWhatsapp,
@@ -72,24 +72,27 @@ const SocialLinks = ({ title = "Social Accounts", links = [] }) => {
       viewport={{ once: true, amount: 0.3 }}
       variants={containerVariants}
       whileInView="visible"
-      className="text-left"
+      className={centered ? "text-center" : "text-left"}
       initial="hidden"
     >
       <motion.h3
-        className="text-xl sm:text-2xl font-semibold mb-4 sm:mb-6 text-foreground"
+        className="mb-4 text-xl font-semibold text-foreground sm:mb-6 sm:text-2xl"
         variants={itemVariants}
       >
         {title}
       </motion.h3>
       <motion.div
-        className="flex justify-start space-x-4 sm:space-x-6 flex-wrap"
+        className={`flex flex-wrap gap-x-5 gap-y-2 sm:gap-x-6 ${
+          centered ? "justify-center" : "justify-start"
+        }`}
         variants={containerVariants}
       >
         {socialLinks.map((link, index) => {
           const IconComponent = link.icon;
           return (
             <motion.a
-              className="text-muted transition-all duration-300 mb-2"
+              className="text-foreground transition-colors duration-300"
+              style={{ color: "var(--theme-foreground)" }}
               aria-label={link.ariaLabel}
               whileTap={{ scale: 0.9 }}
               rel="noopener noreferrer"
@@ -100,7 +103,7 @@ const SocialLinks = ({ title = "Social Accounts", links = [] }) => {
               whileHover={{
                 transition: { duration: 0.3 },
                 color: link.hoverColor,
-                scale: 1.2,
+                scale: 1.15,
                 rotate: 5,
               }}
             >

@@ -3,9 +3,9 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-secondary: #c813a2;
-  --color-100: #e46292;
-  --color-200: #9068ef;
+  --color-secondary: #9068ef;
+  --color-100: #b794f6;
+  --color-200: #6b4fd8;
 
   --color-primary: var(--theme-primary);
   --color-300: var(--theme-300);

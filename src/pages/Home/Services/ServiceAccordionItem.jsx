@@ -6,8 +6,10 @@ const ServiceAccordionItem = ({ service, isOpen, onToggle }) => {
 
   return (
     <div
-      className={`overflow-hidden rounded-2xl border border-white/10 bg-[#161616] transition-colors dark:border-white/10 dark:bg-[#161616] ${
-        isOpen ? "border-200/30" : "hover:border-white/20"
+      className={`overflow-hidden rounded-2xl border bg-card transition-colors ${
+        isOpen
+          ? "border-200/40"
+          : "border-border hover:border-200/30"
       }`}
     >
       <button
