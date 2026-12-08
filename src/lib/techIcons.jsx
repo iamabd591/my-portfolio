@@ -8,6 +8,7 @@ import {
   SiNextdotjs,
   SiStreamlit,
   SiSupabase,
+  SiFlutter,
   SiExpress,
   SiRedux,
 } from "react-icons/si";
@@ -15,6 +16,7 @@ import {
 export const techIcons = {
   "Next.js": <SiNextdotjs className="text-foreground" />,
   "React Native": <TbBrandReactNative className="text-sky-500" />,
+  "Flutter": <SiFlutter className="text-blue-500" />,
   "TanStack Query": <SiReactquery className="text-red-500" />,
   "Tailwind CSS": <SiTailwindcss className="text-sky-500" />,
   "GetStream.io": <SiStreamlit className="text-blue-400" />,

@@ -35,8 +35,8 @@ const SkillsMarquee = () => {
   const gradientColor = theme === "light" ? "#f5f5f7" : "#101010";
 
   return (
-    <div className="w-full px-6 pb-6 pt-6 opacity-80 sm:px-10 lg:px-20 xl:px-28">
-      <div className="mx-auto w-full max-w-6xl overflow-hidden">
+    <div className="mx-auto w-full max-w-6xl px-6 pb-6 pt-6 opacity-80 sm:px-10 lg:px-20 xl:px-28">
+      <div className="w-full overflow-hidden">
         <Marquee
           speed={40}
           gradient

@@ -27,9 +27,9 @@ const Home = () => {
       exit="exit"
     >
       <Header />
+      <AboutMe />
       <Services />
       <Projects />
-      <AboutMe />
       <HaveAProject />
       <Footer />
     </motion.div>
