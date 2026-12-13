@@ -1,8 +1,8 @@
 import ProjectCard from "@/components/common/ProjectCard/ProjectCard";
 import { MotionDiv, MotionH2 } from "@/lib/motion";
+import NavBar from "@/components/common/NavBar";
 import { Projects } from "@/lib/Projects";
 import Footer from "@/components/Footer";
-import Header from "@/components/Header";
 import { useEffect } from "react";
 import {
   staggerContainer,
@@ -19,18 +19,18 @@ const AllProjects = () => {
   }, []);
 
   return (
-    <>
-      <MotionDiv
-        className="w-full min-h-screen bg-background flex flex-col items-center"
-        variants={pageTransition}
-        initial="initial"
-        animate="animate"
-        exit="exit"
-      >
-        <Header />
-        <section className="py-20 px-6">
+    <MotionDiv
+      className="flex w-full min-h-screen flex-col bg-background"
+      variants={pageTransition}
+      initial="initial"
+      animate="animate"
+      exit="exit"
+    >
+      <NavBar />
+      <section className="section-y w-full">
+        <div className="page-wrap flex flex-col items-center">
           <MotionH2
-            className="text-3xl md:text-4xl font-bold text-foreground mb-10 text-center"
+            className="type-section mb-10 text-center sm:mb-14"
             initial={{ opacity: 0, y: -30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
@@ -41,22 +41,22 @@ const AllProjects = () => {
             </span>
           </MotionH2>
           <MotionDiv
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 w-full sm:px-8 md:px-10"
+            className="grid w-full grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-10"
             variants={staggerContainer}
             viewport={viewport}
             animate="visible"
             initial="hidden"
           >
-            {allProjects.map((p) => (
-              <MotionDiv key={p.id} variants={slideUp}>
-                <ProjectCard project={p} />
+            {allProjects.map((project) => (
+              <MotionDiv key={project.id} variants={slideUp}>
+                <ProjectCard project={project} />
               </MotionDiv>
             ))}
           </MotionDiv>
-        </section>
-      </MotionDiv>
+        </div>
+      </section>
       <Footer />
-    </>
+    </MotionDiv>
   );
 };
 

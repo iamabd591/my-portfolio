@@ -37,9 +37,7 @@ const renderTabPanel = (activeId) => {
                 </span>
               </div>
               <p className="text-sm text-200">{item.place}</p>
-              <p className="text-sm leading-relaxed text-muted sm:text-base">
-                {item.detail}
-              </p>
+              <p className="type-body text-muted">{item.detail}</p>
             </li>
           ))}
         </ul>
@@ -49,8 +47,8 @@ const renderTabPanel = (activeId) => {
         <div className="flex flex-wrap gap-3">
           {ABOUT_SKILLS.map((skill) => (
             <span
-              key={skill}
               className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-sm text-foreground"
+              key={skill}
             >
               {techIcons[skill]}
               {skill}
@@ -62,7 +60,7 @@ const renderTabPanel = (activeId) => {
     default:
       return (
         <div className="space-y-8">
-          <p className="text-justify text-sm leading-relaxed text-muted sm:text-base">
+          <p className="type-body text-justify text-muted">
             {ABOUT_BIO.beforeName}
             <span className="font-semibold text-foreground">
               {ABOUT_BIO.name}
@@ -79,28 +77,26 @@ const AboutMe = () => {
   const [activeTab, setActiveTab] = useState(ABOUT_TABS[0].id);
 
   return (
-    <section id="about" className="w-full bg-background py-16 sm:py-20">
-      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-16 px-6 sm:px-10 lg:grid-cols-2 lg:gap-28 xl:gap-32 lg:px-20 xl:px-28">
+    <section id="about" className="section-y w-full bg-background">
+      <div className="page-wrap grid grid-cols-1 items-center gap-16 lg:grid-cols-2 lg:gap-28 xl:gap-32">
         <MotionDiv
-          className="flex flex-col gap-6 sm:gap-8"
+          className="flex min-w-0 flex-col gap-6 sm:gap-8"
           variants={slideRight}
-          initial="hidden"
           whileInView="visible"
           viewport={viewport}
+          initial="hidden"
         >
           <div className="space-y-4">
             <span className="inline-flex rounded-full bg-200/90 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white">
               {PROFILE.badge}
             </span>
-            <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-              {PROFILE.heading}
-            </h2>
+            <h2 className="type-section">{PROFILE.heading}</h2>
           </div>
 
           <AboutTabs
-            tabs={ABOUT_TABS}
-            activeId={activeTab}
             onChange={setActiveTab}
+            activeId={activeTab}
+            tabs={ABOUT_TABS}
           />
 
           <div className="relative min-h-32">
@@ -113,10 +109,10 @@ const AboutMe = () => {
 
           <a
             href={PROFILE.resumeUrl}
-            target="_blank"
+            className="type-cta w-fit"
             rel="noopener noreferrer"
+            target="_blank"
             download
-            className="inline-flex w-fit items-center gap-2 rounded-lg bg-200 px-5 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90"
           >
             Download My CV
             <FaDownload className="text-sm" />
@@ -125,15 +121,15 @@ const AboutMe = () => {
 
         <MotionDiv
           variants={slideLeft}
-          initial="hidden"
           whileInView="visible"
           viewport={viewport}
+          initial="hidden"
         >
           <AboutPortrait
-            image={PROFILE.profileImage}
-            alt={PROFILE.name}
-            years={PROFILE.years}
             yearsLabel={PROFILE.yearsLabel}
+            image={PROFILE.profileImage}
+            years={PROFILE.years}
+            alt={PROFILE.name}
           />
         </MotionDiv>
       </div>

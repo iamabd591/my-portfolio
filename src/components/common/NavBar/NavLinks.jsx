@@ -14,10 +14,10 @@ const getActiveId = (pathname, hash) => {
     return "projects";
   }
   if (pathname === "/") {
-    if (hash === "#about") return "about";
     if (hash === "#services") return "services";
     if (hash === "#projects") return "projects";
     if (hash === "#contact") return "contact";
+    if (hash === "#about") return "about";
     return "home";
   }
   return null;
@@ -69,9 +69,9 @@ const NavLinks = ({ onClick, variant = "pill" }) => {
 
         return (
           <Link
+          onClick={(e) => handleNavClick(e, to)}
             key={id}
             to={to}
-            onClick={(e) => handleNavClick(e, to)}
             className={
               isPill
                 ? `inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1.5 text-sm font-medium transition-colors lg:gap-2 lg:px-4 lg:text-base ${
@@ -85,7 +85,7 @@ const NavLinks = ({ onClick, variant = "pill" }) => {
             }
           >
             <span
-              className={`rounded-full bg-[#b6ff3b] transition-all duration-300 ${
+              className={`rounded-full bg-secondary transition-all duration-300 ${
                 isActive
                   ? "opacity-100 scale-100 w-2 h-2"
                   : "opacity-0 scale-0 w-0 h-0"

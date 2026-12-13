@@ -1,5 +1,4 @@
 import { TbBrandReactNative } from "react-icons/tb";
-import { useTheme } from "@/context/useTheme";
 import Marquee from "react-fast-marquee";
 import { createElement } from "react";
 import {
@@ -32,18 +31,15 @@ const skills = [
 ];
 
 const SkillsMarquee = () => {
-  const { theme } = useTheme();
-  const gradientColor = theme === "light" ? "#f5f5f7" : "#101010";
-
   return (
-    <div className="mx-auto w-full max-w-6xl px-6 pb-6 pt-6 opacity-80 sm:px-10 lg:px-20 xl:px-28">
+    <div className="page-wrap overflow-hidden pb-6 pt-6 opacity-80">
       <div className="w-full overflow-hidden">
         <Marquee
-          speed={40}
-          gradient
-          gradientColor={gradientColor}
+          gradientColor="var(--theme-background)"
           gradientWidth={80}
           pauseOnHover
+          speed={40}
+          gradient
         >
           {skills.map(({ name, icon, color }) => (
             <div

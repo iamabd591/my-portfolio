@@ -1,14 +1,14 @@
 import HaveAProject from "@/components/common/HaveAProject";
 import Services from "@/pages/Home/Services/index.jsx";
+import HeroSection from "@/pages/Home/HeroSection";
 import { pageTransition } from "@/lib/animations";
+import NavBar from "@/components/common/NavBar";
 import Projects from "@/pages/Home/Projects";
 import AboutMe from "@/pages/Home/AboutMe";
 import Footer from "@/components/Footer";
-import Header from "@/components/Header";
 import { MotionDiv } from "@/lib/motion";
 import Form from "@/pages/Contact/Form";
 import { useEffect } from "react";
-
 
 const Home = () => {
   useEffect(() => {
@@ -28,7 +28,8 @@ const Home = () => {
       animate="animate"
       exit="exit"
     >
-      <Header />
+      <NavBar />
+      <HeroSection />
       <AboutMe />
       <Services />
       <Form />

@@ -45,14 +45,14 @@ function EmptyState({ title, message }) {
       <MotionDiv className="flex flex-col items-center gap-6" variants={itemVariants}>
         <MotionDiv variants={itemVariants} className="relative">
           <MotionDiv
-            className="absolute inset-0 rounded-full bg-linear-to-r from-pink-600 to-violet-600 blur-lg opacity-40"
+            className="absolute inset-0 rounded-full bg-linear-to-r from-secondary to-200 blur-lg opacity-40"
             animate={{
               scale: [1, 1.2, 1],
               opacity: [0.4, 0.6, 0.4],
             }}
             transition={{
-              repeat: Infinity,
               ease: "easeInOut",
+              repeat: Infinity,
               duration: 2,
             }}
           />
@@ -70,30 +70,20 @@ function EmptyState({ title, message }) {
           </MotionDiv>
         </MotionDiv>
 
-        <MotionH1
-          className="text-2xl md:text-3xl font-semibold text-foreground"
-          variants={itemVariants}
-        >
+        <MotionH1 className="type-section" variants={itemVariants}>
           {title}
         </MotionH1>
 
-        <MotionP
-          className="text-muted max-w-md leading-relaxed text-sm md:text-base"
-          variants={itemVariants}
-        >
+        <MotionP className="type-body max-w-md text-muted" variants={itemVariants}>
           {message}
         </MotionP>
 
         <MotionButton
-          className="mt-4 px-6 py-2.5 rounded-md bg-linear-to-r from-secondary to-200 text-white font-medium shadow-lg hover:shadow-xl transition"
           onClick={() => navigate(-1)}
+          whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
+          className="type-cta mt-4"
           variants={itemVariants}
-          whileHover={{
-            boxShadow: "0 0 20px rgba(200, 19, 162, 0.4)",
-            transition: { duration: 0.3 },
-            scale: 1.05,
-          }}
         >
           Back
         </MotionButton>

@@ -1,4 +1,5 @@
 import { MotionA, MotionDiv, MotionH3 } from "@/lib/motion";
+import { SOCIAL_ACCOUNTS } from "@/lib/aboutContent";
 import {
   FaInstagram,
   FaFacebook,
@@ -6,45 +7,20 @@ import {
   FaLinkedin,
   FaGithub,
 } from "react-icons/fa";
-const SocialLinks = ({
-  title = "Social Accounts",
-  links = [],
-  centered = false,
-}) => {
-  const defaultLinks = [
-    {
-      href: "https://www.facebook.com/iamabd591",
-      hoverColor: "#3b5998",
-      ariaLabel: "Facebook",
-      icon: FaFacebook,
-    },
-    {
-      href: "https://www.instagram.com/iamabd591/",
-      hoverColor: "#E1306C",
-      ariaLabel: "Instagram",
-      icon: FaInstagram,
-    },
-    {
-      href: "https://www.linkedin.com/in/abdul-hanan-butt/",
-      hoverColor: "#0077b5",
-      ariaLabel: "LinkedIn",
-      icon: FaLinkedin,
-    },
-    {
-      href: "https://github.com/iamabd591",
-      hoverColor: "#6e40c9",
-      ariaLabel: "GitHub",
-      icon: FaGithub,
-    },
-    {
-      href: "https://wa.me/923114482591",
-      hoverColor: "#25D366",
-      ariaLabel: "WhatsApp",
-      icon: FaWhatsapp,
-    },
-  ];
 
-  const socialLinks = links.length > 0 ? links : defaultLinks;
+const SOCIAL_ICONS = {
+  instagram: { icon: FaInstagram, hoverColor: "#E1306C" },
+  facebook: { icon: FaFacebook, hoverColor: "#3b5998" },
+  linkedin: { icon: FaLinkedin, hoverColor: "#0077b5" },
+  whatsapp: { icon: FaWhatsapp, hoverColor: "#25D366" },
+  github: { icon: FaGithub, hoverColor: "#6e40c9" },
+};
+
+const SocialLinks = ({ title = "Social Accounts", centered = false }) => {
+  const socialLinks = SOCIAL_ACCOUNTS.map((account) => ({
+    ...account,
+    ...SOCIAL_ICONS[account.id],
+  }));
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -72,10 +48,10 @@ const SocialLinks = ({
 
   return (
     <MotionDiv
+      className={centered ? "text-center" : "text-left"}
       viewport={{ once: true, amount: 0.3 }}
       variants={containerVariants}
       whileInView="visible"
-      className={centered ? "text-center" : "text-left"}
       initial="hidden"
     >
       <MotionH3
@@ -90,25 +66,25 @@ const SocialLinks = ({
         }`}
         variants={containerVariants}
       >
-        {socialLinks.map((link, index) => {
+        {socialLinks.map((link) => {
           const IconComponent = link.icon;
           return (
             <MotionA
-              className="text-foreground transition-colors duration-300"
-              style={{ color: "var(--theme-foreground)" }}
-              aria-label={link.ariaLabel}
-              whileTap={{ scale: 0.9 }}
-              rel="noopener noreferrer"
-              variants={itemVariants}
-              href={link.href}
-              target="_blank"
-              key={index}
               whileHover={{
                 transition: { duration: 0.3 },
                 color: link.hoverColor,
                 scale: 1.15,
                 rotate: 5,
               }}
+              className="text-foreground transition-colors duration-300"
+              style={{ color: "var(--theme-foreground)" }}
+              whileTap={{ scale: 0.9 }}
+              rel="noopener noreferrer"
+              aria-label={link.label}
+              variants={itemVariants}
+              href={link.href}
+              target="_blank"
+              key={link.id}
             >
               <IconComponent size={24} />
             </MotionA>

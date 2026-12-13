@@ -1,10 +1,6 @@
-import { useCallback, useEffect, useState, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ThemeContext } from "@/context/theme-context";
-
-const THEME_COLORS = {
-  light: "#f5f5f7",
-  dark: "#101010",
-};
+import { revealTheme } from "@/lib/themeReveal";
 
 const getInitialTheme = () => {
   if (typeof document === "undefined") return "dark";
@@ -20,56 +16,6 @@ const applyThemeClass = (next) => {
   localStorage.setItem("theme", next);
 };
 
-const getRevealOrigin = (event) => {
-  if (event?.currentTarget instanceof HTMLElement) {
-    const rect = event.currentTarget.getBoundingClientRect();
-    return {
-      x: rect.left + rect.width / 2,
-      y: rect.top + rect.height / 2,
-    };
-  }
-
-  if (typeof event?.clientX === "number" && typeof event?.clientY === "number") {
-    return { x: event.clientX, y: event.clientY };
-  }
-
-  return {
-    x: window.innerWidth - 48,
-    y: 48,
-  };
-};
-
-const runOverlayReveal = ({ x, y, nextTheme, onDone }) => {
-  const overlay = document.createElement("div");
-  overlay.className = "theme-reveal-overlay";
-  overlay.style.background = THEME_COLORS[nextTheme];
-
-  const endRadius = Math.hypot(
-    Math.max(x, window.innerWidth - x),
-    Math.max(y, window.innerHeight - y)
-  );
-
-  overlay.style.setProperty("--theme-reveal-x", `${x}px`);
-  overlay.style.setProperty("--theme-reveal-y", `${y}px`);
-  overlay.style.clipPath = `circle(0px at ${x}px ${y}px)`;
-  document.body.appendChild(overlay);
-
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-      overlay.style.clipPath = `circle(${endRadius}px at ${x}px ${y}px)`;
-    });
-  });
-
-  const finish = () => {
-    overlay.removeEventListener("transitionend", finish);
-    onDone();
-    overlay.remove();
-  };
-
-  overlay.addEventListener("transitionend", finish);
-  window.setTimeout(finish, 900);
-};
-
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(getInitialTheme);
   const isAnimating = useRef(false);
@@ -83,65 +29,17 @@ export function ThemeProvider({ children }) {
       if (isAnimating.current) return;
 
       const next = theme === "dark" ? "light" : "dark";
-      const prefersReduced = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches;
-      const { x, y } = getRevealOrigin(event);
-
       const commit = () => {
         applyThemeClass(next);
         setTheme(next);
       };
 
-      if (prefersReduced) {
-        commit();
-        return;
-      }
-
       isAnimating.current = true;
-      const unlock = () => {
-        isAnimating.current = false;
-      };
-
-      if (typeof document.startViewTransition === "function") {
-        const transition = document.startViewTransition(commit);
-
-        transition.ready
-          .then(() => {
-            const endRadius = Math.hypot(
-              Math.max(x, window.innerWidth - x),
-              Math.max(y, window.innerHeight - y)
-            );
-
-            document.documentElement.animate(
-              {
-                clipPath: [
-                  `circle(0px at ${x}px ${y}px)`,
-                  `circle(${endRadius}px at ${x}px ${y}px)`,
-                ],
-              },
-              {
-                duration: 700,
-                easing: "cubic-bezier(0.4, 0, 0.2, 1)",
-                pseudoElement: "::view-transition-new(root)",
-              }
-            );
-          })
-          .catch(() => {});
-
-        transition.finished.finally(unlock);
-        return;
-      }
-
-      runOverlayReveal({
-        x,
-        y,
-        nextTheme: next,
-        onDone: () => {
-          commit();
-          unlock();
-        },
-      });
+      Promise.resolve(revealTheme({ event, nextTheme: next, commit })).finally(
+        () => {
+          isAnimating.current = false;
+        }
+      );
     },
     [theme]
   );

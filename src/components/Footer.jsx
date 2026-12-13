@@ -1,5 +1,6 @@
 import { FaMapMarkerAlt, FaEnvelope, FaArrowUp, FaPhone } from "react-icons/fa";
 import { staggerContainer, slideUp, viewport } from "@/lib/animations";
+import { CONTACT_LINKS, PROFILE, SITE_COPY } from "@/lib/aboutContent";
 import SocialLinks from "@/components/common/SocialLinks";
 import { MotionButton, MotionDiv } from "@/lib/motion";
 import { useState, useEffect } from "react";
@@ -22,7 +23,7 @@ function Footer() {
 
   return (
     <footer className="relative border-t border-border bg-background text-foreground">
-      <div className="mx-auto w-full max-w-6xl px-6 pt-16 pb-12 sm:px-10 lg:px-20 xl:px-28">
+      <div className="page-wrap section-y">
         <MotionDiv
           className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-12"
           variants={staggerContainer}
@@ -32,12 +33,9 @@ function Footer() {
         >
           <MotionDiv className="text-left" variants={slideUp}>
             <h3 className="mb-4 text-2xl font-bold text-foreground sm:text-3xl">
-              Abdul Hanan
+              {PROFILE.name}
             </h3>
-            <p className="mb-6 text-sm leading-relaxed text-muted sm:text-base">
-              Software Developer passionate about creating beautiful, functional
-              mobile and web experiences.
-            </p>
+            <p className="type-body mb-6 text-muted">{SITE_COPY.footerBio}</p>
             <MotionDiv
               className="group flex items-start gap-3 text-muted transition-colors hover:text-100"
               whileHover={{ x: 5 }}
@@ -47,7 +45,7 @@ function Footer() {
                 className="mt-1 shrink-0 transition-transform group-hover:scale-110"
                 size={18}
               />
-              <span className="text-sm">Lahore, Pakistan</span>
+              <span className="text-sm">{PROFILE.location}</span>
             </MotionDiv>
           </MotionDiv>
 
@@ -59,25 +57,21 @@ function Footer() {
             <div className="space-y-4">
               <a
                 className="group flex items-center gap-3 text-muted transition-colors hover:text-secondary"
-                href="mailto:buttabdulhannan708@gmail.com"
+                href={CONTACT_LINKS.email}
               >
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-secondary/30 bg-secondary/15">
                   <FaEnvelope className="text-100" size={18} />
                 </div>
-                <span className="whitespace-nowrap text-sm sm:text-base">
-                  buttabdulhannan708@gmail.com
-                </span>
+                <span className="type-body break-all">{PROFILE.email}</span>
               </a>
               <a
                 className="group flex items-center gap-3 text-muted transition-colors hover:text-secondary"
-                href="tel:+923114482591"
+                href={CONTACT_LINKS.phone}
               >
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-secondary/30 bg-secondary/15">
                   <FaPhone className="text-100" size={18} />
                 </div>
-                <span className="whitespace-nowrap text-sm sm:text-base">
-                  +92 (311) 448-2591
-                </span>
+                <span className="type-body">{PROFILE.phoneDisplay}</span>
               </a>
             </div>
           </MotionDiv>
@@ -90,7 +84,7 @@ function Footer() {
 
       <div className="h-px w-full bg-border" />
 
-      <div className="mx-auto w-full max-w-6xl px-6 py-8 sm:px-10 lg:px-20 xl:px-28">
+      <div className="page-wrap py-8">
         <MotionDiv
           className="text-center"
           transition={{ duration: 0.6, delay: 0.2 }}
@@ -98,8 +92,8 @@ function Footer() {
           initial={{ opacity: 0, y: 20 }}
           viewport={viewport}
         >
-          <p className="text-sm text-muted sm:text-base">
-            © {new Date().getFullYear()} Abdul Hanan. All rights reserved.
+          <p className="type-body text-muted">
+            © {new Date().getFullYear()} {PROFILE.name}. All rights reserved.
           </p>
         </MotionDiv>
       </div>

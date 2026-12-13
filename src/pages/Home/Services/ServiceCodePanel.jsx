@@ -30,15 +30,15 @@ const CHAR_MS = 16;
 const ServiceCodePanel = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.35 });
-  const [typed, setTyped] = useState("");
   const [done, setDone] = useState(false);
+  const [typed, setTyped] = useState("");
 
   useEffect(() => {
     if (!isInView) return;
 
-    let index = 0;
-    let frameId = 0;
     let last = performance.now();
+    let frameId = 0;
+    let index = 0;
 
     const tick = (now) => {
       if (now - last >= CHAR_MS) {
@@ -62,7 +62,7 @@ const ServiceCodePanel = () => {
   return (
     <div
       ref={ref}
-      className="relative mx-auto w-full max-w-xl overflow-hidden rounded-2xl border border-200/25 bg-[#12081f] p-4 shadow-[0_0_40px_rgba(144,104,239,0.18)] sm:p-5 lg:mx-0 lg:max-w-none lg:p-6"
+      className="relative mx-auto w-full max-w-xl overflow-hidden rounded-2xl border border-200/25 bg-code p-4 shadow-brand sm:p-5 lg:mx-0 lg:max-w-none lg:p-6"
     >
       <div className="pointer-events-none absolute inset-0 bg-linear-to-br from-200/15 via-transparent to-transparent" />
 
@@ -74,7 +74,9 @@ const ServiceCodePanel = () => {
               <span className="mr-3 inline-block w-5 select-none text-secondary/35 sm:mr-4">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <span className={line.startsWith("//") ? "text-muted" : undefined}>
+              <span
+                className={line.startsWith("//") ? "text-muted" : undefined}
+              >
                 {line || (isLast && !done ? "" : " ")}
               </span>
               {isLast && !done && (

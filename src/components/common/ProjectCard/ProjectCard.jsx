@@ -10,22 +10,22 @@ const ProjectCard = ({ project }) => {
 
   return (
     <article
-      className="group flex w-full cursor-pointer flex-col"
-      onClick={openProject}
-      role="link"
-      tabIndex={0}
       onKeyDown={(e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
           openProject();
         }
       }}
+      className="group flex w-full cursor-pointer flex-col"
+      onClick={openProject}
+      tabIndex={0}
+      role="link"
     >
       <div className="relative aspect-4/3 w-full overflow-hidden rounded-2xl bg-card">
         <LazyImage
+          className="absolute inset-0 h-full w-full"
           src={thumbnail}
           alt={title}
-          className="absolute inset-0 h-full w-full"
         />
         <div className="absolute inset-0 bg-black/45 transition-colors group-hover:bg-black/55" />
         <h3 className="absolute inset-0 z-10 flex items-center justify-center px-6 text-center text-2xl font-bold tracking-tight text-white sm:text-3xl">
