@@ -1,76 +1,55 @@
-import { techIcons } from "../../../lib/techIcons";
-import { FaArrowRightLong } from "react-icons/fa6";
+import { FiArrowUpRight } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";
-import { motion } from "framer-motion";
 import LazyImage from "../LazyImage";
 
 const ProjectCard = ({ project }) => {
-  const { id, title, company, thumbnail, technologies, type } = project;
+  const { id, title, thumbnail } = project;
   const navigate = useNavigate();
 
+  const openProject = () => navigate(`/project/${id}`);
+
   return (
-    <motion.div
-      className="group relative bg-card rounded-xl overflow-hidden border border-border cursor-pointer min-h-[400px] h-full flex flex-col w-full"
-      whileHover={{ y: -8, borderColor: "rgba(200, 19, 162, 0.4)" }}
-      transition={{ duration: 0.3, ease: "easeOut" }}
+    <article
+      className="group flex w-full cursor-pointer flex-col"
+      onClick={openProject}
+      role="link"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openProject();
+        }
+      }}
     >
-      <div className="relative w-full h-56 overflow-hidden">
-        <motion.div
-          transition={{ duration: 0.4, ease: "easeOut" }}
-          whileHover={{ scale: 1.1 }}
-        >
-          <LazyImage src={thumbnail} alt={title} />
-        </motion.div>
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-80" />
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-card">
+        <LazyImage
+          src={thumbnail}
+          alt={title}
+          className="absolute inset-0 h-full w-full"
+        />
+        <div className="absolute inset-0 bg-black/45 transition-colors group-hover:bg-black/55" />
+        <h3 className="absolute inset-0 z-10 flex items-center justify-center px-6 text-center text-2xl font-bold tracking-tight text-white sm:text-3xl">
+          {title}
+        </h3>
       </div>
 
-      <div className="p-5 flex flex-col gap-3 flex-grow">
-        <div>
-          <h3 className="text-lg font-semibold text-foreground">{title}</h3>
-          <p className="font-semibold bg-gradient-to-r from-secondary to-200 bg-clip-text text-transparent">
-            {company} • {type}
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-3 mt-2">
-          {technologies.map((tech, index) => (
-            <motion.div
-              key={index}
-              className="flex items-center gap-2 bg-glass px-3 py-1.5 rounded-md backdrop-blur-sm border border-border"
-              transition={{ duration: 0.2 }}
-              whileHover={{
-                borderColor: "rgba(200, 19, 162, 0.3)",
-                scale: 1.05,
-              }}
-            >
-              {techIcons[tech] || (
-                <span className="text-xs text-muted">{tech}</span>
-              )}
-              <span className="text-xs text-muted font-medium">{tech}</span>
-            </motion.div>
-          ))}
-        </div>
-
-        <motion.button
-          onClick={() => navigate(`/project/${id}`)}
-          className="mt-auto pt-4 w-fit text-sm font-semibold bg-sky-400/20 text-sky-400 flex justify-between items-center gap-x-3 p-3 rounded-3xl cursor-pointer"
-          whileHover={{
-            backgroundColor: "rgba(56, 189, 248, 0.3)",
-            scale: 1.05,
+      <div className="flex items-center justify-between gap-4 pt-4">
+        <p className="truncate text-base font-medium text-foreground sm:text-lg">
+          {title}
+        </p>
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            openProject();
           }}
-          transition={{ duration: 0.2 }}
-          whileTap={{ scale: 0.95 }}
+          className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-border bg-card text-foreground transition-colors hover:border-200/40 hover:text-200"
+          aria-label={`Open ${title}`}
         >
-          View Details
-          <motion.span
-            transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-            animate={{ x: [0, 5, 0] }}
-          >
-            <FaArrowRightLong className="text-sm" />
-          </motion.span>
-        </motion.button>
+          <FiArrowUpRight className="text-lg" />
+        </button>
       </div>
-    </motion.div>
+    </article>
   );
 };
 

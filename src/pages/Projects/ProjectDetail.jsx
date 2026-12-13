@@ -6,122 +6,248 @@ import Zoom from "yet-another-react-lightbox/plugins/zoom";
 import { useParams, useNavigate } from "react-router-dom";
 import LazyImage from "../../components/common/LazyImage";
 import "yet-another-react-lightbox/plugins/captions.css";
-import NavBar from "../../components/common/NavBar";
+import Footer from "../../components/Footer";
 import { FaArrowLeftLong } from "react-icons/fa6";
+import { FiMaximize2 } from "react-icons/fi";
 import Lightbox from "yet-another-react-lightbox";
 import { techIcons } from "../../lib/techIcons";
 import "yet-another-react-lightbox/styles.css";
 import { Projects } from "../../lib/Projects";
-import { useState } from "react";
+import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { slideUp, staggerContainer, viewport } from "../../lib/animations";
+
+const GalleryTile = ({ src, alt, index, total, onOpen, variants }) => {
+  return (
+    <motion.button
+      type="button"
+      variants={variants}
+      onClick={onOpen}
+      className="group relative w-full cursor-pointer overflow-hidden rounded-2xl border border-border bg-card text-left outline-none transition-[border-color,box-shadow] duration-300 hover:border-200/50 hover:shadow-[0_0_0_1px_rgba(144,104,239,0.25),0_16px_40px_rgba(0,0,0,0.3)] focus-visible:border-200 focus-visible:ring-2 focus-visible:ring-200/40"
+    >
+      <div className="aspect-[16/10] w-full bg-card sm:aspect-[16/9]">
+        <LazyImage
+          className="h-full w-full [&_img]:object-top"
+          alt={alt}
+          src={src}
+        />
+      </div>
+
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-85" />
+
+      <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-3 sm:p-4">
+        <span className="rounded-full border border-white/15 bg-black/40 px-2.5 py-1 font-mono text-[11px] tracking-wide text-white backdrop-blur-md sm:text-xs">
+          {String(index + 1).padStart(2, "0")}
+          <span className="text-white/50">
+            {" "}
+            / {String(total).padStart(2, "0")}
+          </span>
+        </span>
+        <span className="flex h-9 w-9 translate-y-2 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white opacity-0 backdrop-blur-md transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+          <FiMaximize2 className="text-sm" />
+        </span>
+      </div>
+    </motion.button>
+  );
+};
 
 const ProjectDetail = () => {
   const [lightboxIndex, setLightboxIndex] = useState(-1);
   const navigate = useNavigate();
   const { id } = useParams();
 
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [id]);
+
   const flatProjects = Projects.flatMap((group) => group);
   const project = flatProjects.find((p) => p.id === id);
 
-  if (!project)
+  if (!project) {
     return (
       <EmptyState
         title="Project Not Found"
         message="The project you’re looking for doesn’t exist or may have been removed. Please verify the URL or return to the projects list."
       />
     );
+  }
 
   const openLightbox = (index) => setLightboxIndex(index);
   const closeLightbox = () => setLightboxIndex(-1);
 
+  const metaItems = [
+    project.company,
+    project.type,
+    project.teamMembers ? `Team ${project.teamMembers}` : null,
+  ].filter(Boolean);
+
+  const gallery = project.images ?? [];
+
   return (
     <div className="min-h-screen bg-background">
-      <NavBar />
-      <div className="text-foreground py-16 px-6 md:px-12">
-        <button
-          className="flex items-center gap-2 text-muted hover:text-foreground transition mb-8 cursor-pointer"
-          onClick={() => navigate(-1)}
-        >
-          <FaArrowLeftLong className="text-sm" /> Back
-        </button>
-
-        <div className="max-w-6xl mx-auto">
-          <div className="w-full rounded-xl shadow-lg mb-10 overflow-hidden max-h-[420px]">
+      {/* Cinematic hero */}
+      <section className="relative w-full overflow-hidden">
+        <div className="relative h-[68vh] min-h-[28rem] w-full sm:h-[62vh] sm:min-h-[32rem] lg:h-[70vh]">
+          <div className="absolute inset-0">
             <LazyImage
-              className="w-full object-cover h-full"
+              className="h-full w-full [&_img]:object-cover [&_img]:object-top"
               src={project.thumbnail}
               alt={project.title}
             />
           </div>
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/75 to-black/25" />
+          <div className="absolute inset-0 bg-gradient-to-r from-background/70 via-transparent to-transparent hidden sm:block" />
 
-          <div className="flex flex-col gap-4 mb-10">
-            <h1 className="text-4xl md:text-5xl font-semibold text-secondary">
-              {project.title}
-            </h1>
+          <div className="absolute inset-0 z-10 flex flex-col justify-between px-5 pb-8 pt-5 sm:px-10 sm:pb-10 sm:pt-8 lg:px-20 xl:px-28">
+            <motion.button
+              type="button"
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4 }}
+              className="inline-flex w-fit cursor-pointer items-center gap-2 rounded-full border border-white/15 bg-black/40 px-3.5 py-2 text-sm text-white backdrop-blur-md transition-colors hover:bg-black/55"
+              onClick={() => navigate("/projects")}
+            >
+              <FaArrowLeftLong className="text-sm" />
+              Back to projects
+            </motion.button>
 
-            <div className="flex flex-wrap items-center gap-4 text-sm text-foreground">
-              <span className="px-3 py-1 bg-glass border border-200/30 rounded-md">
-                {project.company}
-              </span>
-              <span className="px-3 py-1 bg-glass border border-200/30 rounded-md">
-                {project.type}
-              </span>
-              <span className="px-3 py-1 bg-glass border border-200/30 rounded-md">
-                Team: {project.teamMembers}
-              </span>
-            </div>
-          </div>
-
-          <p className="text-muted leading-relaxed text-[15px] md:text-base mb-12 text-justify">
-            {project.description}
-          </p>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-14">
-            {project.images.map((img, index) => (
-              <div
-                className="overflow-hidden rounded-xl border border-border cursor-pointer"
-                onClick={() => openLightbox(index)}
-                key={index}
-              >
-                <LazyImage
-                  className="object-cover w-full h-56"
-                  alt={`project-${index}`}
-                  src={img}
-                />
-              </div>
-            ))}
-          </div>
-
-          <div>
-            <h2 className="text-xl font-semibold mb-4 text-foreground/90">
-              Technologies Used
-            </h2>
-            <div className="flex flex-wrap gap-3">
-              {project.technologies.map((tech, index) => (
-                <span
-                  key={index}
-                  className="flex justify-between items-center gap-x-2 px-3 py-1.5 bg-gradient-to-r from-sky-500/20 to-violet-500/20 border border-border text-sm text-muted rounded-md"
-                >
-                  {techIcons[tech]}
-                  <span className="text-xs text-muted font-medium">
-                    {tech}
+            <motion.div
+              className="max-w-3xl"
+              initial={{ opacity: 0, y: 28 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.1, ease: "easeOut" }}
+            >
+              <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-200 sm:mb-3 sm:text-sm">
+                Case study
+              </p>
+              <h1 className="text-3xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl xl:text-7xl">
+                {project.title}
+              </h1>
+              <div className="mt-4 flex flex-wrap gap-2 sm:mt-6 sm:gap-3">
+                {metaItems.map((item) => (
+                  <span
+                    key={item}
+                    className="rounded-full border border-white/20 bg-black/35 px-3 py-1.5 text-xs text-white/90 backdrop-blur-sm sm:text-sm"
+                  >
+                    {item}
                   </span>
-                </span>
-              ))}
-            </div>
+                ))}
+              </div>
+            </motion.div>
           </div>
         </div>
-      </div>
+      </section>
+
+      <main className="relative w-full pb-16 pt-10 sm:pb-20 sm:pt-14">
+        <div className="mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-20 xl:px-28">
+          {/* Overview + tech */}
+          <motion.div
+            className="mb-14 grid grid-cols-1 gap-10 lg:mb-20 lg:grid-cols-[1.4fr_0.8fr] lg:gap-16"
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewport}
+          >
+            <motion.section variants={slideUp}>
+              <div className="mb-4 flex items-center gap-3">
+                <span className="h-1 w-10 rounded-full bg-secondary" />
+                <h2 className="text-sm font-semibold uppercase tracking-[0.18em] text-muted">
+                  Overview
+                </h2>
+              </div>
+              <p className="text-justify text-base leading-relaxed text-foreground/85 sm:text-lg sm:leading-8">
+                {project.description}
+              </p>
+            </motion.section>
+
+            {project.technologies?.length > 0 && (
+              <motion.aside
+                variants={slideUp}
+                className="h-fit rounded-2xl border border-border bg-card p-5 sm:p-6 lg:sticky lg:top-28"
+              >
+                <h2 className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-muted">
+                  Stack
+                </h2>
+                <div className="flex flex-col gap-2.5">
+                  {project.technologies.map((tech) => (
+                    <div
+                      key={tech}
+                      className="flex items-center gap-3 rounded-xl border border-border/80 bg-background/60 px-3 py-2.5 transition-colors hover:border-200/40"
+                    >
+                      <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-200/10 text-200">
+                        {techIcons[tech] || (
+                          <span className="text-xs font-bold">{tech[0]}</span>
+                        )}
+                      </span>
+                      <span className="text-sm font-medium text-foreground">
+                        {tech}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </motion.aside>
+            )}
+          </motion.div>
+
+          {gallery.length > 0 && (
+            <motion.section
+              variants={staggerContainer}
+              initial="hidden"
+              whileInView="visible"
+              viewport={viewport}
+              className="relative"
+            >
+              <div className="pointer-events-none absolute -top-10 left-1/2 h-40 w-[min(100%,36rem)] -translate-x-1/2 rounded-full bg-secondary/15 blur-[80px]" />
+
+              <motion.div
+                variants={slideUp}
+                className="relative mb-7 flex flex-col gap-4 sm:mb-9 sm:flex-row sm:items-end sm:justify-between"
+              >
+                <div>
+                  <div className="mb-3 flex items-center gap-3">
+                    <span className="h-1 w-10 rounded-full bg-secondary" />
+                    <h2 className="text-sm font-semibold uppercase tracking-[0.18em] text-muted">
+                      Gallery
+                    </h2>
+                  </div>
+                  <p className="max-w-md text-sm leading-relaxed text-muted sm:text-base">
+                    A closer look at the interface — open any frame fullscreen.
+                  </p>
+                </div>
+                <div className="inline-flex w-fit items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-xs text-muted sm:text-sm">
+                  <span className="h-1.5 w-1.5 rounded-full bg-200" />
+                  {gallery.length} shots
+                </div>
+              </motion.div>
+
+              <div className="relative grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
+                {gallery.map((img, index) => (
+                  <GalleryTile
+                    key={`${project.id}-gallery-${index}`}
+                    src={img}
+                    alt={`${project.title} screenshot ${index + 1}`}
+                    index={index}
+                    total={gallery.length}
+                    onOpen={() => openLightbox(index)}
+                    variants={slideUp}
+                  />
+                ))}
+              </div>
+            </motion.section>
+          )}
+        </div>
+      </main>
+
+      <Footer />
 
       <Lightbox
         open={lightboxIndex >= 0}
         index={lightboxIndex}
         close={closeLightbox}
-        slides={project.images.map((src, index) => ({
+        slides={gallery.map((src, index) => ({
           src,
           alt: `${project.title} - Image ${index + 1}`,
-          title: `${project.title} - Image ${index + 1} of ${
-            project.images.length
-          }`,
+          title: `${project.title} - Image ${index + 1} of ${gallery.length}`,
         }))}
         plugins={[Zoom, Slideshow, Thumbnails]}
         thumbnails={{
