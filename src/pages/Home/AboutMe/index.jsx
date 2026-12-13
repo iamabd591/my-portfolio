@@ -1,25 +1,26 @@
-import { useState } from "react";
+import { slideLeft, slideRight, viewport } from "@/lib/animations";
+import AboutInfoGrid from "@/pages/Home/AboutMe/AboutInfoGrid";
+import AboutPortrait from "@/pages/Home/AboutMe/AboutPortrait";
+import AboutTabs from "@/pages/Home/AboutMe/AboutTabs";
+import { AnimatePresence } from "framer-motion";
 import { FaDownload } from "react-icons/fa";
-import { AnimatePresence, motion } from "framer-motion";
-import { slideLeft, slideRight, viewport } from "../../../lib/animations";
-import { techIcons } from "../../../lib/techIcons";
+import { techIcons } from "@/lib/techIcons";
+import { MotionDiv } from "@/lib/motion";
+import { useState } from "react";
 import {
-  ABOUT_BIO,
   ABOUT_EDUCATION,
-  ABOUT_INFO,
   ABOUT_SKILLS,
+  ABOUT_INFO,
   ABOUT_TABS,
+  ABOUT_BIO,
   PROFILE,
-} from "../../../lib/aboutContent";
-import AboutTabs from "./AboutTabs";
-import AboutInfoGrid from "./AboutInfoGrid";
-import AboutPortrait from "./AboutPortrait";
+} from "@/lib/aboutContent";
 
 const tabPanelMotion = {
+  transition: { duration: 0.28, ease: "easeOut" },
   initial: { opacity: 0, y: 12 },
   animate: { opacity: 1, y: 0 },
   exit: { opacity: 0, y: -12 },
-  transition: { duration: 0.28, ease: "easeOut" },
 };
 
 const renderTabPanel = (activeId) => {
@@ -31,7 +32,9 @@ const renderTabPanel = (activeId) => {
             <li key={item.title} className="space-y-1">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="font-semibold text-foreground">{item.title}</h3>
-                <span className="text-xs text-muted sm:text-sm">{item.period}</span>
+                <span className="text-xs text-muted sm:text-sm">
+                  {item.period}
+                </span>
               </div>
               <p className="text-sm text-200">{item.place}</p>
               <p className="text-sm leading-relaxed text-muted sm:text-base">
@@ -61,7 +64,9 @@ const renderTabPanel = (activeId) => {
         <div className="space-y-8">
           <p className="text-justify text-sm leading-relaxed text-muted sm:text-base">
             {ABOUT_BIO.beforeName}
-            <span className="font-semibold text-foreground">{ABOUT_BIO.name}</span>
+            <span className="font-semibold text-foreground">
+              {ABOUT_BIO.name}
+            </span>
             {ABOUT_BIO.afterName}
           </p>
           <AboutInfoGrid items={ABOUT_INFO} />
@@ -76,7 +81,7 @@ const AboutMe = () => {
   return (
     <section id="about" className="w-full bg-background py-16 sm:py-20">
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-16 px-6 sm:px-10 lg:grid-cols-2 lg:gap-28 xl:gap-32 lg:px-20 xl:px-28">
-        <motion.div
+        <MotionDiv
           className="flex flex-col gap-6 sm:gap-8"
           variants={slideRight}
           initial="hidden"
@@ -98,11 +103,11 @@ const AboutMe = () => {
             onChange={setActiveTab}
           />
 
-          <div className="relative min-h-[8rem]">
+          <div className="relative min-h-32">
             <AnimatePresence mode="wait">
-              <motion.div key={activeTab} {...tabPanelMotion}>
+              <MotionDiv key={activeTab} {...tabPanelMotion}>
                 {renderTabPanel(activeTab)}
-              </motion.div>
+              </MotionDiv>
             </AnimatePresence>
           </div>
 
@@ -116,9 +121,9 @@ const AboutMe = () => {
             Download My CV
             <FaDownload className="text-sm" />
           </a>
-        </motion.div>
+        </MotionDiv>
 
-        <motion.div
+        <MotionDiv
           variants={slideLeft}
           initial="hidden"
           whileInView="visible"
@@ -130,7 +135,7 @@ const AboutMe = () => {
             years={PROFILE.years}
             yearsLabel={PROFILE.yearsLabel}
           />
-        </motion.div>
+        </MotionDiv>
       </div>
     </section>
   );

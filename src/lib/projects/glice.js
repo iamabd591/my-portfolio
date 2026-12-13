@@ -1,9 +1,9 @@
-import thumbnail from "../../assets/projects/glice/thumbnail.png";
-import pic1 from "../../assets/projects/glice/pic1.png";
-import pic2 from "../../assets/projects/glice/pic2.png";
-import pic3 from "../../assets/projects/glice/pic3.png";
-import pic4 from "../../assets/projects/glice/pic4.png";
-import pic5 from "../../assets/projects/glice/pic5.png";
+import thumbnail from "@/assets/projects/glice/thumbnail.png";
+import pic1 from "@/assets/projects/glice/pic1.png";
+import pic2 from "@/assets/projects/glice/pic2.png";
+import pic3 from "@/assets/projects/glice/pic3.png";
+import pic4 from "@/assets/projects/glice/pic4.png";
+import pic5 from "@/assets/projects/glice/pic5.png";
 
 export const glice = [
   {

@@ -1,16 +1,16 @@
-import thumbnail from "../../assets/projects/yimpy/thumbnail.png";
-import pic10 from "../../assets/projects/yimpy/pic10.png";
-import pic11 from "../../assets/projects/yimpy/pic11.png";
-import pic12 from "../../assets/projects/yimpy/pic12.png";
-import pic1 from "../../assets/projects/yimpy/pic1.png";
-import pic2 from "../../assets/projects/yimpy/pic2.png";
-import pic3 from "../../assets/projects/yimpy/pic3.png";
-import pic4 from "../../assets/projects/yimpy/pic4.png";
-import pic5 from "../../assets/projects/yimpy/pic5.png";
-import pic6 from "../../assets/projects/yimpy/pic6.png";
-import pic7 from "../../assets/projects/yimpy/pic7.png";
-import pic8 from "../../assets/projects/yimpy/pic8.png";
-import pic9 from "../../assets/projects/yimpy/pic9.png";
+import thumbnail from "@/assets/projects/yimpy/thumbnail.png";
+import pic10 from "@/assets/projects/yimpy/pic10.png";
+import pic11 from "@/assets/projects/yimpy/pic11.png";
+import pic12 from "@/assets/projects/yimpy/pic12.png";
+import pic1 from "@/assets/projects/yimpy/pic1.png";
+import pic2 from "@/assets/projects/yimpy/pic2.png";
+import pic3 from "@/assets/projects/yimpy/pic3.png";
+import pic4 from "@/assets/projects/yimpy/pic4.png";
+import pic5 from "@/assets/projects/yimpy/pic5.png";
+import pic6 from "@/assets/projects/yimpy/pic6.png";
+import pic7 from "@/assets/projects/yimpy/pic7.png";
+import pic8 from "@/assets/projects/yimpy/pic8.png";
+import pic9 from "@/assets/projects/yimpy/pic9.png";
 
 export const foodRecipe = [
   {

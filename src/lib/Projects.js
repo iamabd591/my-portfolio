@@ -1,17 +1,17 @@
-import { enventoContent } from "./projects/enventoContent";
-import { worldToneDashboard } from "./projects/worldTone";
-import { myLinkLanding } from "./projects/myLinkLanding";
-import { unwindbymazah } from "./projects/unwindbymazah";
-import { tapToConnect } from "./projects/tapToConnect";
-import { pushTelaDoc } from "./projects/pushTelaDoc";
-import { myLinkDashboard } from "./projects/mylink";
-import { aaRobotics } from "./projects/aaRobotics";
-import { foodRecipe } from "./projects/foodRecipe";
-import { yimpyDashboard } from "./projects/yimpy";
-import { muharrib } from "./projects/muharrib";
-import { avisaDev } from "./projects/avisaDev";
-import { voxNet } from "./projects/voxNet";
-import { glice } from "./projects/glice";
+import { enventoContent } from "@/lib/projects/enventoContent";
+import { worldToneDashboard } from "@/lib/projects/worldTone";
+import { myLinkLanding } from "@/lib/projects/myLinkLanding";
+import { unwindbymazah } from "@/lib/projects/unwindbymazah";
+import { tapToConnect } from "@/lib/projects/tapToConnect";
+import { pushTelaDoc } from "@/lib/projects/pushTelaDoc";
+import { myLinkDashboard } from "@/lib/projects/mylink";
+import { aaRobotics } from "@/lib/projects/aaRobotics";
+import { foodRecipe } from "@/lib/projects/foodRecipe";
+import { yimpyDashboard } from "@/lib/projects/yimpy";
+import { muharrib } from "@/lib/projects/muharrib";
+import { avisaDev } from "@/lib/projects/avisaDev";
+import { voxNet } from "@/lib/projects/voxNet";
+import { glice } from "@/lib/projects/glice";
 
 export const Projects = [
   worldToneDashboard,
@@ -23,7 +23,7 @@ export const Projects = [
   tapToConnect,
   pushTelaDoc,
   aaRobotics,
-  // foodRecipe,
+  foodRecipe,
   avisaDev,
   muharrib,
   voxNet,

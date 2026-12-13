@@ -1,8 +1,8 @@
 import { FaMapMarkerAlt, FaEnvelope, FaArrowUp, FaPhone } from "react-icons/fa";
-import { staggerContainer, slideUp, viewport } from "../lib/animations";
-import SocialLinks from "./common/SocialLinks";
+import { staggerContainer, slideUp, viewport } from "@/lib/animations";
+import SocialLinks from "@/components/common/SocialLinks";
+import { MotionButton, MotionDiv } from "@/lib/motion";
 import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
 
 function Footer() {
   const [showBackToTop, setShowBackToTop] = useState(false);
@@ -23,14 +23,14 @@ function Footer() {
   return (
     <footer className="relative border-t border-border bg-background text-foreground">
       <div className="mx-auto w-full max-w-6xl px-6 pt-16 pb-12 sm:px-10 lg:px-20 xl:px-28">
-        <motion.div
+        <MotionDiv
           className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-12"
           variants={staggerContainer}
           whileInView="visible"
           viewport={viewport}
           initial="hidden"
         >
-          <motion.div className="text-left" variants={slideUp}>
+          <MotionDiv className="text-left" variants={slideUp}>
             <h3 className="mb-4 text-2xl font-bold text-foreground sm:text-3xl">
               Abdul Hanan
             </h3>
@@ -38,20 +38,20 @@ function Footer() {
               Software Developer passionate about creating beautiful, functional
               mobile and web experiences.
             </p>
-            <motion.div
+            <MotionDiv
               className="group flex items-start gap-3 text-muted transition-colors hover:text-100"
               whileHover={{ x: 5 }}
               transition={{ duration: 0.2 }}
             >
               <FaMapMarkerAlt
-                className="mt-1 flex-shrink-0 transition-transform group-hover:scale-110"
+                className="mt-1 shrink-0 transition-transform group-hover:scale-110"
                 size={18}
               />
               <span className="text-sm">Lahore, Pakistan</span>
-            </motion.div>
-          </motion.div>
+            </MotionDiv>
+          </MotionDiv>
 
-          <motion.div className="text-left" variants={slideUp}>
+          <MotionDiv className="text-left" variants={slideUp}>
             <h3 className="relative mb-6 inline-block text-xl font-semibold sm:text-2xl">
               Contact
               <span className="absolute -bottom-2 left-0 h-1 w-12 rounded-full bg-secondary" />
@@ -80,18 +80,18 @@ function Footer() {
                 </span>
               </a>
             </div>
-          </motion.div>
+          </MotionDiv>
 
-          <motion.div variants={slideUp} className="sm:col-span-2 lg:col-span-1">
+          <MotionDiv variants={slideUp} className="sm:col-span-2 lg:col-span-1">
             <SocialLinks />
-          </motion.div>
-        </motion.div>
+          </MotionDiv>
+        </MotionDiv>
       </div>
 
       <div className="h-px w-full bg-border" />
 
       <div className="mx-auto w-full max-w-6xl px-6 py-8 sm:px-10 lg:px-20 xl:px-28">
-        <motion.div
+        <MotionDiv
           className="text-center"
           transition={{ duration: 0.6, delay: 0.2 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -101,10 +101,10 @@ function Footer() {
           <p className="text-sm text-muted sm:text-base">
             © {new Date().getFullYear()} Abdul Hanan. All rights reserved.
           </p>
-        </motion.div>
+        </MotionDiv>
       </div>
 
-      <motion.button
+      <MotionButton
         className="fixed right-8 bottom-8 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-secondary text-white shadow-lg transition-all duration-300 hover:opacity-90"
         initial={{ opacity: 0, scale: 0 }}
         onClick={scrollToTop}
@@ -118,7 +118,7 @@ function Footer() {
         aria-label="Back to top"
       >
         <FaArrowUp size={20} />
-      </motion.button>
+      </MotionButton>
     </footer>
   );
 }

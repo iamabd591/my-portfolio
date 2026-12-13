@@ -1,17 +1,9 @@
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
-
-const ThemeContext = createContext(null);
+import { useCallback, useEffect, useState, useRef } from "react";
+import { ThemeContext } from "@/context/theme-context";
 
 const THEME_COLORS = {
-  dark: "#101010",
   light: "#f5f5f7",
+  dark: "#101010",
 };
 
 const getInitialTheme = () => {
@@ -159,12 +151,4 @@ export function ThemeProvider({ children }) {
       {children}
     </ThemeContext.Provider>
   );
-}
-
-export function useTheme() {
-  const context = useContext(ThemeContext);
-  if (!context) {
-    throw new Error("useTheme must be used within a ThemeProvider");
-  }
-  return context;
 }

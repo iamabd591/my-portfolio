@@ -1,16 +1,16 @@
-import thumbnail from "../../assets/projects/mylink/thumbnail.png";
-import pic10 from "../../assets/projects/mylink/pic10.png";
-import pic11 from "../../assets/projects/mylink/pic11.png";
-import pic12 from "../../assets/projects/mylink/pic12.png";
-import pic1 from "../../assets/projects/mylink/pic1.png";
-import pic2 from "../../assets/projects/mylink/pic2.png";
-import pic3 from "../../assets/projects/mylink/pic3.png";
-import pic4 from "../../assets/projects/mylink/pic4.png";
-import pic5 from "../../assets/projects/mylink/pic5.png";
-import pic6 from "../../assets/projects/mylink/pic6.png";
-import pic7 from "../../assets/projects/mylink/pic7.png";
-import pic8 from "../../assets/projects/mylink/pic8.png";
-import pic9 from "../../assets/projects/mylink/pic9.png";
+import thumbnail from "@/assets/projects/mylink/thumbnail.png";
+import pic10 from "@/assets/projects/mylink/pic10.png";
+import pic11 from "@/assets/projects/mylink/pic11.png";
+import pic12 from "@/assets/projects/mylink/pic12.png";
+import pic1 from "@/assets/projects/mylink/pic1.png";
+import pic2 from "@/assets/projects/mylink/pic2.png";
+import pic3 from "@/assets/projects/mylink/pic3.png";
+import pic4 from "@/assets/projects/mylink/pic4.png";
+import pic5 from "@/assets/projects/mylink/pic5.png";
+import pic6 from "@/assets/projects/mylink/pic6.png";
+import pic7 from "@/assets/projects/mylink/pic7.png";
+import pic8 from "@/assets/projects/mylink/pic8.png";
+import pic9 from "@/assets/projects/mylink/pic9.png";
 
 export const myLinkDashboard = [
   {

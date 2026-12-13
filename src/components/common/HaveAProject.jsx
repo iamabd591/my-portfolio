@@ -1,7 +1,7 @@
-import { FaWhatsapp } from "react-icons/fa";
+import { slideLeft, slideRight, viewport } from "@/lib/animations";
 import { FiArrowUpRight } from "react-icons/fi";
-import { motion } from "framer-motion";
-import { slideLeft, slideRight, viewport } from "../../lib/animations";
+import { FaWhatsapp } from "react-icons/fa";
+import { MotionDiv } from "@/lib/motion";
 
 const WHATSAPP_URL =
   "https://wa.me/923114482591?text=" +
@@ -11,7 +11,7 @@ const HaveAProject = () => {
   return (
     <section className="w-full bg-background py-16 sm:py-20">
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-6 sm:px-10 lg:grid-cols-2 lg:gap-20 xl:gap-28 lg:px-20 xl:px-28">
-        <motion.div
+        <MotionDiv
           className="flex flex-col gap-6"
           variants={slideRight}
           initial="hidden"
@@ -28,9 +28,9 @@ const HaveAProject = () => {
             Tell me about your product idea. I help teams ship polished Flutter,
             React Native, and React experiences — from MVP to production.
           </p>
-        </motion.div>
+        </MotionDiv>
 
-        <motion.div
+        <MotionDiv
           variants={slideLeft}
           initial="hidden"
           whileInView="visible"
@@ -55,7 +55,7 @@ const HaveAProject = () => {
             </span>
             <FiArrowUpRight className="shrink-0 text-xl text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-200" />
           </a>
-        </motion.div>
+        </MotionDiv>
       </div>
     </section>
   );

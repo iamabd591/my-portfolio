@@ -1,8 +1,8 @@
-import thumbnail from "../../assets/projects/unwindbymazah/thumbnail.png";
-import pic1 from "../../assets/projects/unwindbymazah/pic1.png";
-import pic2 from "../../assets/projects/unwindbymazah/pic2.png";
-import pic3 from "../../assets/projects/unwindbymazah/pic3.png";
-import pic4 from "../../assets/projects/unwindbymazah/pic4.png";
+import thumbnail from "@/assets/projects/unwindbymazah/thumbnail.png";
+import pic1 from "@/assets/projects/unwindbymazah/pic1.png";
+import pic2 from "@/assets/projects/unwindbymazah/pic2.png";
+import pic3 from "@/assets/projects/unwindbymazah/pic3.png";
+import pic4 from "@/assets/projects/unwindbymazah/pic4.png";
 
 export const unwindbymazah = [
   {

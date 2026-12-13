@@ -1,11 +1,11 @@
-import thumbnail from "../../assets/projects/myLandingPage/thumbnail.png";
-import pic1 from "../../assets/projects/myLandingPage/pic1.png";
-import pic2 from "../../assets/projects/myLandingPage/pic2.png";
-import pic3 from "../../assets/projects/myLandingPage/pic3.png";
-import pic4 from "../../assets/projects/myLandingPage/pic4.png";
-import pic5 from "../../assets/projects/myLandingPage/pic5.png";
-import pic6 from "../../assets/projects/myLandingPage/pic6.png";
-import pic7 from "../../assets/projects/myLandingPage/pic7.png";
+import thumbnail from "@/assets/projects/myLandingPage/thumbnail.png";
+import pic1 from "@/assets/projects/myLandingPage/pic1.png";
+import pic2 from "@/assets/projects/myLandingPage/pic2.png";
+import pic3 from "@/assets/projects/myLandingPage/pic3.png";
+import pic4 from "@/assets/projects/myLandingPage/pic4.png";
+import pic5 from "@/assets/projects/myLandingPage/pic5.png";
+import pic6 from "@/assets/projects/myLandingPage/pic6.png";
+import pic7 from "@/assets/projects/myLandingPage/pic7.png";
 
 export const myLinkLanding = [
   {

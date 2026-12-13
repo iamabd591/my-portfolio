@@ -1,8 +1,8 @@
-import { motion } from "framer-motion";
-import { FaUser } from "react-icons/fa6";
+﻿import { FaUser } from "react-icons/fa6";
+import { MotionDiv } from "@/lib/motion";
 
 const Logo = () => (
-  <motion.div
+  <MotionDiv
     className="w-1/2 lg:w-1/4 cursor-pointer font-semibold text-2xl"
     initial={{ opacity: 0, x: -20 }}
     animate={{ opacity: 1, x: 0 }}
@@ -14,23 +14,23 @@ const Logo = () => (
       className="flex justify-start lg:justify-center items-center gap-x-4"
       href="/"
     >
-      <motion.div
+      <MotionDiv
         whileHover={{
           rotate: 360,
           transition: { duration: 0.6 },
         }}
       >
         <FaUser />
-      </motion.div>
-      <motion.div
+      </MotionDiv>
+      <MotionDiv
         transition={{ delay: 0.2, duration: 0.5 }}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
       >
         iamabd591
-      </motion.div>
+      </MotionDiv>
     </a>
-  </motion.div>
+  </MotionDiv>
 );
 
 export default Logo;

@@ -1,5 +1,11 @@
 import { FaExclamationTriangle } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
+import {
+  MotionButton,
+  MotionDiv,
+  MotionH1,
+  MotionP,
+} from "@/lib/motion";
 
 function EmptyState({ title, message }) {
   const navigate = useNavigate();
@@ -30,16 +36,16 @@ function EmptyState({ title, message }) {
   };
 
   return (
-    <div
+    <MotionDiv
       className="min-h-screen bg-background flex flex-col items-center justify-center text-center px-6"
       variants={containerVariants}
       animate="visible"
       initial="hidden"
     >
-      <div className="flex flex-col items-center gap-6" variants={itemVariants}>
-        <div variants={itemVariants} className="relative">
-          <div
-            className="absolute inset-0 rounded-full bg-gradient-to-r from-pink-600 to-violet-600 blur-lg opacity-40"
+      <MotionDiv className="flex flex-col items-center gap-6" variants={itemVariants}>
+        <MotionDiv variants={itemVariants} className="relative">
+          <MotionDiv
+            className="absolute inset-0 rounded-full bg-linear-to-r from-pink-600 to-violet-600 blur-lg opacity-40"
             animate={{
               scale: [1, 1.2, 1],
               opacity: [0.4, 0.6, 0.4],
@@ -50,7 +56,7 @@ function EmptyState({ title, message }) {
               duration: 2,
             }}
           />
-          <div
+          <MotionDiv
             animate={{
               rotate: [0, 10, -10, 0],
             }}
@@ -61,25 +67,25 @@ function EmptyState({ title, message }) {
             }}
           >
             <FaExclamationTriangle className="text-5xl text-red-500 relative z-10" />
-          </div>
-        </div>
+          </MotionDiv>
+        </MotionDiv>
 
-        <h1
+        <MotionH1
           className="text-2xl md:text-3xl font-semibold text-foreground"
           variants={itemVariants}
         >
           {title}
-        </h1>
+        </MotionH1>
 
-        <p
+        <MotionP
           className="text-muted max-w-md leading-relaxed text-sm md:text-base"
           variants={itemVariants}
         >
           {message}
-        </p>
+        </MotionP>
 
-        <button
-          className="mt-4 px-6 py-2.5 rounded-md bg-gradient-to-r from-secondary to-200 text-white font-medium shadow-lg hover:shadow-xl transition"
+        <MotionButton
+          className="mt-4 px-6 py-2.5 rounded-md bg-linear-to-r from-secondary to-200 text-white font-medium shadow-lg hover:shadow-xl transition"
           onClick={() => navigate(-1)}
           whileTap={{ scale: 0.95 }}
           variants={itemVariants}
@@ -90,9 +96,9 @@ function EmptyState({ title, message }) {
           }}
         >
           Back
-        </button>
-      </div>
-    </div>
+        </MotionButton>
+      </MotionDiv>
+    </MotionDiv>
   );
 }
 

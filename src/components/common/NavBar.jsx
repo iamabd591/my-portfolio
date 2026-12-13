@@ -1,5 +1,5 @@
-import ThemeToggle from "./ThemeToggle";
-import NavLinks from "./NavBar/NavLinks";
+import NavLinks from "@/components/common/NavBar/NavLinks";
+import ThemeToggle from "@/components/common/ThemeToggle";
 
 const NavBar = () => {
   return (
@@ -11,7 +11,7 @@ const NavBar = () => {
           <NavLinks variant="pill" />
         </div>
 
-        <div className="relative z-[60] flex shrink-0 items-center gap-3">
+        <div className="relative z-60 flex shrink-0 items-center gap-3">
           <ThemeToggle />
         </div>
       </div>

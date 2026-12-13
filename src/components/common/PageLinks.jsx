@@ -1,6 +1,6 @@
-import { BRAND_SECONDARY } from "../../lib/brand";
+import { MotionDiv, MotionH3, MotionLi, MotionUl } from "@/lib/motion";
+import { BRAND_SECONDARY } from "@/lib/brand";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
 
 const PageLinks = ({ title = "Links", links = [] }) => {
   const defaultLinks = [
@@ -37,22 +37,22 @@ const PageLinks = ({ title = "Links", links = [] }) => {
   };
 
   return (
-    <motion.div
+    <MotionDiv
       viewport={{ once: true, amount: 0.3 }}
       variants={containerVariants}
       whileInView="visible"
       className="text-left"
       initial="hidden"
     >
-      <motion.h3
+      <MotionH3
         className="text-xl sm:text-2xl font-semibold mb-4 sm:mb-6 text-foreground"
         variants={itemVariants}
       >
         {title}
-      </motion.h3>
-      <motion.ul className="space-y-2 sm:space-y-3" variants={containerVariants}>
+      </MotionH3>
+      <MotionUl className="space-y-2 sm:space-y-3" variants={containerVariants}>
         {pageLinks.map((link, index) => (
-          <motion.li
+          <MotionLi
             key={index}
             variants={itemVariants}
             whileHover={{
@@ -76,10 +76,10 @@ const PageLinks = ({ title = "Links", links = [] }) => {
                 {link.label}
               </Link>
             )}
-          </motion.li>
+          </MotionLi>
         ))}
-      </motion.ul>
-    </motion.div>
+      </MotionUl>
+    </MotionDiv>
   );
 };
 

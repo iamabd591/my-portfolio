@@ -1,5 +1,6 @@
+import { MotionDiv, MotionSpan } from "@/lib/motion";
+import { AnimatePresence } from "framer-motion";
 import { FiChevronDown } from "react-icons/fi";
-import { AnimatePresence, motion } from "framer-motion";
 
 const ServiceAccordionItem = ({ service, isOpen, onToggle }) => {
   const Icon = service.icon;
@@ -22,18 +23,18 @@ const ServiceAccordionItem = ({ service, isOpen, onToggle }) => {
         <span className="flex-1 text-sm font-medium text-foreground sm:text-base lg:text-lg">
           {service.title}
         </span>
-        <motion.span
+        <MotionSpan
           animate={{ rotate: isOpen ? 180 : 0 }}
           transition={{ duration: 0.25 }}
           className="shrink-0 text-muted"
         >
           <FiChevronDown className="text-xl" />
-        </motion.span>
+        </MotionSpan>
       </button>
 
       <AnimatePresence initial={false}>
         {isOpen && (
-          <motion.div
+          <MotionDiv
             key="content"
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
@@ -41,10 +42,10 @@ const ServiceAccordionItem = ({ service, isOpen, onToggle }) => {
             transition={{ duration: 0.28, ease: "easeOut" }}
             className="overflow-hidden"
           >
-            <p className="border-t border-border/60 px-4 pb-4 pt-3 text-sm leading-relaxed text-muted sm:px-5 sm:pb-5 sm:pl-[4.25rem]">
+            <p className="border-t border-border/60 px-4 pb-4 pt-3 text-sm leading-relaxed text-muted sm:px-5 sm:pb-5 sm:pl-17">
               {service.description}
             </p>
-          </motion.div>
+          </MotionDiv>
         )}
       </AnimatePresence>
     </div>

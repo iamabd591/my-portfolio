@@ -64,9 +64,9 @@ const ServiceCodePanel = () => {
       ref={ref}
       className="relative mx-auto w-full max-w-xl overflow-hidden rounded-2xl border border-200/25 bg-[#12081f] p-4 shadow-[0_0_40px_rgba(144,104,239,0.18)] sm:p-5 lg:mx-0 lg:max-w-none lg:p-6"
     >
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-200/15 via-transparent to-transparent" />
+      <div className="pointer-events-none absolute inset-0 bg-linear-to-br from-200/15 via-transparent to-transparent" />
 
-      <pre className="relative z-10 min-h-[16rem] overflow-x-auto font-mono text-[11px] leading-6 text-200/85 sm:min-h-[18rem] sm:text-xs sm:leading-7">
+      <pre className="relative z-10 min-h-64 overflow-x-auto font-mono text-[11px] leading-6 text-200/85 sm:min-h-72 sm:text-xs sm:leading-7">
         {visibleLines.map((line, index) => {
           const isLast = index === visibleLines.length - 1;
           return (

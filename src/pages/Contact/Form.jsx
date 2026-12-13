@@ -1,5 +1,6 @@
-import { motion } from "framer-motion";
 import { useState } from "react";
+import { MotionButton } from "@/lib/motion";
+
 
 const Form = () => {
   const [formData, setFormData] = useState({
@@ -29,7 +30,7 @@ const Form = () => {
         <div className="flex flex-col">
           <h2 className="mb-3 text-3xl font-bold leading-tight tracking-tight text-foreground sm:mb-4 sm:text-4xl lg:text-5xl">
             Have projects in mind? Let&apos;s work{" "}
-            <span className="bg-gradient-to-r from-secondary to-200 bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-secondary to-200 bg-clip-text text-transparent">
               together
             </span>
           </h2>
@@ -98,7 +99,7 @@ const Form = () => {
                 rows="4"
               ></textarea>
             </div>
-            <motion.button
+            <MotionButton
               className="w-full cursor-pointer rounded-lg bg-secondary px-6 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 sm:text-base"
               transition={{ type: "spring", stiffness: 300 }}
               whileHover={{ scale: 1.02 }}
@@ -106,7 +107,7 @@ const Form = () => {
               type="submit"
             >
               Send via WhatsApp
-            </motion.button>
+            </MotionButton>
           </form>
         </div>
       </div>

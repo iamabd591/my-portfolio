@@ -1,5 +1,5 @@
-import HeroSection from "../pages/Home/HeroSection";
-import NavBar from "./common/NavBar";
+import HeroSection from "@/pages/Home/HeroSection";
+import NavBar from "@/components/common/NavBar";
 
 const Header = () => {
   return (

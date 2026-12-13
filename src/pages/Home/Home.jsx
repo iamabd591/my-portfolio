@@ -1,13 +1,14 @@
-import HaveAProject from "../../components/common/HaveAProject";
-import { pageTransition } from "../../lib/animations";
-import Footer from "../../components/Footer";
-import Header from "../../components/Header";
-import { motion } from "framer-motion";
+import HaveAProject from "@/components/common/HaveAProject";
+import Services from "@/pages/Home/Services/index.jsx";
+import { pageTransition } from "@/lib/animations";
+import Projects from "@/pages/Home/Projects";
+import AboutMe from "@/pages/Home/AboutMe";
+import Footer from "@/components/Footer";
+import Header from "@/components/Header";
+import { MotionDiv } from "@/lib/motion";
+import Form from "@/pages/Contact/Form";
 import { useEffect } from "react";
-import Services from "./Services/index.jsx";
-import Form from "../Contact/Form";
-import Projects from "./Projects";
-import AboutMe from "./AboutMe";
+
 
 const Home = () => {
   useEffect(() => {
@@ -20,7 +21,7 @@ const Home = () => {
   }, []);
 
   return (
-    <motion.div
+    <MotionDiv
       className="w-full min-h-screen"
       variants={pageTransition}
       initial="initial"
@@ -34,7 +35,7 @@ const Home = () => {
       <Projects />
       <HaveAProject />
       <Footer />
-    </motion.div>
+    </MotionDiv>
   );
 };
 

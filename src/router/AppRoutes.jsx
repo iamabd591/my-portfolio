@@ -1,8 +1,8 @@
-import ProjectDetail from "../pages/Projects/ProjectDetail";
+import ProjectDetail from "@/pages/Projects/ProjectDetail";
 import { Route, Routes, useLocation } from "react-router";
-import AllProjects from "../pages/Projects/AllProjects";
+import AllProjects from "@/pages/Projects/AllProjects";
 import { AnimatePresence } from "framer-motion";
-import Home from "../pages/Home/Home";
+import Home from "@/pages/Home/Home";
 
 const AppRoutes = () => {
   const location = useLocation();

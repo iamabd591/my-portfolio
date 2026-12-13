@@ -1,10 +1,10 @@
-import thumbnail from "../../assets/projects/avisaDev/thumbnail.png";
-import pic1 from "../../assets/projects/avisaDev/pic1.png";
-import pic2 from "../../assets/projects/avisaDev/pic2.png";
-import pic3 from "../../assets/projects/avisaDev/pic3.png";
-import pic4 from "../../assets/projects/avisaDev/pic4.png";
-import pic5 from "../../assets/projects/avisaDev/pic5.png";
-import pic6 from "../../assets/projects/avisaDev/pic6.png";
+import thumbnail from "@/assets/projects/avisaDev/thumbnail.png";
+import pic1 from "@/assets/projects/avisaDev/pic1.png";
+import pic2 from "@/assets/projects/avisaDev/pic2.png";
+import pic3 from "@/assets/projects/avisaDev/pic3.png";
+import pic4 from "@/assets/projects/avisaDev/pic4.png";
+import pic5 from "@/assets/projects/avisaDev/pic5.png";
+import pic6 from "@/assets/projects/avisaDev/pic6.png";
 
 export const avisaDev = [
   {

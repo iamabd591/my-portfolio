@@ -1,9 +1,9 @@
+import ServiceAccordionItem from "@/pages/Home/Services/ServiceAccordionItem";
+import ServiceCodePanel from "@/pages/Home/Services/ServiceCodePanel";
+import { slideLeft, slideRight, viewport } from "@/lib/animations";
+import { SERVICES, SERVICES_HEADING } from "@/lib/servicesContent";
+import { MotionDiv } from "@/lib/motion";
 import { useState } from "react";
-import { motion } from "framer-motion";
-import { slideLeft, slideRight, viewport } from "../../../lib/animations";
-import { SERVICES, SERVICES_HEADING } from "../../../lib/servicesContent";
-import ServiceAccordionItem from "./ServiceAccordionItem";
-import ServiceCodePanel from "./ServiceCodePanel";
 
 const Services = () => {
   const [openId, setOpenId] = useState(SERVICES[0].id);
@@ -13,14 +13,17 @@ const Services = () => {
   };
 
   return (
-    <section id="services" className="w-full bg-background py-14 sm:py-16 lg:py-20">
+    <section
+      id="services"
+      className="w-full bg-background py-14 sm:py-16 lg:py-20"
+    >
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-start gap-8 px-6 sm:gap-10 sm:px-10 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-20 xl:gap-20 xl:px-28">
-        <motion.div
+        <MotionDiv
           className="flex flex-col gap-6 sm:gap-8"
           variants={slideRight}
-          initial="hidden"
           whileInView="visible"
           viewport={viewport}
+          initial="hidden"
         >
           <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
             {SERVICES_HEADING}
@@ -29,24 +32,24 @@ const Services = () => {
           <div className="flex flex-col gap-3 sm:gap-4">
             {SERVICES.map((service) => (
               <ServiceAccordionItem
-                key={service.id}
-                service={service}
-                isOpen={openId === service.id}
                 onToggle={() => handleToggle(service.id)}
+                isOpen={openId === service.id}
+                service={service}
+                key={service.id}
               />
             ))}
           </div>
-        </motion.div>
+        </MotionDiv>
 
-        <motion.div
+        <MotionDiv
           variants={slideLeft}
-          initial="hidden"
           whileInView="visible"
           viewport={viewport}
           className="w-full"
+          initial="hidden"
         >
           <ServiceCodePanel />
-        </motion.div>
+        </MotionDiv>
       </div>
     </section>
   );

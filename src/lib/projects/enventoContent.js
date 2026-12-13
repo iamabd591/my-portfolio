@@ -1,11 +1,11 @@
-import thumbnail from "../../assets/projects/enventoContent/thumbnail.png";
-import pic1 from "../../assets/projects/enventoContent/pic1.png";
-import pic2 from "../../assets/projects/enventoContent/pic2.png";
-import pic3 from "../../assets/projects/enventoContent/pic3.png";
-import pic4 from "../../assets/projects/enventoContent/pic4.png";
-import pic5 from "../../assets/projects/enventoContent/pic5.png";
-import pic6 from "../../assets/projects/enventoContent/pic6.png";
-import pic7 from "../../assets/projects/enventoContent/pic7.png";
+import thumbnail from "@/assets/projects/enventoContent/thumbnail.png";
+import pic1 from "@/assets/projects/enventoContent/pic1.png";
+import pic2 from "@/assets/projects/enventoContent/pic2.png";
+import pic3 from "@/assets/projects/enventoContent/pic3.png";
+import pic4 from "@/assets/projects/enventoContent/pic4.png";
+import pic5 from "@/assets/projects/enventoContent/pic5.png";
+import pic6 from "@/assets/projects/enventoContent/pic6.png";
+import pic7 from "@/assets/projects/enventoContent/pic7.png";
 
 export const enventoContent = [
   {

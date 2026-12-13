@@ -1,10 +1,10 @@
-import thumbnail from "../../assets/projects/pushTelaDoc/thumbnail.png";
-import pic1 from "../../assets/projects/pushTelaDoc/pic1.png";
-import pic2 from "../../assets/projects/pushTelaDoc/pic2.png";
-import pic3 from "../../assets/projects/pushTelaDoc/pic3.png";
-import pic4 from "../../assets/projects/pushTelaDoc/pic4.png";
-import pic5 from "../../assets/projects/pushTelaDoc/pic5.png";
-import pic6 from "../../assets/projects/pushTelaDoc/pic6.png";
+import thumbnail from "@/assets/projects/pushTelaDoc/thumbnail.png";
+import pic1 from "@/assets/projects/pushTelaDoc/pic1.png";
+import pic2 from "@/assets/projects/pushTelaDoc/pic2.png";
+import pic3 from "@/assets/projects/pushTelaDoc/pic3.png";
+import pic4 from "@/assets/projects/pushTelaDoc/pic4.png";
+import pic5 from "@/assets/projects/pushTelaDoc/pic5.png";
+import pic6 from "@/assets/projects/pushTelaDoc/pic6.png";
 
 export const pushTelaDoc = [
   {

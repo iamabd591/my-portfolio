@@ -1,8 +1,8 @@
-import thumbnail from "../../assets/projects/tapToConnect/thumbnail.png";
-import pic1 from "../../assets/projects/tapToConnect/pic1.png";
-import pic2 from "../../assets/projects/tapToConnect/pic2.png";
-import pic3 from "../../assets/projects/tapToConnect/pic3.png";
-import pic4 from "../../assets/projects/tapToConnect/pic4.png";
+import thumbnail from "@/assets/projects/tapToConnect/thumbnail.png";
+import pic1 from "@/assets/projects/tapToConnect/pic1.png";
+import pic2 from "@/assets/projects/tapToConnect/pic2.png";
+import pic3 from "@/assets/projects/tapToConnect/pic3.png";
+import pic4 from "@/assets/projects/tapToConnect/pic4.png";
 
 export const tapToConnect = [
   {

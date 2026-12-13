@@ -1,4 +1,4 @@
-import AppRoutes from "./router/AppRoutes";
+import AppRoutes from "@/router/AppRoutes";
 import { Outlet } from "react-router";
 
 function App() {

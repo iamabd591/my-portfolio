@@ -1,5 +1,6 @@
-import SkillsMarquee from "../../components/common/SkillsMarquee";
 import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
+import SkillsMarquee from "@/components/common/SkillsMarquee";
+import { createElement } from "react";
 
 const socials = [
   { href: "https://github.com/iamabd591", label: "GitHub", icon: FaGithub },
@@ -10,8 +11,8 @@ const socials = [
   },
   {
     href: "mailto:buttabdulhannan708@gmail.com",
-    label: "Email",
     icon: FaEnvelope,
+    label: "Email",
   },
 ];
 
@@ -32,7 +33,7 @@ const HeroSection = () => {
           </div>
 
           <div className="flex items-center gap-4">
-            {socials.map(({ href, label, icon: Icon }) => {
+            {socials.map(({ href, label, icon }) => {
               const isEmail = href.startsWith("mailto:");
               return (
                 <a
@@ -45,7 +46,7 @@ const HeroSection = () => {
                   aria-label={label}
                   className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#1a1a1a] text-white transition-opacity hover:opacity-80"
                 >
-                  <Icon className="text-xl" />
+                  {createElement(icon, { className: "text-xl" })}
                 </a>
               );
             })}

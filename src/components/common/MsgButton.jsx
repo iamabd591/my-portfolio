@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { MotionButton, MotionDiv, MotionSpan } from "@/lib/motion";
 import { FaArrowRight } from "react-icons/fa6";
 
 function MsgButton() {
@@ -10,9 +10,9 @@ function MsgButton() {
   };
 
   return (
-    <motion.button
+    <MotionButton
       className="group relative w-60 h-16 flex items-center justify-between px-6 rounded-full
-      bg-gradient-to-r from-secondary to-200 text-white font-semibold cursor-pointer"
+      bg-linear-to-r from-secondary to-200 text-white font-semibold cursor-pointer"
       onClick={handleWhatsAppClick}
       whileHover={{
         scale: 1.05,
@@ -22,19 +22,19 @@ function MsgButton() {
       transition={{ duration: 0.2 }}
     >
       <span className="text-lg capitalize tracking-wide">Let's talk now</span>
-      <motion.span
+      <MotionSpan
         className="w-10 h-10 bg-white rounded-full flex justify-center items-center text-black"
         whileHover={{ rotate: 360 }}
         transition={{ duration: 0.6 }}
       >
-        <motion.div
+        <MotionDiv
           animate={{ x: [0, 3, 0] }}
           transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
         >
           <FaArrowRight className="text-lg" />
-        </motion.div>
-      </motion.span>
-    </motion.button>
+        </MotionDiv>
+      </MotionSpan>
+    </MotionButton>
   );
 }
 

@@ -1,16 +1,16 @@
-import thumbnail from "../../assets/projects/muhaarib/thumbnail.jpg";
-import pic10 from "../../assets/projects/muhaarib/pic10.jpg";
-import pic11 from "../../assets/projects/muhaarib/pic11.jpg";
-import pic12 from "../../assets/projects/muhaarib/pic12.jpg";
-import pic1 from "../../assets/projects/muhaarib/pic1.jpg";
-import pic2 from "../../assets/projects/muhaarib/pic2.jpg";
-import pic3 from "../../assets/projects/muhaarib/pic3.jpg";
-import pic4 from "../../assets/projects/muhaarib/pic4.jpg";
-import pic5 from "../../assets/projects/muhaarib/pic5.jpg";
-import pic6 from "../../assets/projects/muhaarib/pic6.jpg";
-import pic7 from "../../assets/projects/muhaarib/pic7.jpg";
-import pic8 from "../../assets/projects/muhaarib/pic8.jpg";
-import pic9 from "../../assets/projects/muhaarib/pic9.jpg";
+import thumbnail from "@/assets/projects/muhaarib/thumbnail.jpg";
+import pic10 from "@/assets/projects/muhaarib/pic10.jpg";
+import pic11 from "@/assets/projects/muhaarib/pic11.jpg";
+import pic12 from "@/assets/projects/muhaarib/pic12.jpg";
+import pic1 from "@/assets/projects/muhaarib/pic1.jpg";
+import pic2 from "@/assets/projects/muhaarib/pic2.jpg";
+import pic3 from "@/assets/projects/muhaarib/pic3.jpg";
+import pic4 from "@/assets/projects/muhaarib/pic4.jpg";
+import pic5 from "@/assets/projects/muhaarib/pic5.jpg";
+import pic6 from "@/assets/projects/muhaarib/pic6.jpg";
+import pic7 from "@/assets/projects/muhaarib/pic7.jpg";
+import pic8 from "@/assets/projects/muhaarib/pic8.jpg";
+import pic9 from "@/assets/projects/muhaarib/pic9.jpg";
 
 export const muharrib = [
   {

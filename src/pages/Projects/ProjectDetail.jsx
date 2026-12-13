@@ -1,31 +1,36 @@
-import Slideshow from "yet-another-react-lightbox/plugins/slideshow";
-import EmptyState from "../../components/common/EmptyState";
-import "yet-another-react-lightbox/plugins/thumbnails.css";
+import { slideUp, staggerContainer, viewport } from "@/lib/animations";
 import Thumbnails from "yet-another-react-lightbox/plugins/thumbnails";
+import Slideshow from "yet-another-react-lightbox/plugins/slideshow";
+import "yet-another-react-lightbox/plugins/thumbnails.css";
 import Zoom from "yet-another-react-lightbox/plugins/zoom";
 import { useParams, useNavigate } from "react-router-dom";
-import LazyImage from "../../components/common/LazyImage";
 import "yet-another-react-lightbox/plugins/captions.css";
-import Footer from "../../components/Footer";
-import { FaArrowLeftLong } from "react-icons/fa6";
-import { FiMaximize2 } from "react-icons/fi";
+import EmptyState from "@/components/common/EmptyState";
+import LazyImage from "@/components/common/LazyImage";
 import Lightbox from "yet-another-react-lightbox";
-import { techIcons } from "../../lib/techIcons";
+import { FaArrowLeftLong } from "react-icons/fa6";
 import "yet-another-react-lightbox/styles.css";
-import { Projects } from "../../lib/Projects";
-import { motion } from "framer-motion";
+import { FiMaximize2 } from "react-icons/fi";
 import { useEffect, useState } from "react";
-import { slideUp, staggerContainer, viewport } from "../../lib/animations";
+import { techIcons } from "@/lib/techIcons";
+import { Projects } from "@/lib/Projects";
+import Footer from "@/components/Footer";
+import {
+  MotionSection,
+  MotionButton,
+  MotionAside,
+  MotionDiv,
+} from "@/lib/motion";
 
 const GalleryTile = ({ src, alt, index, total, onOpen, variants }) => {
   return (
-    <motion.button
-      type="button"
+    <MotionButton
+      className="group relative w-full cursor-pointer overflow-hidden rounded-2xl border border-border bg-card text-left outline-none transition-[border-color,box-shadow] duration-300 hover:border-200/50 hover:shadow-[0_0_0_1px_rgba(144,104,239,0.25),0_16px_40px_rgba(0,0,0,0.3)] focus-visible:border-200 focus-visible:ring-2 focus-visible:ring-200/40"
       variants={variants}
       onClick={onOpen}
-      className="group relative w-full cursor-pointer overflow-hidden rounded-2xl border border-border bg-card text-left outline-none transition-[border-color,box-shadow] duration-300 hover:border-200/50 hover:shadow-[0_0_0_1px_rgba(144,104,239,0.25),0_16px_40px_rgba(0,0,0,0.3)] focus-visible:border-200 focus-visible:ring-2 focus-visible:ring-200/40"
+      type="button"
     >
-      <div className="aspect-[16/10] w-full bg-card sm:aspect-[16/9]">
+      <div className="aspect-16/10 w-full bg-card sm:aspect-video">
         <LazyImage
           className="h-full w-full [&_img]:object-top"
           alt={alt}
@@ -33,7 +38,7 @@ const GalleryTile = ({ src, alt, index, total, onOpen, variants }) => {
         />
       </div>
 
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-85" />
+      <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/65 via-transparent to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-85" />
 
       <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-3 sm:p-4">
         <span className="rounded-full border border-white/15 bg-black/40 px-2.5 py-1 font-mono text-[11px] tracking-wide text-white backdrop-blur-md sm:text-xs">
@@ -47,7 +52,7 @@ const GalleryTile = ({ src, alt, index, total, onOpen, variants }) => {
           <FiMaximize2 className="text-sm" />
         </span>
       </div>
-    </motion.button>
+    </MotionButton>
   );
 };
 
@@ -66,8 +71,8 @@ const ProjectDetail = () => {
   if (!project) {
     return (
       <EmptyState
+      message="The project you’re looking for doesn’t exist or may have been removed. Please verify the URL or return to the projects list."
         title="Project Not Found"
-        message="The project you’re looking for doesn’t exist or may have been removed. Please verify the URL or return to the projects list."
       />
     );
   }
@@ -87,7 +92,7 @@ const ProjectDetail = () => {
     <div className="min-h-screen bg-background">
       {/* Cinematic hero */}
       <section className="relative w-full overflow-hidden">
-        <div className="relative h-[68vh] min-h-[28rem] w-full sm:h-[62vh] sm:min-h-[32rem] lg:h-[70vh]">
+        <div className="relative h-[68vh] min-h-112 w-full sm:h-[62vh] sm:min-h-128 lg:h-[70vh]">
           <div className="absolute inset-0">
             <LazyImage
               className="h-full w-full [&_img]:object-cover [&_img]:object-top"
@@ -95,27 +100,27 @@ const ProjectDetail = () => {
               alt={project.title}
             />
           </div>
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/75 to-black/25" />
-          <div className="absolute inset-0 bg-gradient-to-r from-background/70 via-transparent to-transparent hidden sm:block" />
+          <div className="absolute inset-0 bg-linear-to-t from-background via-background/75 to-black/25" />
+          <div className="absolute inset-0 bg-linear-to-r from-background/70 via-transparent to-transparent hidden sm:block" />
 
           <div className="absolute inset-0 z-10 flex flex-col justify-between px-5 pb-8 pt-5 sm:px-10 sm:pb-10 sm:pt-8 lg:px-20 xl:px-28">
-            <motion.button
+            <MotionButton
               type="button"
+              className="inline-flex w-fit cursor-pointer items-center gap-2 rounded-full border border-white/15 bg-black/40 px-3.5 py-2 text-sm text-white backdrop-blur-md transition-colors hover:bg-black/55"
+              onClick={() => navigate("/projects")}
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4 }}
-              className="inline-flex w-fit cursor-pointer items-center gap-2 rounded-full border border-white/15 bg-black/40 px-3.5 py-2 text-sm text-white backdrop-blur-md transition-colors hover:bg-black/55"
-              onClick={() => navigate("/projects")}
             >
               <FaArrowLeftLong className="text-sm" />
               Back to projects
-            </motion.button>
+            </MotionButton>
 
-            <motion.div
-              className="max-w-3xl"
+            <MotionDiv
+              transition={{ duration: 0.55, delay: 0.1, ease: "easeOut" }}
               initial={{ opacity: 0, y: 28 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.1, ease: "easeOut" }}
+              className="max-w-3xl"
             >
               <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-200 sm:mb-3 sm:text-sm">
                 Case study
@@ -133,7 +138,7 @@ const ProjectDetail = () => {
                   </span>
                 ))}
               </div>
-            </motion.div>
+            </MotionDiv>
           </div>
         </div>
       </section>
@@ -141,14 +146,14 @@ const ProjectDetail = () => {
       <main className="relative w-full pb-16 pt-10 sm:pb-20 sm:pt-14">
         <div className="mx-auto w-full max-w-6xl px-6 sm:px-10 lg:px-20 xl:px-28">
           {/* Overview + tech */}
-          <motion.div
+          <MotionDiv
             className="mb-14 grid grid-cols-1 gap-10 lg:mb-20 lg:grid-cols-[1.4fr_0.8fr] lg:gap-16"
             variants={staggerContainer}
-            initial="hidden"
             whileInView="visible"
             viewport={viewport}
+            initial="hidden"
           >
-            <motion.section variants={slideUp}>
+            <MotionSection variants={slideUp}>
               <div className="mb-4 flex items-center gap-3">
                 <span className="h-1 w-10 rounded-full bg-secondary" />
                 <h2 className="text-sm font-semibold uppercase tracking-[0.18em] text-muted">
@@ -158,12 +163,12 @@ const ProjectDetail = () => {
               <p className="text-justify text-base leading-relaxed text-foreground/85 sm:text-lg sm:leading-8">
                 {project.description}
               </p>
-            </motion.section>
+            </MotionSection>
 
             {project.technologies?.length > 0 && (
-              <motion.aside
+              <MotionAside
+              className="h-fit rounded-2xl border border-border bg-card p-5 sm:p-6 lg:sticky lg:top-28"
                 variants={slideUp}
-                className="h-fit rounded-2xl border border-border bg-card p-5 sm:p-6 lg:sticky lg:top-28"
               >
                 <h2 className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-muted">
                   Stack
@@ -171,8 +176,8 @@ const ProjectDetail = () => {
                 <div className="flex flex-col gap-2.5">
                   {project.technologies.map((tech) => (
                     <div
+                    className="flex items-center gap-3 rounded-xl border border-border/80 bg-background/60 px-3 py-2.5 transition-colors hover:border-200/40"
                       key={tech}
-                      className="flex items-center gap-3 rounded-xl border border-border/80 bg-background/60 px-3 py-2.5 transition-colors hover:border-200/40"
                     >
                       <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-200/10 text-200">
                         {techIcons[tech] || (
@@ -185,23 +190,23 @@ const ProjectDetail = () => {
                     </div>
                   ))}
                 </div>
-              </motion.aside>
+              </MotionAside>
             )}
-          </motion.div>
+          </MotionDiv>
 
           {gallery.length > 0 && (
-            <motion.section
+            <MotionSection
               variants={staggerContainer}
-              initial="hidden"
               whileInView="visible"
-              viewport={viewport}
               className="relative"
+              viewport={viewport}
+              initial="hidden"
             >
               <div className="pointer-events-none absolute -top-10 left-1/2 h-40 w-[min(100%,36rem)] -translate-x-1/2 rounded-full bg-secondary/15 blur-[80px]" />
 
-              <motion.div
-                variants={slideUp}
+              <MotionDiv
                 className="relative mb-7 flex flex-col gap-4 sm:mb-9 sm:flex-row sm:items-end sm:justify-between"
+                variants={slideUp}
               >
                 <div>
                   <div className="mb-3 flex items-center gap-3">
@@ -218,22 +223,22 @@ const ProjectDetail = () => {
                   <span className="h-1.5 w-1.5 rounded-full bg-200" />
                   {gallery.length} shots
                 </div>
-              </motion.div>
+              </MotionDiv>
 
               <div className="relative grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
                 {gallery.map((img, index) => (
                   <GalleryTile
+                  alt={`${project.title} screenshot ${index + 1}`}
                     key={`${project.id}-gallery-${index}`}
-                    src={img}
-                    alt={`${project.title} screenshot ${index + 1}`}
-                    index={index}
-                    total={gallery.length}
                     onOpen={() => openLightbox(index)}
+                    total={gallery.length}
                     variants={slideUp}
+                    index={index}
+                    src={img}
                   />
                 ))}
               </div>
-            </motion.section>
+            </MotionSection>
           )}
         </div>
       </main>
@@ -241,24 +246,24 @@ const ProjectDetail = () => {
       <Footer />
 
       <Lightbox
+        slides={gallery.map((src, index) => ({
+          alt: `${project.title} - Image ${index + 1}`,
+          title: `${project.title} - Image ${index + 1} of ${gallery.length}`,
+          src,
+        }))}
+        plugins={[Zoom, Slideshow, Thumbnails]}
         open={lightboxIndex >= 0}
         index={lightboxIndex}
         close={closeLightbox}
-        slides={gallery.map((src, index) => ({
-          src,
-          alt: `${project.title} - Image ${index + 1}`,
-          title: `${project.title} - Image ${index + 1} of ${gallery.length}`,
-        }))}
-        plugins={[Zoom, Slideshow, Thumbnails]}
         thumbnails={{
           position: "bottom",
+          showToggle: false,
+          borderRadius: 4,
           width: 120,
           height: 80,
           border: 1,
-          borderRadius: 4,
           padding: 0,
           gap: 16,
-          showToggle: false,
         }}
         zoom={{
           wheelZoomDistanceFactor: 100,

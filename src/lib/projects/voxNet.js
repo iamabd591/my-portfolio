@@ -1,13 +1,13 @@
-import thumbnail from "../../assets/projects/voxNet/thumbnail.png";
-import pic1 from "../../assets/projects/voxNet/pic1.png";
-import pic2 from "../../assets/projects/voxNet/pic2.png";
-import pic3 from "../../assets/projects/voxNet/pic3.png";
-import pic4 from "../../assets/projects/voxNet/pic4.png";
-import pic5 from "../../assets/projects/voxNet/pic5.png";
-import pic6 from "../../assets/projects/voxNet/pic6.png";
-import pic7 from "../../assets/projects/voxNet/pic7.png";
-import pic8 from "../../assets/projects/voxNet/pic8.png";
-import pic9 from "../../assets/projects/voxNet/pic9.png";
+import thumbnail from "@/assets/projects/voxNet/thumbnail.png";
+import pic1 from "@/assets/projects/voxNet/pic1.png";
+import pic2 from "@/assets/projects/voxNet/pic2.png";
+import pic3 from "@/assets/projects/voxNet/pic3.png";
+import pic4 from "@/assets/projects/voxNet/pic4.png";
+import pic5 from "@/assets/projects/voxNet/pic5.png";
+import pic6 from "@/assets/projects/voxNet/pic6.png";
+import pic7 from "@/assets/projects/voxNet/pic7.png";
+import pic8 from "@/assets/projects/voxNet/pic8.png";
+import pic9 from "@/assets/projects/voxNet/pic9.png";
 
 export const voxNet = [
   {

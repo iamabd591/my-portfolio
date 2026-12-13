@@ -1,11 +1,11 @@
-import thumbnail from "../../assets/projects/aaRobotics/thumbnail.png";
-import pic1 from "../../assets/projects/aaRobotics/pic1.png";
-import pic2 from "../../assets/projects/aaRobotics/pic2.png";
-import pic3 from "../../assets/projects/aaRobotics/pic3.png";
-import pic4 from "../../assets/projects/aaRobotics/pic4.png";
-import pic5 from "../../assets/projects/aaRobotics/pic5.png";
-import pic6 from "../../assets/projects/aaRobotics/pic6.png";
-import pic7 from "../../assets/projects/aaRobotics/pic7.png";
+import thumbnail from "@/assets/projects/aaRobotics/thumbnail.png";
+import pic1 from "@/assets/projects/aaRobotics/pic1.png";
+import pic2 from "@/assets/projects/aaRobotics/pic2.png";
+import pic3 from "@/assets/projects/aaRobotics/pic3.png";
+import pic4 from "@/assets/projects/aaRobotics/pic4.png";
+import pic5 from "@/assets/projects/aaRobotics/pic5.png";
+import pic6 from "@/assets/projects/aaRobotics/pic6.png";
+import pic7 from "@/assets/projects/aaRobotics/pic7.png";
 
 export const aaRobotics = [
   {

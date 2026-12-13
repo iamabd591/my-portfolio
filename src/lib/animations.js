@@ -1,5 +1,3 @@
-// Reusable animation variants for Framer Motion
-
 // Fade in animation
 export const fadeIn = {
   hidden: { opacity: 0 },

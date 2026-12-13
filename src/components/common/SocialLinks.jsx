@@ -1,13 +1,16 @@
-import { motion } from "framer-motion";
+import { MotionA, MotionDiv, MotionH3 } from "@/lib/motion";
 import {
-  FaFacebook,
   FaInstagram,
+  FaFacebook,
   FaWhatsapp,
   FaLinkedin,
   FaGithub,
 } from "react-icons/fa";
-
-const SocialLinks = ({ title = "Social Accounts", links = [], centered = false }) => {
+const SocialLinks = ({
+  title = "Social Accounts",
+  links = [],
+  centered = false,
+}) => {
   const defaultLinks = [
     {
       href: "https://www.facebook.com/iamabd591",
@@ -68,20 +71,20 @@ const SocialLinks = ({ title = "Social Accounts", links = [], centered = false }
   };
 
   return (
-    <motion.div
+    <MotionDiv
       viewport={{ once: true, amount: 0.3 }}
       variants={containerVariants}
       whileInView="visible"
       className={centered ? "text-center" : "text-left"}
       initial="hidden"
     >
-      <motion.h3
+      <MotionH3
         className="mb-4 text-xl font-semibold text-foreground sm:mb-6 sm:text-2xl"
         variants={itemVariants}
       >
         {title}
-      </motion.h3>
-      <motion.div
+      </MotionH3>
+      <MotionDiv
         className={`flex flex-wrap gap-x-5 gap-y-2 sm:gap-x-6 ${
           centered ? "justify-center" : "justify-start"
         }`}
@@ -90,7 +93,7 @@ const SocialLinks = ({ title = "Social Accounts", links = [], centered = false }
         {socialLinks.map((link, index) => {
           const IconComponent = link.icon;
           return (
-            <motion.a
+            <MotionA
               className="text-foreground transition-colors duration-300"
               style={{ color: "var(--theme-foreground)" }}
               aria-label={link.ariaLabel}
@@ -108,11 +111,11 @@ const SocialLinks = ({ title = "Social Accounts", links = [], centered = false }
               }}
             >
               <IconComponent size={24} />
-            </motion.a>
+            </MotionA>
           );
         })}
-      </motion.div>
-    </motion.div>
+      </MotionDiv>
+    </MotionDiv>
   );
 };
 

@@ -1,6 +1,6 @@
+import LazyImage from "@/components/common/LazyImage";
 import { FiArrowUpRight } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";
-import LazyImage from "../LazyImage";
 
 const ProjectCard = ({ project }) => {
   const { id, title, thumbnail } = project;
@@ -21,7 +21,7 @@ const ProjectCard = ({ project }) => {
         }
       }}
     >
-      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-card">
+      <div className="relative aspect-4/3 w-full overflow-hidden rounded-2xl bg-card">
         <LazyImage
           src={thumbnail}
           alt={title}
