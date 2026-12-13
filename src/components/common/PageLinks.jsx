@@ -8,7 +8,7 @@ const PageLinks = ({ title = "Links", links = [] }) => {
     { href: "#about", label: "About", isAnchor: true },
     { href: "#services", label: "Services", isAnchor: true },
     { href: "/projects", label: "Projects", isAnchor: false },
-    { href: "/contact", label: "Contact", isAnchor: false },
+    { href: "#contact", label: "Contact", isAnchor: true },
   ];
 
   const pageLinks = links.length > 0 ? links : defaultLinks;

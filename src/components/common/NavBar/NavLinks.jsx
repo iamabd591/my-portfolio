@@ -6,18 +6,18 @@ const links = [
   { to: "/#about", label: "About Me", id: "about" },
   { to: "/#services", label: "Services", id: "services" },
   { to: "/#projects", label: "Projects", id: "projects" },
-  { to: "/contact", label: "Contact", id: "contact" },
+  { to: "/#contact", label: "Contact", id: "contact" },
 ];
 
 const getActiveId = (pathname, hash) => {
   if (pathname.startsWith("/project") || pathname === "/projects") {
     return "projects";
   }
-  if (pathname === "/contact") return "contact";
   if (pathname === "/") {
     if (hash === "#about") return "about";
     if (hash === "#services") return "services";
     if (hash === "#projects") return "projects";
+    if (hash === "#contact") return "contact";
     return "home";
   }
   return null;
@@ -60,7 +60,7 @@ const NavLinks = ({ onClick, variant = "pill" }) => {
     <div
       className={
         isPill
-          ? "flex items-center justify-center gap-2 lg:gap-4 w-full"
+          ? "flex w-max items-center justify-center gap-1.5 lg:gap-4"
           : "flex flex-col items-center gap-8"
       }
     >
@@ -74,7 +74,7 @@ const NavLinks = ({ onClick, variant = "pill" }) => {
             onClick={(e) => handleNavClick(e, to)}
             className={
               isPill
-                ? `inline-flex items-center gap-2 px-3 lg:px-4 py-1.5 text-sm lg:text-base font-medium rounded-full transition-colors ${
+                ? `inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1.5 text-sm font-medium transition-colors lg:gap-2 lg:px-4 lg:text-base ${
                     isActive
                       ? "text-foreground"
                       : "text-foreground/70 hover:text-foreground"

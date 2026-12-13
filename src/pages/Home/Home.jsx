@@ -5,6 +5,7 @@ import Header from "../../components/Header";
 import { motion } from "framer-motion";
 import { useEffect } from "react";
 import Services from "./Services/index.jsx";
+import Form from "../Contact/Form";
 import Projects from "./Projects";
 import AboutMe from "./AboutMe";
 
@@ -29,6 +30,7 @@ const Home = () => {
       <Header />
       <AboutMe />
       <Services />
+      <Form />
       <Projects />
       <HaveAProject />
       <Footer />

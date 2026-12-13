@@ -13,20 +13,20 @@ const Services = () => {
   };
 
   return (
-    <section id="services" className="w-full bg-background py-16 sm:py-20">
-      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 px-6 sm:px-10 lg:grid-cols-2 lg:gap-20 xl:gap-28 lg:px-20 xl:px-28">
+    <section id="services" className="w-full bg-background py-14 sm:py-16 lg:py-20">
+      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-start gap-8 px-6 sm:gap-10 sm:px-10 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-20 xl:gap-20 xl:px-28">
         <motion.div
-          className="flex flex-col gap-8 sm:gap-10"
+          className="flex flex-col gap-6 sm:gap-8"
           variants={slideRight}
           initial="hidden"
           whileInView="visible"
           viewport={viewport}
         >
-          <h2 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+          <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
             {SERVICES_HEADING}
           </h2>
 
-          <div className="flex flex-col gap-4 sm:gap-5">
+          <div className="flex flex-col gap-3 sm:gap-4">
             {SERVICES.map((service) => (
               <ServiceAccordionItem
                 key={service.id}
@@ -43,7 +43,7 @@ const Services = () => {
           initial="hidden"
           whileInView="visible"
           viewport={viewport}
-          className="hidden md:block"
+          className="w-full"
         >
           <ServiceCodePanel />
         </motion.div>

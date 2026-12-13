@@ -19,7 +19,7 @@ const ContactButton = ({ onClick, mobile = false }) => (
     whileTap={{ scale: 0.95 }}
     onClick={onClick}
   >
-    <Link to="/contact">Contact Me</Link>
+    <Link to="/#contact">Contact Me</Link>
   </motion.button>
 );
 

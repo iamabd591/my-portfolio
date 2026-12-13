@@ -24,35 +24,35 @@ const Form = () => {
   };
 
   return (
-    <section className="w-full min-h-screen bg-background flex flex-col lg:flex-row justify-center items-center px-4 py-12">
-      <div className="w-full lg:w-1/2 h-full flex flex-col justify-center items-start lg:items-center mb-10 lg:mb-0">
-        <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl max-w-full lg:max-w-lg font-bold text-foreground leading-tight mb-6">
-          Have projects in mind? Let’s work{" "}
-          <span className="bg-gradient-to-r from-secondary to-200 bg-clip-text text-transparent">
-            together
-          </span>
-        </h2>
-        <p className="text-muted text-sm sm:text-base text-justify md:text-lg max-w-full lg:max-w-lg">
-          Have a project in mind? Looking to partner or work together? Reach out
-          through the form and I'll get back to you within 24 hours.
-        </p>
-      </div>
+    <section id="contact" className="w-full bg-background py-14 sm:py-16 lg:py-20">
+      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-start gap-8 px-6 sm:gap-10 sm:px-10 lg:grid-cols-2 lg:gap-16 lg:px-20 xl:gap-20 xl:px-28">
+        <div className="flex flex-col">
+          <h2 className="mb-3 text-3xl font-bold leading-tight tracking-tight text-foreground sm:mb-4 sm:text-4xl lg:text-5xl">
+            Have projects in mind? Let&apos;s work{" "}
+            <span className="bg-gradient-to-r from-secondary to-200 bg-clip-text text-transparent">
+              together
+            </span>
+          </h2>
+          <p className="max-w-md text-sm leading-relaxed text-muted sm:text-base">
+            Have a project in mind? Looking to partner or work together? Reach
+            out through the form and I&apos;ll get back to you within 24 hours.
+          </p>
+        </div>
 
-      <div className="w-full lg:w-1/2 flex justify-center items-center">
-        <div className="w-full lg:max-w-lg bg-glass backdrop-blur-md rounded-2xl p-6 sm:p-8 shadow-2xl border border-glass-border">
-          <h3 className="text-foreground text-xl sm:text-2xl font-bold mb-6 text-center">
+        <div className="w-full rounded-2xl border border-border bg-card p-5 sm:p-6 lg:p-7">
+          <h3 className="mb-5 text-left text-lg font-semibold text-foreground sm:text-xl">
             Get In Touch
           </h3>
-          <form onSubmit={handleWhatsAppSubmit} className="space-y-5">
+          <form onSubmit={handleWhatsAppSubmit} className="flex flex-col gap-4">
             <div>
               <label
                 htmlFor="fullname"
-                className="block text-foreground text-sm font-medium mb-2"
+                className="mb-1.5 block text-sm font-medium text-foreground"
               >
                 Full Name
               </label>
               <input
-                className="w-full px-4 py-3 bg-input border border-glass-border rounded-lg text-foreground placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-secondary"
+                className="w-full rounded-lg border border-border bg-input px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-secondary sm:text-base"
                 placeholder="Enter your full name"
                 value={formData.fullname}
                 onChange={handleChange}
@@ -65,12 +65,12 @@ const Form = () => {
             <div>
               <label
                 htmlFor="email"
-                className="block text-foreground text-sm font-medium mb-2"
+                className="mb-1.5 block text-sm font-medium text-foreground"
               >
                 Email
               </label>
               <input
-                className="w-full px-4 py-3 bg-input border border-glass-border rounded-lg text-foreground placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-secondary"
+                className="w-full rounded-lg border border-border bg-input px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-secondary sm:text-base"
                 placeholder="Enter your email"
                 onChange={handleChange}
                 value={formData.email}
@@ -83,26 +83,26 @@ const Form = () => {
             <div>
               <label
                 htmlFor="message"
-                className="block text-foreground text-sm font-medium mb-2"
+                className="mb-1.5 block text-sm font-medium text-foreground"
               >
                 Message
               </label>
               <textarea
-                className="w-full px-4 py-3 bg-input border border-glass-border rounded-lg text-foreground placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-secondary resize-none"
+                className="w-full resize-none rounded-lg border border-border bg-input px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-secondary sm:text-base"
                 placeholder="Enter your message"
                 value={formData.message}
                 onChange={handleChange}
                 name="message"
                 id="message"
                 required
-                rows="5"
+                rows="4"
               ></textarea>
             </div>
             <motion.button
-              className="w-full bg-gradient-to-r from-secondary to-200 text-white py-3 px-6 rounded-lg font-semibold cursor-pointer"
+              className="w-full cursor-pointer rounded-lg bg-secondary px-6 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 sm:text-base"
               transition={{ type: "spring", stiffness: 300 }}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
               type="submit"
             >
               Send via WhatsApp
